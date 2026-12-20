@@ -2,11 +2,15 @@
 
 **How much can a dealer add before a great price stops being a great price?** Motorlist compares similar SUVs, shows the offers behind each rating and lets a buyer test a quote before calling a seller.
 
-[Open the demo](https://amit-dommeti.github.io/motorlist/) · [See what a $1,000 fee changes](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001) · [Read the design decisions](docs/decisions.md)
+[Open the demo](https://amit-dommeti.github.io/motorlist/) · [See what a $1,000 fee changes](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001) · [Read the design decisions](docs/decisions.md) · [Changelog](CHANGELOG.md)
 
 [![Inventory with a blue RAV4, red Lexus NX and silver Lexus RX, each priced against its own comparison group](docs/images/shortlist.jpg)](https://amit-dommeti.github.io/motorlist/)
 
 I built this while comparing plug-in SUVs. I cared about premium audio, which often appears in a seller’s description without any supporting paperwork. I also kept seeing the same vehicle at different prices. That led to two design choices. Give each vehicle one vote in the benchmark, and let the buyer distinguish a seller’s claim from equipment documented on a window sticker.
+
+## Find a match
+
+[Try Find my match](https://amit-dommeti.github.io/motorlist/?match=1) with the $45,000 budget and sticker-verified audio. Switch from **Lowest price** to **Most below median**. The $35,600 NX is cheapest, but the $39,800 RAV4 beats its own local median by $4,200. Change the budget to $37,000 and choose **Plug-in hybrid** to see the exact gap without quietly relaxing your requirements.
 
 ## Try a decision in under a minute
 

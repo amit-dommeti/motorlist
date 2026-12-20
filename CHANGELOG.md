@@ -1,0 +1,17 @@
+# Motorlist changelog
+
+## 2026-12-20
+
+- **Find my match.** Choose a budget, powertrain and audio preferences to compare the lowest delivered price, closest option and largest documented discount. When nothing fits the budget, the shortlist shows how far over budget the closest match is. [Screenshot](docs/images/motorlist-picks.jpg) · [Open demo](https://amit-dommeti.github.io/motorlist/?match=1)
+- **Compare the offer.** Published a searchable sample inventory with one primary offer per vehicle, a breakdown of comparable prices and a way to try additional fees. [`4d6e3c68`](https://github.com/amit-dommeti/motorlist/commit/4d6e3c687fb7270419597fcba67d06dfce1e0b38)
+- **Draft the counteroffer.** Added the maximum price for the top rating and a shareable fee scenario. The quote request now asks for the precise reduction needed to get back under that ceiling. [`002b1b57`](https://github.com/amit-dommeti/motorlist/commit/002b1b575abe7154374ca8a8a860b7c4130b6f39)
+
+## How the comparison evolved
+
+**From listings to vehicles.** One vehicle advertised at three prices could distort the median. The shortlist keeps the other offers available for inspection while giving each vehicle one vote. The vehicle being rated sits out of its own comparison.
+
+**From a bargain badge to a price limit.** In the [sample quote](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001), the $39,800 asking price leaves $680 for fees. A $1,000 fee takes the buyer $320 over the threshold. The draft asks for a $39,480 selling price and lists the fee separately.
+
+**When to withhold a number.** Fewer than four eligible peers or fewer than two sellers triggers **Limited data**. Without a benchmark, there is no target price to put in the draft.
+
+[Review the comparison rules and worked example](docs/decisions.md)

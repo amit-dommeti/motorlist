@@ -1,3 +1,5 @@
+import MatchFinder from './MatchFinder'
+import {Compass} from 'lucide-react'
 import {listingUrl} from './fees.js'
 import {defaults, sorts, colors, known, cats, opt, prepare, rank, arrange, search, proof} from './search.js'
 import { Review, Comparison, Badge, Picture, mileage, delta, Modal } from './Details';
@@ -184,6 +186,7 @@ export default function App() {
       rating: u.get('deal') === 'steal' ? [0] : []
     });
     if (u.get('tab') === 'watch') setTab('Watch');
+    else if (u.get('match') === '1') setPanel('match');
     if (u.get('proof') === 'sticker') setF(f => ({
       ...f,
       proof: true
@@ -222,6 +225,13 @@ export default function App() {
     const vin = c?.vin || ''
     history.replaceState(null, '', listingUrl(location.href, vin))
     setSel(vin)
+  }
+  const toggleFinder = visible => {
+    const url = new URL(location.href)
+    if (visible) url.searchParams.set('match', '1')
+    else url.searchParams.delete('match')
+    history.replaceState(null, '', url.pathname + url.search + url.hash)
+    setPanel(visible ? 'match' : '')
   }
   const field = (key, val) => {
     setF(i => ({
@@ -501,6 +511,9 @@ export default function App() {
         </div>
         <div className="time">
           <span>Illustrative offers · {stamp(updated)}</span>
+          {tab === 'Inventory' && <button className="guide findMatch" aria-haspopup="dialog" onClick={() => toggleFinder(true)}>
+            <Compass/>Find my match
+          </button>}
           <button className="guide" onClick={() => setPanel('guide')}>
             <Info />
             {"Deal guide"}
@@ -620,6 +633,7 @@ export default function App() {
         msg('Watch removed.');
       }} />
     </Modal>}
+    {panel === 'match' && <MatchFinder inventory={data} suspended={Boolean(selected)} open={open} close={() => toggleFinder(false)}/>}
     {panel === 'guide' && <Guide close={() => setPanel('')} />}
     {panel === 'filter' && <Modal type="mobilePanel" close={() => setPanel('')}>
       {sidebar}
