@@ -1,0 +1,250 @@
+import {cats, opt} from './search.js'
+import { useState, useEffect, useRef } from 'react';
+import CostLab from './CostLab';
+import { AudioProof, PriceTrail } from './Watch';
+import { Check, ChevronDown, ChevronRight, Flame, Heart, TriangleAlert, Columns2, X, Store, Copy, AudioLines } from 'lucide-react';
+import { money, count, cost, name, spot, rates } from './market.js';
+import Vehicle from './Vehicle';
+import Scenario from './Scenario';
+const mileage = c => c.miles == null ? 'Miles unlisted' : count(c.miles) + ' mi';
+const delta = c => c.median ? c.diff === 0 ? 'At median' : money(Math.abs(c.diff)) + (c.diff > 0 ? ' below' : ' above') + ' median' : '';
+
+function Badge({
+  c
+}) {
+  return <span className={'badge r' + c.rate}>
+    {c.rate === 0 ? <Flame size={14} fill="currentColor" /> : c.rate === 6 ? <TriangleAlert size={14} /> : <i />}
+    {rates[c.rate]}
+  </span>;
+}
+
+function Modal({
+  close,
+  children,
+  type = ''
+}) {
+  const d = useRef(null);
+  useEffect(() => {
+    let el = d.current;
+    el.showModal();
+    const old = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = old;
+      el.close();
+    };
+  }, []);
+  return <dialog ref={d} onCancel={e => {
+    e.preventDefault();
+    close();
+  }} className={type} onClick={e => {
+    if (e.target === d.current) close();
+  }}>
+    <div className="inset">
+      <button className="circle close" aria-label="Close" onClick={close}>
+        <X />
+      </button>
+      {children}
+    </div>
+  </dialog>;
+}
+
+function Picture({
+  c,
+  big = false
+}) {
+  return <div className={'photo' + (big ? ' big' : '')}>
+    <Vehicle car={c} />
+  </div>;
+}
+
+function Review({
+  c,
+  close,
+  save,
+  saved,
+  choose,
+  compared,
+  open,
+  updated
+}) {
+  const [copied, copy] = useState(false);
+  const specs = [
+    ['Condition', c.condition],
+    ['Mileage', mileage(c)],
+    ['Powertrain', c.fuel],
+    ['Drivetrain', c.drive],
+    ['Exterior', c.color],
+    ['Interior', c.interior],
+    ['Transmission', c.transmission],
+    ['Listed MSRP', c.msrp ? money(c.msrp) : null],
+    ['Certification', c.certification],
+    ['Shipping', money(c.shipping)]
+  ];
+  return <Modal close={close} type="review">
+    <div className="reviewTop">
+      <div className="reviewPic">
+        <Picture c={c} big />
+      </div>
+      <section className="summary">
+        <Badge c={c} />
+        <h2>{name(c)}</h2>
+        <p>{c.condition} · {c.fuel} · {mileage(c)}</p>
+        <h2>{money(c.price)}</h2>
+        {c.shipping > 0 && <p>+ {money(c.shipping)} for delivery or pickup</p>}
+        {c.priceChange < 0 && <span className="gain">Price down {money(-c.priceChange)}</span>}
+        <div className="place">
+          <b>{c.seller}</b>
+          <span>{spot(c)} · {c.distance.toFixed(1)} mi</span>
+        </div>
+        <div className="action">
+          <button className="primary" onClick={() => save(c.vin)}>
+            <Heart fill={saved ? 'currentColor' : 'none'} />
+            {saved ? 'Saved' : 'Save vehicle'}
+          </button>
+          <button className={'square' + (compared ? ' chosen' : '')} aria-label="Compare vehicle" onClick={() => choose(c.vin)}>
+            <Columns2 />
+          </button>
+        </div>
+      </section>
+    </div>
+    <div className="reviewBody">
+      {c.condition !== 'New' && c.accidents == null && c.accidentReported == null && !c.risk && <p className="caution">
+        <TriangleAlert />
+        {"Accident history is unconfirmed. Ask for the vehicle history report."}
+      </p>}
+      {c.risk && <p className="caution">
+        <TriangleAlert />
+        {c.risk}
+        {". Review the vehicle history before considering this offer."}
+      </p>}
+      <section className="valuation">
+        <div className="valuationHead">
+          <h3>Local price comparison</h3>
+          {c.median ? <b className={c.diff > 0 ? 'gain' : ''}>{delta(c)} · {Math.abs(100 * c.pct).toFixed(1)}%</b> : null}
+        </div>
+        {c.median ? <>
+          <p>
+            {money(c.median)}
+            {" median across "}
+            {c.peers.length}
+            {" other "}
+            {c.condition.toLowerCase()}
+            {" listings with the same year, trim, powertrain and drivetrain"}
+            {c.condition !== 'New' ? ' and within 15,000 odometer miles' : ''}
+            {". Options, history and fees can differ."}
+          </p>
+          {c.stickerCheck && c.pct >= .08 && c.diff >= 3000 && <p className="caution">
+            {c.msrp ? 'The asking price is at or above the listed MSRP of ' + money(c.msrp) + '.' : 'MSRP is missing.'}
+            {" A new vehicle needs a documented discount from MSRP to qualify as a STEAL."}
+          </p>}
+          <Scenario car={c} />
+          <details>
+            <summary>
+              {"View comparable cars "}
+              <ChevronDown />
+            </summary>
+            <div className="peerlist">
+              {[...c.peers].sort((a, b) => a.distance - b.distance).map(p => <button key={p.vin} onClick={() => open(p)}>
+                <span>{p.seller} · {mileage(p)}</span>
+                <b>{money(cost(p))}</b>
+                <ChevronRight />
+              </button>)}
+            </div>
+          </details>
+        </> : <p>
+          {c.risk ? 'History flags make this an unreliable price comparison.' : c.pickupOnly ? 'Off-site vehicles for local pickup are outside the local benchmark.' : 'We need at least four comparable vehicles from two sellers and matching vehicle details to assign a price badge.'}
+        </p>}
+      </section>
+      <PriceTrail c={c} updated={updated} />
+      <CostLab list={[c]} />
+      <h3>
+        {"Equipment "}
+        {c.audio && <span className="audio">
+          <AudioLines />
+          {c.audio}
+        </span>}
+      </h3>
+      <AudioProof c={c} />
+      <div className="tags">
+        {(c.features || []).map(f => <span key={f}>{f}</span>)}
+      </div>
+      <h3>Vehicle details</h3>
+      <div className="vin">
+        {"VIN "}
+        {c.vin}
+        {" "}
+        <button onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(c.vin);
+            copy(true);
+          } catch {
+            window.prompt('Copy VIN', c.vin);
+          }
+        }}>{copied ? <Check /> : <Copy />}{copied ? 'Copied' : 'Copy'}</button>
+      </div>
+      <dl>
+        {specs.filter(([k, v]) => v != null && v !== '').map(([k, v]) => <div key={k}>
+          <dt>{k}</dt>
+          <dd>{String(v)}</dd>
+        </div>)}
+      </dl>
+      <h3>Sample offers for this VIN</h3>
+      <div className="offers">
+        {c.links.map(x => <div className="rule" key={x.label}>
+          <Store />
+          <span>
+            {x.label === 'Dealer' ? c.seller : x.label}
+          </span>
+          <b>{money(x.price)}</b>
+        </div>)}
+      </div>
+      <p>All prices, sellers, equipment records and vehicle IDs are fictional. The illustrations show body style and paint only.</p>
+    </div>
+  </Modal>;
+}
+
+function Comparison({
+  list,
+  choose,
+  open
+}) {
+  const lines = [
+    ['Asking price', x => money(x.price)],
+    ['Deal rating', x => <Badge c={x} />],
+    ['Compared with median', x => delta(x)],
+    ['Condition', x => x.condition],
+    ['Mileage', mileage],
+    ['Powertrain', x => x.fuel],
+    ['Drivetrain', x => x.drive],
+    ['Premium audio', x => x.audio || 'Unconfirmed'],
+    ['Exterior', x => x.color],
+    ['Interior', x => x.interior], ...cats.map(([k]) => [k, c => opt(c, k) ? 'Listed' : 'Unconfirmed']), ['History flags', x => x.risk || 'See seller report'],
+    ['Distance', x => x.distance.toFixed(1) + ' mi'],
+    ['Seller', c => c.seller],
+    ['Location', spot],
+    ['VIN', c => c.vin]
+  ];
+  return <div className="tableWrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Compare</th>
+          {list.map(c => <th key={c.vin}>
+            <button className="link" onClick={() => choose(c.vin)}>Remove</button>
+            <Picture c={c} />
+            <button onClick={() => open(c)}>{name(c)}</button>
+          </th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {lines.map(([label, fn]) => <tr key={label}>
+          <th>{label}</th>
+          {list.map(c => <td key={c.vin}>{fn(c) ?? '—'}</td>)}
+        </tr>)}
+      </tbody>
+    </table>
+  </div>;
+}
+
+export { Review, Comparison, Badge, Picture, mileage, delta, Modal };

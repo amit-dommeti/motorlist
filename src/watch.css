@@ -1,0 +1,156 @@
+.watchHome { display: grid; gap: 25px; }
+.watchNumbers,.watchCards { display: grid; gap: 16px; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.watchNumbers button,.watchTile,.pulseFoot,.tracker,.audProof { background: #fff; border: 1px solid var(--edge); border-radius: 15px; padding: 20px; }
+.watchNumbers button { justify-content: flex-start; text-align: left; gap: 14px; }
+.watchNumbers button:disabled { cursor: default; }
+.watchNumbers button:hover:not(:disabled),.watchPick:hover { border-color: #adbfed; background: #f3f7ff; }
+.watchNumbers button>svg:first-child { padding: 10px; width: 42px; height: 42px; border-radius: 14px; background: var(--blue2); color: var(--blue); }
+.watchNumbers button:nth-child(even)>svg:first-child { background: #e1f7eb; color: var(--green); }
+.watchHome small,.watchHome p,.activityNote { font-size: .87rem; color: var(--grey); font-weight: 470; }
+.watchHome small,.watchHome b,.watchNumbers strong { display: block; }
+.watchNumbers strong { font-size: 1.7rem; letter-spacing: -1px; line-height: 1.2; }
+.watchNumbers button>svg:last-child { width: 16px; margin-left: auto; color: #7b8aa0; }
+.watchCards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.watchTile { padding: 22px 24px; }
+.watchTileHead,.watchData,.watchStats,.watchTitle,.activityNote,.pulseFoot,.watchPick,.watchRow,.editActions,.tickHead,.tickHead span,.audProof>div,.priceMove { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.watchTitle { margin: 5px 0 13px; }
+.watchHome h2 { font-size: 1.32rem; letter-spacing: -.55px; }
+.watchHome h3 { margin-bottom: 5px; }
+.watchHome svg,.watchEdit svg,.tickHead svg,.audProof svg,.difference svg,.saveView svg,.changeMark svg { width: 17px; height: 17px; flex-shrink: 0; }
+.watchTileHead b { font-size: 1.1rem; overflow-wrap: anywhere; letter-spacing: -.4px; }
+.watchTileHead button { padding: 5px; color: var(--grey); }
+.watchTileHead button:hover { color: var(--blue); }
+.watchData { gap: 7px; flex-wrap: wrap; margin: 7px 0 18px; }
+.watchCount,.atTarget { font-size: .87rem; color: var(--blue); gap: 2px; }
+.atTarget { background: #e1f7eb; color: var(--green); padding: 3px 9px; border-radius: 7px; }
+.watchStats { font-size: .82rem; justify-content: flex-start; gap: 14px; color: var(--grey); flex-wrap: wrap; margin-top: 16px; }
+.watchPick,.watchRow { text-align: left; justify-content: flex-start; width: 100%; }
+.watchPick { padding: 15px; background: #f6f8fb; border-radius: 11px; border: 1px solid transparent; }
+.watchPick span,.watchRow span:first-child { margin-right: auto; }
+.watchPick strong { font-size: 1.28rem; letter-spacing: -.6px; }
+.watchPick b { margin: 2px 0; }
+.watchPick small { font-size: .795rem; }
+.watchRow { background: #fff; border: 1px solid var(--edge); border-bottom: none; padding: 15px 20px; }
+.watchRow:hover { background: var(--blue2); }
+.watchRow span:nth-child(2) { font-size: .85rem; color: var(--grey); margin-right: 20px; }
+.watchRow:last-of-type { border-bottom: 1px solid var(--edge); border-radius: 0 0 13px 13px; }
+.watchRow:first-of-type { border-radius: 13px 13px 0 0; }
+.watchRow:only-of-type { border-radius: 13px; }
+.activityNote { margin-top: -15px; font-size: .835rem; }
+.activityNote button,.pulseFoot button { flex-shrink: 0; }
+.pulseFoot { gap: 20px; }
+.editActions { justify-content: flex-end; gap: 20px; }
+.editActions .primary { width: auto; flex: none; }
+.deleteWatch { color: #a93f38; margin-right: auto; }
+.watchEdit label { display: block; margin-top: 15px; font-weight: 650; font-size: .9rem; }
+.watchEdit input { display: block; margin-top: 7px; padding: 11px 12px; border: 1px solid #cdd4df; border-radius: 9px; font-size: 1rem; font-weight: 450; width: 100%; }
+.watchEdit input:focus { outline: 2px solid var(--blue); }
+.watchEdit p { font-size: .87rem; }
+.saveView { flex: none; padding: 6px 0 6px 12px; border-left: 1px solid var(--edge); color: var(--blue); font-size: .87rem; white-space: nowrap; }
+.saveView:hover { color: #0d338b; }
+.missingSaved { font-size: .9rem; color: var(--grey); margin: 15px 0; }
+.missingSaved div { padding-top: 6px; }
+.tracker,.audProof { padding: 15px 17px; margin: 15px 0; color: var(--grey); font-size: .87rem; display: grid; gap: 7px; }
+.tickHead span,.priceMove strong { color: var(--ink); font-weight: 680; font-size: .96rem; letter-spacing: -.2px; }
+.tickHead small { font-size: .78rem; }
+.trail { width: 100%; max-height: 100px; }
+.audProof { background: #f6f8fc; }
+.audProof.certified { background: #eef9f4; border-color: #c8e8da; }
+.audProof>div { justify-content: flex-start; gap: 7px; }
+.audProof>div:first-child { color: var(--blue); }
+.audProof.certified>div:first-child { color: var(--green); }
+.audProof a { display: inline-flex; align-items: center; margin-right: 10px; }
+.difference { display: flex; align-items: flex-start; gap: 8px; color: #845305; margin-top: 3px; }
+.changeMark { display: inline-flex; align-items: center; gap: 5px; font-size: .79rem; color: var(--green); font-weight: 620; margin-top: 5px; }
+.changeMark svg { width: 14px; height: 14px; }
+.newPulse { width: 7px; height: 7px; background: #2357dd; border-radius: 50%; }
+@media (max-width:1070px) {
+  .navbar { gap: 30px; }
+  .navbar nav { gap: 18px; }
+  .watchNumbers button { padding: 14px; gap: 8px; }
+  .watchNumbers { gap: 10px; }
+  .saveView span { display: none; }
+}
+@media (max-width:970px) {
+  .navbar { gap: 20px; }
+  .brand { font-size: 1.23rem; }
+  .navbar nav { gap: 15px; }
+  .navbar nav button { font-size: .85rem; gap: 5px; }
+  .loc { font-size: .84rem; }
+  .watchPick strong { font-size: 1.09rem; }
+  .watchTile { padding: 16px; }
+  .watchCards { gap: 10px; }
+}
+@media (min-width:741px) and (max-width:880px) {
+  .navbar nav button>svg,.loc svg:first-child { display: none; }
+  .navbar { gap: 15px; }
+  .navbar nav { gap: 13px; }
+  .loc { gap: 1px; }
+}
+@media (max-width:820px) {
+  .watchNumbers,.watchCards { grid-template-columns: 1fr 1fr; }
+  .watchCards { grid-template-columns: 1fr; }
+}
+@media (max-width:740px) {
+  .navbar { gap: 0; }
+  .navbar nav { gap: 5px; }
+  .navbar nav button { font-size: .86rem; }
+  .saveView span { display: inline; }
+  .pulseFoot { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .watchRow span:nth-child(2) { display: none; }
+  .watchRow { padding: 12px; font-size: .9rem; }
+  .watchTitle,.activityNote,.tickHead { flex-wrap: wrap; }
+  .watchHome h2 { font-size: 1.14rem; }
+  .watchHome .link { font-size: .83rem; }
+  .watchHome { gap: 20px; }
+  .activityNote { margin-top: -9px; }
+  .watchNumbers button>svg:first-child { width: 33px; height: 33px; padding: 7px; }
+  .watchNumbers strong { font-size: 1.35rem; }
+  .watchNumbers small { font-size: .8rem; }
+  .watchNumbers button { padding: 11px; }
+  .watchNumbers button>svg:last-child { display: none; }
+  .watchNumbers { gap: 8px; }
+  .watchStats { gap: 10px; }
+  .watchPick { padding: 12px; gap: 6px; font-size: .9rem; }
+  .watchPick strong { font-size: 1rem; }
+}
+@media (max-width:480px) {
+  .navbar nav button>svg,.saveView span { display: none; }
+  .navbar nav button { font-size: .83rem; }
+  .editActions { gap: 10px; font-size: .84rem; }
+  .editActions .primary { padding: 10px; }
+  .watchStats { font-size: .77rem; }
+  .watchTitle { gap: 4px; }
+  .watchTitle .link svg { display: none; }
+  .watchHome .link { font-size: .81rem; }
+  .watchHome h2 { font-size: 1.08rem; }
+  .watchTileHead b { font-size: 1rem; }
+  .watchPick>svg { display: none; }
+}
+@media (max-width:360px) {
+  .navbar nav button { font-size: .77rem; }
+  .navbar nav button small { display: none; }
+}
+.watchPick .watchArt { width: 105px; height: 72px; border-radius: 9px; object-fit: cover; background: #e8edf7; }
+.watchTile .warningLink { font-weight: 550; color: #9a5600; font-size: .815rem; margin-top: 10px; gap: 4px; }
+.watchTile .warningLink:hover { text-decoration: underline; }
+.watchTile .warningLink svg { width: 14px; height: 14px; }
+.watchPick { min-height: 99px; }
+.watchCards { align-items: stretch; }
+.watchTile { display: flex; flex-direction: column; }
+.watchTile .watchStats { margin-top: auto; padding-top: 15px; }
+.watchTile .warningLink { align-self: flex-start; }
+@media (max-width:1130px) and (min-width:821px) {
+  .watchPick .watchArt { width: 80px; height: 60px; }
+  .watchPick>svg { display: none; }
+  .watchPick { gap: 7px; padding: 10px; }
+  .watchPick b { font-size: .9rem; }
+}
+@media (max-width:540px) {
+  .watchPick { display: grid; grid-template-columns: 80px minmax(0,1fr); gap: 3px 10px; }
+  .watchPick .watchArt { grid-row: 1/3; width: 80px; height: 66px; }
+  .watchPick>svg { display: none; }
+  .watchPick small { font-size: .74rem; }
+  .watchPick>span,.watchPick>strong { grid-column: 2; }
+  .watchPick:has(img[hidden]),.watchPick:not(:has(.watchArt)) { grid-template-columns: 0 1fr; column-gap: 0; }
+}
