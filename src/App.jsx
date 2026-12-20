@@ -1,3 +1,4 @@
+import {listingUrl} from './fees.js'
 import {defaults, sorts, colors, known, cats, opt, prepare, rank, arrange, search, proof} from './search.js'
 import { Review, Comparison, Badge, Picture, mileage, delta, Modal } from './Details';
 import { sample } from './fixtures.js';
@@ -218,14 +219,10 @@ export default function App() {
     persist('compare', v);
   };
   const open = c => {
-    if (c) {
-      window.history.replaceState(null, '', '#' + c.vin);
-      setSel(c.vin);
-    } else {
-      history.replaceState(null, '', location.pathname + location.search);
-      setSel('');
-    }
-  };
+    const vin = c?.vin || ''
+    history.replaceState(null, '', listingUrl(location.href, vin))
+    setSel(vin)
+  }
   const field = (key, val) => {
     setF(i => ({
       ...i,

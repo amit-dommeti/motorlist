@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {sample} from '../src/fixtures.js'
 import {grade, rating, rates, threshold, cost} from '../src/market.js'
 import {prepare, search, arrange, rank} from '../src/search.js'
+import {feeRequest, listingUrl, offerWithFees, readFees} from '../src/fees.js'
 import {estimate, request} from '../src/pricing.js'
 
 const inventory = prepare(sample().cars)
@@ -115,4 +116,56 @@ test('the quote draft uses a lower alternate ask and requests documentation', ()
   const draft = request(car,estimate(car,{}))
   assert.match(draft,/Could you do \$39,000/)
   assert.match(draft,/window sticker or build sheet/)
+})
+
+test('a fee link round-trips the full price example while preserving filter state', () => {
+  const base = 'https://example.org/motorlist/?fuel=phev&audio=jbl&proof=sticker'
+  const linked = new URL(listingUrl(base, first.vin, 1000), base)
+  assert.equal(linked.href, base + '&fees=1000#DEMO-001')
+  assert.equal(readFees(linked, first.vin), 1000)
+  assert.equal(readFees(linked, 'DEMO-002'), 0)
+  assert.equal(new URL(listingUrl(linked, first.vin), linked).href, base + '#DEMO-001')
+  assert.equal(new URL(listingUrl(linked, 'DEMO-002'), linked).href, base + '#DEMO-002')
+  assert.equal(new URL(listingUrl(linked, ''), linked).href, base)
+})
+
+test('malformed fees never enter the calculator or trigger a counteroffer', () => {
+  for (const raw of ['-1', '6001', 'NaN', '1e3', '0x10', 'abc', '', '1.5']) {
+    const url = 'https://example.org/motorlist/?fees=' + raw + '#DEMO-001'
+    assert.equal(readFees(url, first.vin), 0)
+  }
+  assert.equal(readFees('https://example.org/motorlist/?fees=6000#DEMO-001', first.vin), 6000)
+})
+
+test('the proposed reduction returns the offer exactly to the STEAL ceiling', () => {
+  const quote = offerWithFees(first, 1000)
+  assert.deepEqual(quote, {
+    original:39800, total:40800, fees:1000, ceiling:40480,
+    margin:-320, cut:320, counter:39480, rate:1
+  })
+  assert.equal(rating({...first, price:quote.counter}, quote.fees), 0)
+  assert.equal(rating({...first, price:quote.counter + 1}, quote.fees), 1)
+  assert.match(feeRequest(first, quote), /by \$320 to \$39,480/)
+  assert.match(feeRequest(first, quote), /\$40,480, including \$1,000 in dealer fees/)
+  assert.equal(feeRequest(first, offerWithFees(first, 680)), '')
+  assert.equal(offerWithFees(first, 681).cut, 1)
+  assert.equal(offerWithFees(first, 0).margin, 680)
+})
+
+test('delivery is counted exactly once in both the draft and the ceiling', () => {
+  const car = {...first, shipping:350}
+  const quote = offerWithFees(car, 1000)
+  assert.equal(quote.cut, 670)
+  assert.equal(quote.counter + car.shipping + quote.fees, quote.ceiling)
+  assert.match(feeRequest(car, quote), /\$1,000 in dealer fees and \$350 for delivery/)
+  assert.equal(estimate(car, {price:quote.counter, fees:quote.fees}).total, quote.ceiling)
+})
+
+test('insufficient evidence never produces a numeric counteroffer', () => {
+  for (const car of [{...first, msrp:null}, {...first, median:null}, inventory[6], inventory[39]]) {
+    const quote = offerWithFees(car, 1000)
+    assert.equal(quote.ceiling, null)
+    assert.equal(quote.counter, null)
+    assert.equal(feeRequest(car, quote), '')
+  }
 })

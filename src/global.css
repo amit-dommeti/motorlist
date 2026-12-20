@@ -382,22 +382,61 @@ thead button { text-align: left; }
 .reviewPic, .rows .photo { min-width: 0; }
 .watchArt { flex: none; overflow: hidden; }
 .scenario {
+  container-type: inline-size;
   background: white;
   border: 1px solid #dbe4f0;
   border-radius: 12px;
-  padding: 14px 16px;
-  margin: 16px 0;
+  padding: 13px 16px;
+  margin: 14px 0;
   font-variant-numeric: tabular-nums;
 }
-.scenarioHeader, .sliderLine { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
-.scenarioHeader label { font-weight: 680; letter-spacing: -.25px; }
-.sliderLine { margin: 10px 0; }
-.sliderLine input { min-width: 0; width: 100%; margin: 0; }
+.scenarioHeader, .sliderLine, .feeActions, .feePrice>div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scenarioHeader, .sliderLine { justify-content: space-between; }
+.scenarioHeader { flex-wrap: wrap; }
+.scenarioHeader label { font-weight: 700; letter-spacing: -.25px; }
+.feeActions button { font-size: .86rem; font-weight: 640; color: var(--grey); padding: 6px; gap: 5px; }
+.feeActions button svg { width: 15px; height: 15px; }
+.feeActions button:disabled { cursor: default; opacity: .6; }
+.feeActions .tryFee { padding: 6px 12px; border-radius: 8px; background: var(--blue2); color: var(--blue); }
+.feeActions .tryFee:hover, .feeActions .tryFee[aria-pressed=true] { background: var(--blue); color: white; }
+.sliderLine { margin: 6px 0 10px; }
+.sliderLine input { min-width: 0; width: 100%; height: 26px; margin: 0; }
 .sliderLine output { font-size: 1.05rem; min-width: 4rem; color: var(--blue); font-weight: 710; text-align: right; }
-.scenarioResult, .headroom { font-size: .9rem; }
-.headroom { margin: 4px 0; }
-.scenario small { font-size: .8rem; color: var(--grey); }
+.scenario small { font-size: .81rem; color: var(--grey); }
+.feeComparison { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.feePrice { padding-left: 14px; border-left: 1px solid #e2e7ef; }
+.feePrice:first-child { padding-left: 0; border-left: none; }
+.feePrice>div { margin-top: 3px; flex-wrap: wrap; }
+.feePrice strong { font-size: 1.09rem; letter-spacing: -.4px; line-height: 1.4; }
+.feePrice b { font-size: .85rem; }
+.feePrice .badge { padding: 4px 8px; }
+.overLimit { color: #9b4213; }
+.feeRule { display: block; margin: 10px 0 0; line-height: 1.45; }
+.scenario .cl-letter { margin-top: 10px; }
+.scenario .cl-letter summary { gap: 7px; }
+.scenario .cl-letter textarea { min-height: 108px; }
+@container (max-width: 620px) {
+  .feeComparison { grid-template-columns: 1fr; gap: 0; }
+  .feePrice, .feePrice:first-child {
+    padding: 7px 0;
+    border: none;
+    border-bottom: 1px solid #e2e7ef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .feePrice>div { margin: 0; }
+  .feePrice strong { font-size: .97rem; }
+  .feePrice .badge { font-size: .75rem; padding: 4px 6px; }
+  .feeActions button { min-height: 38px; }
+  .scenario .cl-letter textarea { min-height: 180px; }
+}
 @media (max-width: 590px) {
   .scenario { padding: 12px; }
-  .scenarioHeader { align-items: start; flex-wrap: wrap; gap: 6px; }
 }

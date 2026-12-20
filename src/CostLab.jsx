@@ -19,9 +19,7 @@ const usd = new Intl.NumberFormat('en-US', {
   currency: 'USD'
 });
 
-function Quote({
-  text
-}) {
+export function Quote({text, label = 'Preview a quote request'}) {
   const [status, set] = useState('');
   const box = useRef(null);
   useEffect(() => set(''), [text]);
@@ -37,7 +35,7 @@ function Quote({
   }
   return <details className="cl-letter">
     <summary>
-      {"Preview a quote request "}
+      {label}
       <ChevronDown />
     </summary>
     <textarea ref={box} readOnly aria-label="Dealer quote request" value={text} onFocus={e => e.target.select()} />

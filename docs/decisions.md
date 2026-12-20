@@ -1,6 +1,6 @@
 # Why a deal can lose its badge
 
-[Back to Motorlist](../README.md) · [Open the example](https://amit-dommeti.github.io/motorlist/#DEMO-001)
+[Back to Motorlist](../README.md) · [Open the example](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001)
 
 ## Start with the harder choice
 
@@ -41,6 +41,8 @@ The five other qualifying offers cost $42,500, $43,100, **$44,000**, $45,100 and
 | Cost with the example fee | $40,800 |
 | Reduction needed to regain the top rating | $320 |
 
+The dealer can keep the $1,000 fee and still reach the ceiling by quoting $39,480 for the vehicle. The generated draft spells out both charges so the seller can respond with an itemized quote. If the offer already qualifies or lacks a reliable benchmark, the demo skips the counteroffer.
+
 The slider changes only this offer. The purchase calculator has separate inputs for taxes, fees, delivery and financing. A buyer can compare up to four vehicles, apply common loan terms and copy a draft requesting an itemized quote. Nothing is sent.
 
 ## What I would validate next
@@ -54,6 +56,7 @@ Give shoppers two versions of the same task. One shows price badges alone and th
 | [fixtures.js](../src/fixtures.js) | Deterministic offers, equipment claims and recorded price changes |
 | [market.js](../src/market.js) | Peer selection, offer costs, rating rules and threshold shared by the slider and calculator |
 | [search.js](../src/search.js) | Equipment matching, filters, sort modes and model rotation |
+| [fees.js](../src/fees.js) | Reproducible scenarios, delivery-inclusive limits and a draft with the exact reduction |
 | [pricing.js](../src/pricing.js) | Purchase estimates and draft quote text |
 | [App.jsx](../src/App.jsx) | Navigation, local selections, saved searches and CSV export |
 | [Details.jsx](../src/Details.jsx) · [Scenario.jsx](../src/Scenario.jsx) | Evidence, comparison and fee simulation |

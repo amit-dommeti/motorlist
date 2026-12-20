@@ -2,7 +2,7 @@
 
 **How much can a dealer add before a great price stops being a great price?** Motorlist compares similar SUVs, shows the offers behind each rating and lets a buyer test a quote before calling a seller.
 
-[Open the demo](https://amit-dommeti.github.io/motorlist/) · [Try the fee slider](https://amit-dommeti.github.io/motorlist/#DEMO-001) · [Read the design decisions](docs/decisions.md)
+[Open the demo](https://amit-dommeti.github.io/motorlist/) · [See what a $1,000 fee changes](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001) · [Read the design decisions](docs/decisions.md)
 
 [![Inventory with a blue RAV4, red Lexus NX and silver Lexus RX, each priced against its own comparison group](docs/images/shortlist.jpg)](https://amit-dommeti.github.io/motorlist/)
 
@@ -12,9 +12,11 @@ I built this while comparing plug-in SUVs. I cared about premium audio, which of
 
 1. [Filter for plug-ins with JBL](https://amit-dommeti.github.io/motorlist/?fuel=phev&audio=jbl) and sort by **Lowest price**. The $36,100 RAV4 has an accident flag. It stays visible and drops out of the price benchmark.
 2. [Open the blue RAV4](https://amit-dommeti.github.io/motorlist/#DEMO-001). Its $39,800 asking price is $4,200 below the median of five other offers. Expand **View comparable cars** to inspect them.
-3. Move **What if the dealer adds fees?** to $1,000. The offer still beats the median, but it loses its **STEAL** badge. You now know to ask for **$320 off** to get it back.
+3. Select **Try $1,000**. The price with fees rises to $40,800, just $320 above the $40,480 **STEAL** ceiling. Open **Draft a request for $320 off** to see the exact counteroffer of $39,480 before fees. Nothing is sent.
 
-[![A $1,000 fee brings the example total to $40,800. The original STEAL rating remains visible alongside the simulated Good deal rating.](docs/images/fees.jpg)](https://amit-dommeti.github.io/motorlist/#DEMO-001)
+[Open this scenario](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001) or drag the slider to try a different amount. Copy the page URL to share the same vehicle and fees. **Reset** returns to the original offer.
+
+[![A $1,000 fee brings the example total to $40,800. The original STEAL rating remains visible alongside the simulated Good deal rating.](docs/images/fees.jpg)](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001)
 
 ## How the product changed
 
@@ -22,7 +24,7 @@ I built this while comparing plug-in SUVs. I cared about premium audio, which of
 | --- | --- | --- |
 | Which cars deserve a closer look? | Grouped offers by vehicle and matched trim, powertrain, drivetrain, year and condition. | Narrow segments sometimes leave too little evidence for a rating. |
 | What changed since I last looked? | Added [watched searches](https://amit-dommeti.github.io/motorlist/?tab=watch), price history, sticker evidence and separate certification programs. | A stricter evidence filter can hide well-equipped cars with incomplete listings. |
-| Would I take this deal in writing? | Added a purchase calculator and a quote draft. In this demo I added a fee slider that recalculates the badge while keeping the original offer visible. | The simulation adjusts one offer. Comparable sellers may also charge extra. |
+| Would I take this deal in writing? | Added a purchase calculator and a quote draft. The fee simulation now shows both prices and calculates the smallest reduction that earns the top rating. | The simulation adjusts one offer. Comparable sellers may also charge extra. |
 
 ## Run locally
 
