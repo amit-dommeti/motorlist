@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-21T14:00:00Z",
+  "listings": [
+    {
+      "vin": "JTJHKCFZ0S2054259",
+      "year": 2025,
+      "model": "NX",
+      "trim": "450h+ Luxury",
+      "condition": "CPO",
+      "price": 53683,
+      "miles": 21075,
+      "seller": "Shelly Automotive",
+      "city": "Southern California",
+      "state": "CA",
+      "url": "https://www.shellyautomotive.com/inventory/display/used/certified/2025/Lexus/NX/JTJHKCFZ0S2054259/",
+      "fuel": "Plug-in hybrid",
+      "drive": "AWD",
+      "checkedAt": "2026-12-21T14:00:00Z",
+      "sourceAgeDays": 3,
+      "priceStatus": "advertised",
+      "availability": "Check with seller",
+      "audio": "Mark Levinson",
+      "audioEvidence": "Dealer lists 17-speaker Mark Levinson premium audio.",
+      "photos": [
+        "https://images.otf3.pixelmotiondemo.com/800x600/KN334-20261207051901.jpg",
+        "https://images.otf3.pixelmotiondemo.com/800x600/HReF4-20261207051903.jpg"
+      ],
+      "features": [
+        "Panoramic roof",
+        "Head-up display",
+        "Advanced Park",
+        "360° camera"
+      ],
+      "opportunities": [],
+      "color": "Eminent White Pearl",
+      "certification": "L/Certified",
+      "notes": "Advertised final price; availability, delivery and history need confirmation."
+    },
+    {
+      "vin": "JTJHKCFZ4S2057083",
+      "year": 2025,
+      "model": "NX",
+      "trim": "450h+ Luxury",
+      "condition": "Used",
+      "price": 55026,
+      "miles": 8803,
+      "seller": "Lexus of Atlanta",
+      "city": "Atlanta",
+      "state": "GA",
+      "url": "https://www.lexusatlanta.com/used/LEXUS/2025-LEXUS-NX-450h%2B-d6325824ac183240509040addde93d9e.htm",
+      "fuel": "Plug-in hybrid",
+      "drive": "AWD",
+      "checkedAt": "2026-12-21T14:00:00Z",
+      "sourceAgeDays": 21,
+      "priceStatus": "advertised",
+      "availability": "Check with seller",
+      "audio": null,
+      "audioEvidence": "",
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofatlanta/0594/bee2a99cdb61527917a6bd01b9cd1524x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/0156/a31c13ba63a54ad81214cbe06060f9a0x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [],
+      "opportunities": [],
+      "color": "Caviar",
+      "notes": "Older indexed offer; Mark Levinson not verified."
+    }
+  ]
+}
