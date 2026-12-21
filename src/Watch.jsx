@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { BookmarkPlus, ChevronRight, TrendingDown, History, Pencil, BadgeCheck, AudioLines, ArrowRight, Car, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { money, name, count, spot } from './market.js';
 import Vehicle from './Vehicle';
+import SellerPhoto from './SellerPhoto';
 import './watch.css';
 const dt = t => new Date(t).toLocaleString('en-US', {
   month: 'short',
@@ -31,17 +32,17 @@ export const examples = [{
 export function AudioProof({
   c
 }) {
-  if (!c.audio) return <p>Premium audio is unconfirmed. Ask for the original window sticker or build sheet.</p>;
+  if (!c.audio) return <p>Premium audio is unconfirmed. {c.live && c.audioEvidence ? c.audioEvidence + ' ' : ''}Ask for the original window sticker or build sheet.</p>;
   const verified = proof(c);
   return <div className={'audProof' + (verified ? ' certified' : '')}>
     <div>
       {verified ? <BadgeCheck /> : <AudioLines />}
       <b>
-        {verified ? 'Window sticker · sample' : 'Listing only'}
+        {verified ? c.live ? 'Window sticker' : 'Window sticker · sample' : 'Listing only'}
       </b>
     </div>
     <div>
-      {verified ? 'In this example, the factory build sheet lists ' + c.audio + '.' : 'The seller lists ' + c.audio + '. Ask for a build sheet to verify it.'}
+      {c.live && c.audioEvidence ? c.audioEvidence : verified ? 'The factory build sheet lists ' + c.audio + '.' : 'The seller lists ' + c.audio + '. Ask for a build sheet to verify it.'}
     </div>
   </div>;
 }
@@ -106,6 +107,7 @@ export function PriceTrail({
 }
 
 export function WatchEditor({
+  live,
   item,
   cancel,
   save,
@@ -125,7 +127,7 @@ export function WatchEditor({
     <h2>
       {item.id ? 'Edit watch' : 'Watch this search'}
     </h2>
-    <p>This demo applies your filters to a fixed sample. Watches and targets stay in this browser.</p>
+    <p>{live ? 'Your filters apply to each inventory update.' : 'This demo applies your filters to a fixed sample.'} Watches and targets stay in this browser.</p>
     <label>
       {"Search name"}
       <input autoFocus maxLength={64} required value={label} onChange={e => setLabel(e.target.value)} />
@@ -144,6 +146,7 @@ export function WatchEditor({
 }
 
 export function WatchHome({
+  live,
   watches,
   edit,
   show,
@@ -172,7 +175,7 @@ export function WatchHome({
     <div className="activityNote">
       <span>
         {seen === 'current' ? 'You’ve seen the latest changes.' : seen ? 'Additions and price cuts since ' + seen + '.' : latest ? 'Additions and price cuts since the previous scan.' : 'First scan recorded. Future changes will appear here.'}
-        {" Sticker and steal counts show all current local matches."}
+        {live ? ' Sticker and steal counts reflect the latest listings.' : ' Sticker and steal counts show all current local matches.'}
       </span>
       {changes.drops.length + changes.added.length > 0 && <button onClick={read} className="link">Mark seen</button>}
     </div>
@@ -199,7 +202,7 @@ export function WatchHome({
           <div className="watchData">
             <button className="watchCount" onClick={() => show('watch', w)}>
               {count(list.length)}
-              {" matches "}
+              {live && w.filters.tracker === 'leads' ? (list.length === 1 ? ' lead ' : ' leads ') : ' matches '}
               <ChevronRight />
             </button>
             {w.target ? <button className="atTarget" onClick={() => show('target', w)}>{under.length} at or below {money(w.target)}</button> : <button className="link" onClick={() => edit(w)}>Set target price</button>}
@@ -207,16 +210,16 @@ export function WatchHome({
           {best && <button className="watchPick" onClick={() => open(best)}>
             {" "}
             <div className="watchArt">
-              <Vehicle car={best} />
+              {best.live ? <SellerPhoto car={best} thumbnail key={best.vin} /> : <Vehicle car={best} />}
             </div>
             <span>
               <small>
-                {best.risk ? 'Check history' : best === list[0] ? 'Lowest ask' : 'Lowest without flags'}
+                {best.risk ? 'Check history' : best.live && best.badgeLabel ? best.badgeLabel : best === list[0] ? 'Lowest ask' : 'Lowest without flags'}
                 {" · "}
                 {best.condition}
               </small>
               <b>{name(best)}</b>
-              <small>{spot(best)} · {best.distance.toFixed(1)} mi</small>
+              <small>{[spot(best), best.live ? best.distanceText : best.distance.toFixed(1) + ' mi'].filter(Boolean).join(' · ')}</small>
             </span>
             <strong>{money(best.price)}</strong>
             <ChevronRight />
@@ -267,7 +270,7 @@ export function WatchHome({
       <div>
         <h3>Inventory coverage</h3>
         <p>
-          {latest ? count(activity.continuing) + ' carried over, ' + count(activity.added) + ' added, ' + count(activity.removed) + ' absent and ' + count(activity.dropped) + ' price drops in the latest local scan.' : 'Updates compare the same VIN, seller, source and condition. A change of website alone never counts as a price cut.'}
+          {live ? 'Watches follow matching VINs in the published dealer and tracker listings. Verify availability with the seller.' : latest ? count(activity.continuing) + ' carried over, ' + count(activity.added) + ' added, ' + count(activity.removed) + ' absent and ' + count(activity.dropped) + ' price drops in the latest local scan.' : 'Updates compare the same VIN, seller, source and condition. A change of website alone never counts as a price cut.'}
         </p>
       </div>
       <button className="guide" onClick={source}>
@@ -277,3 +280,4 @@ export function WatchHome({
     </section>
   </div>;
 }
+

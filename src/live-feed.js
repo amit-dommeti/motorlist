@@ -16,14 +16,28 @@ export function normalize(c,feed) {
  if(Number.isFinite(days)&&days>=90&&c.stockEvidence) opportunities.push({id:'aged',detail:Math.floor(days)+' days from documented stock date. '+c.stockEvidence})
  if(Array.isArray(c.priceHistory)&&c.priceHistory.length>1&&Number.isFinite(c.priceHistory[0]?.price)&&c.priceHistory[0].price>c.price) opportunities.push({id:'drop',detail:'Earlier observed price '+c.priceHistory[0].price+'; current advertised price '+c.price})
  const risk=Boolean(c.risk)||opportunities.some(x=>x.id==='buyback')
- return {...c,feed,opportunities,risk,photos:[...new Set((Array.isArray(c.photos)?c.photos:[]).filter(validHttps))].slice(0,12),features:Array.isArray(c.features)?c.features.filter(x=>typeof x==='string'):[],audio:['JBL','Mark Levinson'].includes(c.audio)&&c.audioEvidence?c.audio:null}
+ return {...c,feed,opportunities,risk,photos:[...new Set((Array.isArray(c.photos)?c.photos:[]).filter(url=>validHttps(url)&&!/(?:stock[_-]?photo|generic-|place[_-]?holder|no[_-]?image|coming[_-]?soon)/i.test(url)))].slice(0,12),features:Array.isArray(c.features)?c.features.filter(x=>typeof x==='string'):[],audio:['JBL','Mark Levinson'].includes(c.audio)&&c.audioEvidence?c.audio:null}
 }
 export function mergeSnapshots(snapshots) {
  const vehicles=new Map()
  for(const {feed,data} of snapshots) for(const raw of Array.isArray(data?.listings)?data.listings:[]) {
   const row=normalize(raw,feed);if(!row)continue
   const old=vehicles.get(row.vin)
-  if(!old||Date.parse(row.checkedAt)>Date.parse(old.checkedAt)||Date.parse(row.checkedAt)===Date.parse(old.checkedAt)&&row.sourceAgeDays<old.sourceAgeDays) vehicles.set(row.vin,row)
+  if (!old) {
+   vehicles.set(row.vin, row)
+   continue
+  }
+  const current = Date.parse(row.checkedAt) - Date.parse(old.checkedAt)
+  const [latest, other] = current > 0 || current === 0 && row.sourceAgeDays < old.sourceAgeDays ? [row, old] : [old, row]
+  // A new broad scan must not erase a matching tracker's membership. A prior
+  // qualification never carries over to a different offer or newer price.
+  const sameOffer = latest.seller === other.seller && latest.condition === other.condition
+  if (sameOffer && latest.feed === 'other' && other.feed !== 'other') {
+   latest.feed = other.feed
+   latest.trackerStatus = ['lead','qualified'].includes(other.trackerStatus) ? 'lead' : 'unconfirmed'
+  }
+  if (sameOffer && latest.url === other.url && !latest.photos.length) latest.photos = other.photos
+  vehicles.set(row.vin, latest)
  }
  return [...vehicles.values()]
 }

@@ -3,10 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Calculator, Check, ChevronDown, Copy, RotateCcw } from 'lucide-react';
 import { money, name } from './market.js';
 import './costlab.css';
-const key = 'motorlist-demo-costs-v1';
 const signal = 'motorlist-costs-changed';
 
-function read() {
+function read(key) {
   try {
     const d = JSON.parse(localStorage.getItem(key));
     return d && typeof d === 'object' && !Array.isArray(d) ? d : {};
@@ -89,6 +88,7 @@ function CarBudget({
   compare,
   lowest
 }) {
+  const complete = !c.live || (has(f.tax) && has(f.fees) && (has(f.shipping) || Number.isFinite(c.shipping)));
   const field = (id, label, hint, unit, max) => <Field {...{
     id,
     label,
@@ -100,9 +100,9 @@ function CarBudget({
   }} />;
   const fields = <>
     {field('price', 'Dealer price', String(c.price))}
-    {field('fees', 'Fees & extras')}
-    {field('shipping', 'Delivery', String(c.shipping || 0))}
-    {field('tax', 'Tax rate', '0', '%', 100)}
+    {field('fees', 'Fees & extras', c.live ? 'Enter' : '0')}
+    {field('shipping', 'Delivery', c.live && c.shipping == null ? 'Enter' : String(c.shipping || 0))}
+    {field('tax', 'Tax rate', c.live ? 'Enter' : '0', '%', 100)}
     {field('down', 'Cash + net trade')}
     {field('apr', 'APR', 'Enter', '%', 100)}
     {field('term', 'Loan term', 'Enter', 'mo', 240)}
@@ -126,12 +126,12 @@ function CarBudget({
     {compare && <button className="cl-action cl-apply" type="button" onClick={apply}>Use these tax and loan terms for all</button>}
     <div className="cl-out">
       <div>
-        <span>Estimated out the door</span>
+        <span>{complete ? 'Estimated out the door' : 'Estimated subtotal'}</span>
         <b>{money(x.total)}</b>
       </div>
       <div>
         <span>Tax included</span>
-        <strong>{money(x.tax)}</strong>
+        <strong>{c.live && !has(f.tax) ? '—' : money(x.tax)}</strong>
       </div>
       <div>
         <span>Amount financed</span>
@@ -148,6 +148,7 @@ function CarBudget({
         <strong>{money(x.interest)}</strong>
       </div>
       {x.monthly === null && <small>Enter both APR and months for loan estimates.</small>}
+      {!complete && <small>Estimates omit unknown costs. Enter tax, extra fees and delivery, using 0 if none apply.</small>}
       {amt(f.down) > x.total && <small>Cash and trade cover the entire estimate.</small>}
       {compare && <small className="cl-vs">
         {x.total === lowest ? 'Lowest estimated total' : money(x.total - lowest) + ' above the lowest estimate'}
@@ -172,10 +173,12 @@ function CarBudget({
 export default function CostLab({
   list
 }) {
+  const live = Boolean(list?.[0]?.live);
+  const key = live ? 'motorlist-live-costs-v1' : 'motorlist-demo-costs-v1';
   const [book, setBook] = useState({});
   const [notice, setNotice] = useState('');
   useEffect(() => {
-    const sync = () => setBook(read());
+    const sync = () => setBook(read(key));
     sync();
     window.addEventListener(signal, sync);
     window.addEventListener('storage', sync);
@@ -183,7 +186,7 @@ export default function CostLab({
       window.removeEventListener(signal, sync);
       window.removeEventListener('storage', sync);
     };
-  }, []);
+  }, [key]);
   function update(patch, msg = '') {
     const next = {
       ...book,
@@ -213,8 +216,8 @@ export default function CostLab({
   const lowest = Math.min(...rows.map(r => r.x.total));
   const compare = rows.length > 1;
   const filled = rows.every(({
-    f
-  }) => has(f.fees) && has(f.tax));
+    f, c
+  }) => has(f.fees) && has(f.tax) && (!live || has(f.shipping) || Number.isFinite(c.shipping)));
   const apply = ({
     tax,
     down,
@@ -238,7 +241,7 @@ export default function CostLab({
       <ChevronDown />
     </summary>
     <div className="cl-body">
-      <div className="cl-note">Use the dealer’s selling price before taxes, fees and delivery. Blank prices follow the listing. Enter tax and fees for a fuller estimate.</div>
+      <div className="cl-note">{live ? 'Blank prices use the advertised amount. Add only charges the seller excluded. Confirm eligibility for any conditional price before calculating payments.' : 'Use the dealer’s selling price before taxes, fees and delivery. Blank prices follow the listing. Enter tax and fees for a fuller estimate.'}</div>
       <div className="cl-cards" style={{
         '--cl-count': rows.length
       }}>
@@ -264,3 +267,4 @@ export default function CostLab({
     </div>
   </details>;
 }
+

@@ -1,7 +1,7 @@
 {
   "name": "motorlist",
   "version": "1.0.0",
-  "description": "Explore and challenge price comparisons using synthetic vehicle listings.",
+  "description": "Search VIN-specific inventory, watch listings and compare dealer prices.",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },

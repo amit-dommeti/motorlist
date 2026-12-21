@@ -75,15 +75,16 @@ export default function Scenario({car}) {
       <output htmlFor="extras">{money(fees)}</output>
     </div>
     <div className="feeComparison" aria-live="polite" aria-atomic="true">
-      <BadgePrice label="Before fees" amount={offer.original} rate={car.rate}/>
-      <BadgePrice label="With fees" amount={offer.total} rate={offer.rate}/>
+      <BadgePrice label={car.live ? 'Listing subtotal' : 'Before fees'} amount={offer.original} rate={car.rate}/>
+      <BadgePrice label={car.live ? 'With extra fees' : 'With fees'} amount={offer.total} rate={offer.rate}/>
       <Budget offer={offer}/>
     </div>
     <small className="feeRule">
       STEAL requires at least 8% and $3,000 below the median{car.condition === 'New'
-        ? ', plus a price below MSRP.' : '.'} Totals include delivery and exclude tax.
+        ? ', plus a price below MSRP.' : '.'} Totals include known delivery charges and exclude tax.
     </small>
     {offer.counter != null &&
       <Quote label={'Draft a request for ' + money(offer.cut) + ' off'} text={feeRequest(car, offer)}/>}
   </section>
 }
+

@@ -323,7 +323,7 @@ thead button { text-align: left; }
   .brand svg { width: 32px; }
   .loc { gap: 4px; font-size: .8rem; }
   .loc svg { width: 16px; }
-  .quick { margin-left: -4.25vw; margin-right: -4.25vw; padding: 0 4.25vw; }
+  .quick { margin-inline: -4.64%; padding: 0 4.64%; }
   .carText { padding: 14px 17px 0; }
   .price strong { font-size: 1.46rem; }
   .price span { font-size: .825rem; }
@@ -446,3 +446,16 @@ thead button { text-align: left; }
 .opp-tags .opp-risk,.opp-tag.opp-risk {background:#fff4e5;border-color:#f3c98d;color:#894900;}
 .opp-detail {border-top:1px solid var(--edge);padding:9px 0;}
 .opp-detail p {margin-top:5px;}
+
+.refresh { color: var(--blue); width: 30px; height: 34px; flex-shrink: 0; }
+.refresh svg { width: 17px; height: 17px; }
+.refresh:disabled { opacity: .6; }
+.expandArea { display: flex; margin: 0 auto 18px; }
+.feedIssue { color: var(--grey); font-size: .9rem; margin-bottom: 16px; }
+@media (max-width: 1050px) {
+  .heading:has(.findMatch) .time>span { display: none; }
+}
+@media (min-width: 571px) and (max-width: 680px) {
+  .heading:has(.findMatch) .time { gap: 2px; }
+  .heading:has(.findMatch) .guide { padding: 8px 6px; }
+}

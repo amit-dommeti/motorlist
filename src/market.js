@@ -3,10 +3,13 @@ export const money = n => n == null ? '—' : '$' + Math.round(n).toLocaleString
 export const count = n => n.toLocaleString('en-US')
 export const name = c => [c.year, c.model === 'RAV4' ? 'Toyota RAV4' : 'Lexus ' + c.model, c.trim].join(' ')
 export const cost = c => c.price + (Number(c.shipping) || 0)
-export const spot = c => c.pickupOnly ? 'Atlanta pickup' : c.city + ', ' + c.state
+export const spot = c => c.pickupOnly ? 'Atlanta pickup' : [c.city, c.state].filter(Boolean).join(', ') || 'Location unlisted'
 export const rates = ['STEAL', 'Good deal', 'Fair price', 'High price', 'Bad deal', 'Limited data', 'Check history']
 
 function comparable(c) {
+  if (c.live && (c.priceStatus !== 'verified' || c.historyStatus !== 'clean'
+    || c.availability !== 'Advertised in stock' || !(c.sourceDays <= 2)
+    || !Number.isFinite(c.distance) || c.distance > 150)) return false
   return !c.risk && !c.pickupOnly && c.drive && c.fuel && c.fuel !== 'Unlisted'
     && c.trim && !['Trim unlisted', 'Base'].includes(c.trim)
     && (c.condition !== 'CPO' || c.certification)
@@ -15,7 +18,7 @@ function comparable(c) {
 
 function segment(c) {
   const program = c.condition === 'CPO' ? c.certification : ''
-  return [c.year, c.model, c.trim, c.fuel, c.condition, c.drive, program].join('|')
+  return [c.year, c.model, c.trim, c.fuel, c.condition, c.drive, program, c.live ? c.audio || '' : ''].join('|')
 }
 
 function sameMileageBand(a, b) {

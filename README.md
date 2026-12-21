@@ -2,13 +2,13 @@
 
 ## Real inventory mode
 
-The default [live inventory](https://amit-dommeti.github.io/motorlist/) reads public VIN-specific dealer snapshots from `data/rx.json`, `data/new.json`, `data/used.json` and `data/other.json`. It refreshes the published feeds automatically while open and on demand; this is periodically checked public inventory, not a real-time dealer reservation/API. Photos link to the vehicle’s original dealer gallery; failed images show a no-photo state. Verified tracker matches are separate from leads and unknown fees/audio/availability are not silently filled. The original fictional comparison tools remain in [sample mode](https://amit-dommeti.github.io/motorlist/?demo=1).
+The default [live inventory](https://amit-dommeti.github.io/motorlist/) reads public VIN-specific dealer snapshots from `data/rx.json`, `data/new.json`, `data/used.json` and `data/other.json`. It refreshes the published feeds automatically while open and on demand; this is periodically checked public inventory, not a real-time dealer reservation/API. Photos link to the vehicle’s original dealer gallery; failed images show a no-photo state. Verified tracker matches are separate from leads and unknown fees/audio/availability are not silently filled. The original inventory, Watch, Saved, Compare and matching tools work with these feeds. [Tracker leads](https://amit-dommeti.github.io/motorlist/?tracker=leads) include out-of-area listings. Synthetic fixtures stay in [sample mode](https://amit-dommeti.github.io/motorlist/?demo=1).
 
 See [feed contract](data/README.md) for evidence, refresh, and privacy rules.
 
 **How much can a dealer add before a great price stops being a great price?** Motorlist compares similar SUVs, shows the offers behind each rating and lets a buyer test a quote before calling a seller.
 
-[Open the demo](https://amit-dommeti.github.io/motorlist/) · [See what a $1,000 fee changes](https://amit-dommeti.github.io/motorlist/?demo=1&fees=1000#DEMO-001) · [Read the design decisions](docs/decisions.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
+[Open Motorlist](https://amit-dommeti.github.io/motorlist/) · [See what a $1,000 fee changes](https://amit-dommeti.github.io/motorlist/?demo=1&fees=1000#DEMO-001) · [Read the design decisions](docs/decisions.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
 [![Inventory with a blue RAV4, red Lexus NX and silver Lexus RX, each priced against its own comparison group](docs/images/shortlist.jpg)](https://amit-dommeti.github.io/motorlist/)
 
@@ -16,11 +16,11 @@ I built this while comparing plug-in SUVs. I cared about premium audio, which of
 
 ## Find hidden deal opportunities
 
-[Try retired loaners](https://amit-dommeti.github.io/motorlist/?opportunity=loaner) or [aged inventory](https://amit-dommeti.github.io/motorlist/?opportunity=aged). Filter by documented sample opportunity, view supporting evidence on each vehicle, and save the filter as a watched search. Signals are independent of the price grade: certification, prior use, inventory age, clearance, lease returns, cancelled orders, trade-ins, transfers, cosmetic damage, buyback risks, promotional finance and price history never stack into an invented discount. A first-seen date is not actual lot age. All opportunity records in the public demo are fictional; live sourcing and alerts are not implemented here.
+[Try retired loaners](https://amit-dommeti.github.io/motorlist/?opportunity=loaner) or [aged inventory](https://amit-dommeti.github.io/motorlist/?opportunity=aged). Filter by documented opportunity, view supporting evidence on each vehicle, and save the filter as a watched search. Signals are independent of the price grade: certification, prior use, inventory age, clearance, lease returns, cancelled orders, trade-ins, transfers, cosmetic damage, buyback risks, promotional finance and price history never stack into an invented discount. A first-seen date is not actual lot age. Only the optional demo uses fictional opportunities. Browser watches track published changes locally.
 
 ## Find a match
 
-[Try Find my match](https://amit-dommeti.github.io/motorlist/?match=1) with the $45,000 budget and sticker-verified audio. Switch from **Lowest price** to **Most below median**. The $35,600 NX is cheapest, but the $39,800 RAV4 beats its own local median by $4,200. Change the budget to $37,000 and choose **Plug-in hybrid** to see the exact gap without quietly relaxing your requirements.
+[Try Find my match](https://amit-dommeti.github.io/motorlist/?demo=1&match=1) with the $45,000 budget and sticker-verified audio. Switch from **Lowest price** to **Most below median**. The $35,600 NX is cheapest, but the $39,800 RAV4 beats its own local median by $4,200. Change the budget to $37,000 and choose **Plug-in hybrid** to see the exact gap without quietly relaxing your requirements.
 
 ## Try a decision in under a minute
 
@@ -52,6 +52,7 @@ npm run dev
 
 Open [localhost on port 4173](http://127.0.0.1:4173/). Run `npm run build` to generate a static site in `dist/`.
 
-This edition uses **40 fictional vehicles**, including one pickup-only listing hidden by default. All sellers, identifiers, prices, histories and equipment evidence are simulated. The browser stores saved vehicles, watched searches, comparison selections and calculator inputs locally. No sign-in, live inventory, outbound messages or location access.
+The optional sample mode uses **40 fictional vehicles**, including one pickup-only listing hidden by default. All sellers, identifiers, prices, histories and equipment evidence are simulated. The browser stores saved vehicles, watched searches, comparison selections and calculator inputs locally. The demo needs no sign-in, live inventory, outbound messages or device location access.
 
 [How the benchmark works](docs/decisions.md#how-a-badge-is-earned) · [Source map](docs/decisions.md#source-map) · [Regression tests](tests/market.test.js)
+

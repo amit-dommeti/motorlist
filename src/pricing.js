@@ -33,6 +33,16 @@ export function request(c, x) {
   const other = (c.links || []).filter(l => l.price > 0 && l.price < c.price).sort((a, b) => a.price - b.price)[0];
   const best = Math.min(x.price, c.price, other?.price ?? Infinity);
   const ask = x.target && x.target < best ? x.target : best;
-  const proof = c.sticker ? 'Could you confirm the factory ' + brand + ' system shown on the window sticker?' : 'Could you send the original window sticker or build sheet for this VIN so I can check for factory ' + brand + ' audio?';
-  return ['Hi, is the ' + name(c) + ' (' + c.fuel + ', VIN ' + c.vin + ') still available at ' + c.seller + '?', 'I saw it listed for ' + money(c.price) + ' on ' + (c.source === 'Dealer' ? 'your website' : c.source) + '.' + (other ? ' I also saw ' + money(other.price) + ' on ' + other.label + ' for the same VIN.' : '') + ' Could you do ' + money(ask) + ' before taxes and fees, without a trade or required financing?', 'Please send your written out-the-door total for Atlanta, GA, showing the selling price, taxes, title, registration, dealer fees, delivery and any required add-ons separately. Please flag any conditional rebates and the quote expiration date.', proof + (c.condition === 'New' ? '' : ' Please also share the vehicle history report and any certification details.') + ' Thank you!'].join('\n\n');
+  const proof = c.sticker && c.audio ? 'Could you confirm the factory ' + brand + ' system shown on the window sticker?' : 'Could you send the original window sticker or build sheet for this VIN so I can check for factory ' + brand + ' audio?';
+  const source = c.live ? c.url : c.source === 'Dealer' ? 'your website' : c.source;
+  const terms = c.live ? ' including all required dealer charges, before tax, title and registration' : ' before taxes and fees';
+  return [
+    'Hi, is the ' + name(c) + ' (' + [c.fuel, 'VIN ' + c.vin].filter(Boolean).join(', ') + ') still available at ' + c.seller + '?',
+    'I saw it listed for ' + money(c.price) + (source ? ' on ' + source : '') + '.'
+      + (other ? ' I also saw ' + money(other.price) + ' on ' + other.label + ' for the same VIN.' : '')
+      + ' Could you do ' + money(ask) + terms + ', without a trade or required financing?',
+    'Please send your written out-the-door total for Atlanta, GA, showing the selling price, taxes, title, registration, dealer fees, delivery and any required add-ons separately. Please flag any conditional rebates and the quote expiration date.',
+    proof + (c.condition === 'New' ? '' : ' Please also share the vehicle history report and any certification details.') + ' Thank you!'
+  ].join('\n\n');
 }
+
