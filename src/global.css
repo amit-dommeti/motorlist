@@ -440,3 +440,9 @@ thead button { text-align: left; }
 @media (max-width: 590px) {
   .scenario { padding: 12px; }
 }
+
+.opp-tags { display:flex; flex-wrap:wrap; gap:5px; margin:8px 0; }
+.opp-tags span,.opp-tag {display:inline-block; max-width:100%; font-size:.72rem; font-weight:650; padding:3px 7px; border:1px solid #bcd8d1; border-radius:5px; background:#eef8f5; color:#176956; overflow-wrap:anywhere;}
+.opp-tags .opp-risk,.opp-tag.opp-risk {background:#fff4e5;border-color:#f3c98d;color:#894900;}
+.opp-detail {border-top:1px solid var(--edge);padding:9px 0;}
+.opp-detail p {margin-top:5px;}
