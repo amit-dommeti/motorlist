@@ -1,0 +1,7 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {normalize,mergeSnapshots,age,qualifies,priceRating} from '../src/live-feed.js'
+const row={vin:'JTJCJMGA8R2019393',year:2024,model:'RX',trim:'450h+ Luxury',condition:'CPO',price:57500,url:'https://example.com/vin',checkedAt:'2026-12-21T13:00:00Z',sourceAgeDays:0,certification:'L/Certified',photos:['javascript:alert(1)','https://example.com/photo.jpg'],audio:'Mark Levinson',audioEvidence:'VIN option',priceStatus:'advertised',trackerStatus:'lead'}
+test('invalid VINs and placeholder demo records are never accepted',()=>{assert.equal(normalize({...row,vin:'DEMO-001'},'rx'),null);assert.equal(normalize({...row,url:'javascript:void(0)'},'rx'),null)})
+test('deduplicate VINs and keep newest observation',()=>{const merged=mergeSnapshots([{feed:'rx',data:{listings:[row]}},{feed:'other',data:{listings:[{...row,price:55000,checkedAt:'2026-12-21T14:00:00Z'}]}}]);assert.equal(merged.length,1);assert.equal(merged[0].price,55000);assert.equal(merged[0].photos.length,1);assert.ok(merged[0].opportunities.some(x=>x.id==='cpo'))})
+test('do not qualify advertised or stale or poorly documented deals',()=>{const now=Date.parse('2026-12-21T15:00:00Z');const c=normalize({...row,trackerStatus:'qualified'},'rx');assert.equal(qualifies(c,now),false);assert.equal(priceRating(c,[],now).label,'Advertised price');assert.equal(age({...c,sourceAgeDays:30},now),30);assert.equal(qualifies({...c,priceStatus:'verified',availability:'Advertised in stock',historyStatus:'clean'},now),true)})
