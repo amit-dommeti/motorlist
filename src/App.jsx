@@ -1,3 +1,4 @@
+import {categories, labels} from './opportunities.js'
 import MatchFinder from './MatchFinder'
 import {Compass} from 'lucide-react'
 import {listingUrl} from './fees.js'
@@ -109,9 +110,9 @@ function Guide({
 }
 
 function csvExport(data) {
-  const cols = ['year', 'model', 'trim', 'condition', 'fuel', 'drive', 'price', 'miles', 'shipping', 'audio', 'seller', 'city', 'state', 'distance', 'pickupOnly', 'rating', 'median', 'certification', 'risk', 'firstSeen', 'priceChange', 'changedAt', 'vin'];
+  const cols = ['year', 'model', 'trim', 'condition', 'fuel', 'drive', 'price', 'miles', 'shipping', 'audio', 'seller', 'city', 'state', 'distance', 'pickupOnly', 'rating', 'median', 'certification', 'risk', 'firstSeen', 'priceChange', 'changedAt', 'opportunities', 'vin'];
   const cell = v => '"' + String(v ?? '').replace(/^([@+=-])/, "'$1").replaceAll('"', '""') + '"';
-  const txt = [cols.join(','), ...data.map(c => cols.map(k => cell(k === 'rating' ? rates[c.rate] : c[k])).join(','))].join('\r\n');
+  const txt = [cols.join(','), ...data.map(c => cols.map(k => cell(k === 'rating' ? rates[c.rate] : k === 'opportunities' ? c.opportunities?.map(x=>x.label).join('; ') : c[k])).join(','))].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([txt], {
     type: 'text/csv'
@@ -133,7 +134,7 @@ export default function App() {
       activity
     } = sample();
     return {
-      inventory: prepare(cars),
+      inventory: prepare(cars, updated),
       updated,
       activity
     };
@@ -187,6 +188,7 @@ export default function App() {
     });
     if (u.get('tab') === 'watch') setTab('Watch');
     else if (u.get('match') === '1') setPanel('match');
+    if (labels[u.get('opportunity')]) setF(f => ({...f, opportunities: [u.get('opportunity')]}));
     if (u.get('proof') === 'sticker') setF(f => ({
       ...f,
       proof: true
@@ -331,6 +333,10 @@ export default function App() {
     <FilterGroup label="Condition">
       {checkGroup('status', counts([['New', 'New'], ['Used', 'Used'], ['CPO', 'Certified pre-owned']], 'condition'))}
     </FilterGroup>
+    <FilterGroup label="Hidden deal opportunities">
+      {checkGroup('opportunities', categories.map(([id,label])=>[id,label,base.filter(c=>c.opportunities?.some(x=>x.id===id)).length]))}
+      <button className="link ratingInfo" onClick={()=>setPanel('opportunity')}>How to use these signals</button>
+    </FilterGroup>
     <FilterGroup label="Distance">
       {select('radius', [10, 25, 50, 75, 100, 125, 150].map(i => [String(i), 'Within ' + i + ' miles']), null, 'Radius')}
       <label className="tick">
@@ -431,6 +437,7 @@ export default function App() {
           <span>{c.color}</span>
         </>}
       </div>
+      {!!c.opportunities?.length && <div className="opp-tags">{c.opportunities.slice(0,3).map(x=><span key={x.id} className={x.risk?'opp-risk':''} title={x.detail}>{x.label}</span>)}{c.opportunities.length>3 && <span>+{c.opportunities.length-3}</span>}</div>}
       <div className="price">
         <strong>{money(c.price)}</strong>
         {c.rate === 6 ? <span className="flag">{c.risk}</span> : c.median ? <span className={c.rate <= 1 ? 'gain' : c.rate >= 3 ? 'loss' : ''}>{delta(c)}</span> : c.shipping > 0 ? <span>+ {money(c.shipping)} shipping</span> : c.priceChange < 0 ? <span className="gain">Down {money(-c.priceChange)}</span> : null}
@@ -580,7 +587,7 @@ export default function App() {
           </div>
           {filters.some(([k]) => !['q', 'audio', 'power', 'rating'].includes(k) || k === 'power' && f.power.some(x => x !== 'Plug-in hybrid') || k === 'rating' && f.rating.some(x => x !== 0)) && <div className="chips">
             {filters.flatMap(([key, val]) => (Array.isArray(val) ? val : [val]).map(x => [key, x])).filter(([k, x]) => !['q', 'audio'].includes(k) && !(k === 'rating' && x === 0) && !(k === 'power' && x === 'Plug-in hybrid')).map(([k, x]) => <button key={k + x} onClick={() => field(k, Array.isArray(f[k]) ? check(f[k], x) : defaults[k])}>
-              {k === 'rating' ? rates[x] : k === 'min' ? 'From ' + money(x) : k === 'max' ? 'To ' + money(x) : k === 'radius' ? x + ' mi' : k === 'odometer' ? 'Up to ' + count(+x) + ' mi' : k === 'online' ? 'Atlanta pickup' : k === 'safe' ? 'No warnings' : k === 'proof' ? 'Sticker verified' : k === 'arrivals' ? 'Just added' : k === 'drops' ? 'Price drops' : String(x)}
+              {k === 'opportunities' ? labels[x] : k === 'rating' ? rates[x] : k === 'min' ? 'From ' + money(x) : k === 'max' ? 'To ' + money(x) : k === 'radius' ? x + ' mi' : k === 'odometer' ? 'Up to ' + count(+x) + ' mi' : k === 'online' ? 'Atlanta pickup' : k === 'safe' ? 'No warnings' : k === 'proof' ? 'Sticker verified' : k === 'arrivals' ? 'Just added' : k === 'drops' ? 'Price drops' : String(x)}
               <X />
             </button>)}
           </div>}
@@ -634,6 +641,7 @@ export default function App() {
       }} />
     </Modal>}
     {panel === 'match' && <MatchFinder inventory={data} suspended={Boolean(selected)} open={open} close={() => toggleFinder(false)}/>}
+    {panel === 'opportunity' && <Modal type="smallDialog" close={()=>setPanel('')}><div className="pad"><h2>Hidden deal opportunities</h2><p>These sample inventory signals help you find a negotiating angle. They do not establish a bargain, and overlapping tags never multiply estimated savings.</p>{categories.map(([id,label,detail])=><div className="rule" key={id}><b>{label}</b><span>{detail}</span></div>)}<p>Buybacks and other serious history flags cannot earn a bargain badge. Confirm real availability, title, equipment, itemized fees, in-service date and financing conditions.</p></div></Modal>}
     {panel === 'guide' && <Guide close={() => setPanel('')} />}
     {panel === 'filter' && <Modal type="mobilePanel" close={() => setPanel('')}>
       {sidebar}
