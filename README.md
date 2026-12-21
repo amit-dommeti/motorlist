@@ -1,8 +1,14 @@
 # Motorlist
 
+## Real inventory mode
+
+The default [live inventory](https://amit-dommeti.github.io/motorlist/) reads public VIN-specific dealer snapshots from `data/rx.json`, `data/new.json`, `data/used.json` and `data/other.json`. It refreshes the published feeds automatically while open and on demand; this is periodically checked public inventory, not a real-time dealer reservation/API. Photos link to the vehicle’s original dealer gallery; failed images show a no-photo state. Verified tracker matches are separate from leads and unknown fees/audio/availability are not silently filled. The original fictional comparison tools remain in [sample mode](https://amit-dommeti.github.io/motorlist/?demo=1).
+
+See [feed contract](data/README.md) for evidence, refresh, and privacy rules.
+
 **How much can a dealer add before a great price stops being a great price?** Motorlist compares similar SUVs, shows the offers behind each rating and lets a buyer test a quote before calling a seller.
 
-[Open the demo](https://amit-dommeti.github.io/motorlist/) · [See what a $1,000 fee changes](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001) · [Read the design decisions](docs/decisions.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
+[Open the demo](https://amit-dommeti.github.io/motorlist/) · [See what a $1,000 fee changes](https://amit-dommeti.github.io/motorlist/?demo=1&fees=1000#DEMO-001) · [Read the design decisions](docs/decisions.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
 [![Inventory with a blue RAV4, red Lexus NX and silver Lexus RX, each priced against its own comparison group](docs/images/shortlist.jpg)](https://amit-dommeti.github.io/motorlist/)
 
@@ -18,20 +24,20 @@ I built this while comparing plug-in SUVs. I cared about premium audio, which of
 
 ## Try a decision in under a minute
 
-1. [Filter for plug-ins with JBL](https://amit-dommeti.github.io/motorlist/?fuel=phev&audio=jbl) and sort by **Lowest price**. The $36,100 RAV4 has an accident flag. It stays visible and drops out of the price benchmark.
+1. [Filter for plug-ins with JBL](https://amit-dommeti.github.io/motorlist/?demo=1&fuel=phev&audio=jbl) and sort by **Lowest price**. The $36,100 RAV4 has an accident flag. It stays visible and drops out of the price benchmark.
 2. [Open the blue RAV4](https://amit-dommeti.github.io/motorlist/#DEMO-001). Its $39,800 asking price is $4,200 below the median of five other offers. Expand **View comparable cars** to inspect them.
 3. Select **Try $1,000**. The price with fees rises to $40,800, just $320 above the $40,480 **STEAL** ceiling. Open **Draft a request for $320 off** to see the exact counteroffer of $39,480 before fees. Nothing is sent.
 
-[Open this scenario](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001) or drag the slider to try a different amount. Copy the page URL to share the same vehicle and fees. **Reset** returns to the original offer.
+[Open this scenario](https://amit-dommeti.github.io/motorlist/?demo=1&fees=1000#DEMO-001) or drag the slider to try a different amount. Copy the page URL to share the same vehicle and fees. **Reset** returns to the original offer.
 
-[![A $1,000 fee brings the example total to $40,800. The original STEAL rating remains visible alongside the simulated Good deal rating.](docs/images/fees.jpg)](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001)
+[![A $1,000 fee brings the example total to $40,800. The original STEAL rating remains visible alongside the simulated Good deal rating.](docs/images/fees.jpg)](https://amit-dommeti.github.io/motorlist/?demo=1&fees=1000#DEMO-001)
 
 ## How the product changed
 
 | Question | What I changed | Tradeoff |
 | --- | --- | --- |
 | Which cars deserve a closer look? | Grouped offers by vehicle and matched trim, powertrain, drivetrain, year and condition. | Narrow segments sometimes leave too little evidence for a rating. |
-| What changed since I last looked? | Added [watched searches](https://amit-dommeti.github.io/motorlist/?tab=watch), price history, sticker evidence and separate certification programs. | A stricter evidence filter can hide well-equipped cars with incomplete listings. |
+| What changed since I last looked? | Added [watched searches](https://amit-dommeti.github.io/motorlist/?demo=1&tab=watch), price history, sticker evidence and separate certification programs. | A stricter evidence filter can hide well-equipped cars with incomplete listings. |
 | Would I take this deal in writing? | Added a purchase calculator and a quote draft. The fee simulation now shows both prices and calculates the smallest reduction that earns the top rating. | The simulation adjusts one offer. Comparable sellers may also charge extra. |
 
 ## Run locally
