@@ -8,6 +8,10 @@
 
 I built this while comparing plug-in SUVs. I cared about premium audio, which often appears in a seller’s description without any supporting paperwork. I also kept seeing the same vehicle at different prices. That led to two design choices. Give each vehicle one vote in the benchmark, and let the buyer distinguish a seller’s claim from equipment documented on a window sticker.
 
+## Find hidden deal opportunities
+
+[Try retired loaners](https://amit-dommeti.github.io/motorlist/?opportunity=loaner) or [aged inventory](https://amit-dommeti.github.io/motorlist/?opportunity=aged). Filter by documented sample opportunity, view supporting evidence on each vehicle, and save the filter as a watched search. Signals are independent of the price grade: certification, prior use, inventory age, clearance, lease returns, cancelled orders, trade-ins, transfers, cosmetic damage, buyback risks, promotional finance and price history never stack into an invented discount. A first-seen date is not actual lot age. All opportunity records in the public demo are fictional; live sourcing and alerts are not implemented here.
+
 ## Find a match
 
 [Try Find my match](https://amit-dommeti.github.io/motorlist/?match=1) with the $45,000 budget and sticker-verified audio. Switch from **Lowest price** to **Most below median**. The $35,600 NX is cheapest, but the $39,800 RAV4 beats its own local median by $4,200. Change the budget to $37,000 and choose **Plug-in hybrid** to see the exact gap without quietly relaxing your requirements.
