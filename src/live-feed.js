@@ -1,0 +1,55 @@
+import {categories} from './opportunities.js'
+export const feeds = ['rx','new','used','other']
+export const feedLabels = {rx:'Lexus RX',new:'New RAV4',used:'Used RAV4',other:'Other SUVs'}
+export const validHttps = url => {try {return new URL(url).protocol==='https:'}catch{return false}}
+const ids = new Set(categories.map(x=>x[0]))
+const DAY=86400000
+export function age(c, now=Date.now()) {
+ const observed=Date.parse(c.checkedAt)
+ return Number.isFinite(observed) ? Math.max(0,Math.floor((now-observed)/DAY)) + (Number.isFinite(c.sourceAgeDays)?Math.max(0,c.sourceAgeDays):8) : Infinity
+}
+export function normalize(c,feed) {
+ if(!c || !/^[A-HJ-NPR-Z0-9]{17}$/.test(c.vin)||!['RX','NX','RAV4'].includes(c.model)||!['New','Used','CPO'].includes(c.condition)||!Number.isFinite(c.price)||c.price<=0||!validHttps(c.url)||!Number.isFinite(Date.parse(c.checkedAt))||!Number.isInteger(c.year)) return null
+ const opportunities=(Array.isArray(c.opportunities)?c.opportunities:[]).filter(x=>ids.has(x?.id)&&typeof x.detail==='string'&&x.detail.trim()&&!['cpo','aged','drop'].includes(x.id))
+ if(c.condition==='CPO'&&['L/Certified','Toyota Gold Certified','Toyota Silver Certified'].includes(c.certification)) opportunities.push({id:'cpo',detail:'Manufacturer certification advertised by seller: '+c.certification})
+ const days=(Date.parse(c.checkedAt)-Date.parse(c.stockedAt))/DAY
+ if(Number.isFinite(days)&&days>=90&&c.stockEvidence) opportunities.push({id:'aged',detail:Math.floor(days)+' days from documented stock date. '+c.stockEvidence})
+ if(Array.isArray(c.priceHistory)&&c.priceHistory.length>1&&Number.isFinite(c.priceHistory[0]?.price)&&c.priceHistory[0].price>c.price) opportunities.push({id:'drop',detail:'Earlier observed price '+c.priceHistory[0].price+'; current advertised price '+c.price})
+ const risk=Boolean(c.risk)||opportunities.some(x=>x.id==='buyback')
+ return {...c,feed,opportunities,risk,photos:[...new Set((Array.isArray(c.photos)?c.photos:[]).filter(validHttps))].slice(0,12),features:Array.isArray(c.features)?c.features.filter(x=>typeof x==='string'):[],audio:['JBL','Mark Levinson'].includes(c.audio)&&c.audioEvidence?c.audio:null}
+}
+export function mergeSnapshots(snapshots) {
+ const vehicles=new Map()
+ for(const {feed,data} of snapshots) for(const raw of Array.isArray(data?.listings)?data.listings:[]) {
+  const row=normalize(raw,feed);if(!row)continue
+  const old=vehicles.get(row.vin)
+  if(!old||Date.parse(row.checkedAt)>Date.parse(old.checkedAt)||Date.parse(row.checkedAt)===Date.parse(old.checkedAt)&&row.sourceAgeDays<old.sourceAgeDays) vehicles.set(row.vin,row)
+ }
+ return [...vehicles.values()]
+}
+export function qualifies(c,now=Date.now()) {
+ return c.trackerStatus==='qualified'&&c.priceStatus==='verified'&&age(c,now)<=2&&c.audio&&c.audioEvidence&&c.historyStatus==='clean'&&!c.risk&&c.availability==='Advertised in stock'
+}
+export function priceRating(c,rows,now=Date.now()) {
+ if(c.risk)return {label:'Check history'}
+ if(age(c,now)>7)return {label:'Older source'}
+ if(c.priceStatus!=='verified')return {label:c.priceStatus==='conditional'?'Price unconfirmed':'Advertised price'}
+ const eligible=x=>x.priceStatus==='verified'&&age(x,now)<=2&&!x.risk&&x.historyStatus==='clean'&&x.availability==='Advertised in stock'
+ if(!eligible(c))return {label:'Limited evidence'}
+ const peers=rows.filter(x=>x.vin!==c.vin&&eligible(x)&&x.model===c.model&&x.year===c.year&&x.trim===c.trim&&x.condition===c.condition&&x.certification===c.certification&&x.fuel===c.fuel&&x.drive===c.drive&&x.audio===c.audio&&(c.condition==='New'||Number.isFinite(c.miles)&&Number.isFinite(x.miles)&&Math.abs(c.miles-x.miles)<=15000))
+ if(peers.length<4||new Set(peers.map(x=>x.seller)).size<2)return {label:'Limited comparables'}
+ const p=peers.map(x=>x.price).sort((a,b)=>a-b),m=(p[Math.floor(p.length/2)]+p[Math.ceil(p.length/2)-1])/2,d=m-c.price
+ return {label:d>=3000&&d/m>=.08?'STEAL':d/m>=.03?'Good deal':d/m<=-.08?'Bad deal':d/m<=-.03?'High price':'Fair price',median:m,savings:d}
+}
+export async function loadFeeds(fetcher=fetch) {
+ const results=await Promise.allSettled(feeds.map(async feed=>{
+  const path='data/'+feed+'.json'
+  // Raw GitHub is the refreshable public data endpoint; bundled snapshot is offline fallback.
+  for(const url of ['https://raw.githubusercontent.com/amit-dommeti/motorlist/main/'+path+'?v='+Date.now(), './'+path]) {
+   try {const r=await fetcher(url,{cache:'no-store',signal:AbortSignal.timeout(8500)});if(!r.ok)continue;const data=await r.json();if(data.schema!==1||!Array.isArray(data.listings)||!Number.isFinite(Date.parse(data.updatedAt)))continue;return {feed,data,fallback:url.startsWith('./')}}catch{}
+  }
+  throw new Error(feed+' unavailable')
+ }))
+ const snapshots=results.filter(x=>x.status==='fulfilled').map(x=>x.value)
+ return {vehicles:mergeSnapshots(snapshots),snapshots,failed:results.length-snapshots.length}
+}
