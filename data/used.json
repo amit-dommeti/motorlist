@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-21T14:00:00Z",
+  "listings": [
+    {
+      "vin": "JTM7ERAV7TJ009470",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XSE",
+      "condition": "CPO",
+      "price": 49063,
+      "miles": 4579,
+      "seller": "Titan Motor Group",
+      "city": "Jamaica",
+      "state": "NY",
+      "url": "https://www.titanmotorgroup.com/auto/used-2026-toyota-rav4plug-inhybrid-xse-natl/127219724/",
+      "fuel": "Plug-in hybrid",
+      "drive": "AWD",
+      "checkedAt": "2026-12-21T14:00:00Z",
+      "sourceAgeDays": 0,
+      "priceStatus": "advertised",
+      "availability": "Check with seller",
+      "audio": "JBL",
+      "audioEvidence": "VIN dealer installed options specify JBL nine-speaker audio.",
+      "photos": [
+        "https://cloudflareimages.dealereprocess.com/resrc/images/c_limit%2Cfl_lossy%2Cw_900/v1/dvp/4381/58733539993/Used-2026-Toyota-RAV4Plug-inHybrid-XSE%28Natl%29-ID58733539993-aHR0cDovL2ltYWdlcy51bml0c2ludmVudG9yeS5jb20vdXBsb2Fkcy9waG90b3MvMC8yMDI2LTExLTEwLzEtMjgwOTkzMzktNmFmM2ZlNGQwNTM2NC5qcGc%3D",
+        "https://cloudflareimages.dealereprocess.com/resrc/images/c_limit%2Cfl_lossy%2Cw_auto/v1/dvp/4381/58733539995/Used-2026-Toyota-RAV4Plug-inHybrid-XSE%28Natl%29-ID58733539995-aHR0cDovL2ltYWdlcy51bml0c2ludmVudG9yeS5jb20vdXBsb2Fkcy9waG90b3MvMC8yMDI2LTExLTEwLzItMjgwOTkzMzktNmFmM2ZlNGQ3ZWQ0Ny5qcGc%3D"
+      ],
+      "features": [
+        "Panoramic roof",
+        "Driver Assist",
+        "Weather Package"
+      ],
+      "opportunities": [],
+      "color": "Midnight Black Metallic",
+      "certification": "Toyota Gold Certified",
+      "trackerStatus": "lead",
+      "notes": "Includes $175 doc fee; shipping and availability need confirmation."
+    },
+    {
+      "vin": "JTM7ERAV2TJ005021",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XSE",
+      "condition": "CPO",
+      "price": 49054,
+      "miles": 4080,
+      "seller": "Northridge Toyota",
+      "city": "Northridge",
+      "state": "CA",
+      "url": "https://www.northridgetoyota.com/auto/used-2026-toyota-rav4plug-inhybrid-xse/126093480/",
+      "fuel": "Plug-in hybrid",
+      "drive": "AWD",
+      "checkedAt": "2026-12-21T14:00:00Z",
+      "sourceAgeDays": 14,
+      "priceStatus": "conditional",
+      "availability": "Check with seller",
+      "audio": "JBL",
+      "audioEvidence": "Dealer lists JBL premium audio and the panoramic package; generic six-speaker specification also appears.",
+      "photos": [
+        "https://cloudflareimages.dealereprocess.com/resrc/images/c_limit%2Cfl_lossy%2Cw_auto/v1/dvp/2297/59398038957/Used-2026-Toyota-RAV4Plug-inHybrid-XSE-ID59398038957-aHR0cDovL2ltYWdlcy51bml0c2ludmVudG9yeS5jb20vdXBsb2Fkcy9waG90b3MvMC8yMDI2LTExLTMwLzM0LTI4MDIxNjM5LTZiMGUxNjg0ZDkwNjYuanBn"
+      ],
+      "features": [
+        "Panoramic roof",
+        "Weather Package"
+      ],
+      "opportunities": [],
+      "color": "Midnight Black Metallic",
+      "certification": "Toyota Gold Certified",
+      "notes": "Inventory results and individual page differ; price requires confirmation.",
+      "trackerStatus": "lead"
+    },
+    {
+      "vin": "JTM7ERAV3TJ037492",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XSE",
+      "condition": "CPO",
+      "price": 51237,
+      "miles": 1330,
+      "seller": "Wesley Chapel Toyota",
+      "city": "Wesley Chapel",
+      "state": "FL",
+      "url": "https://www.wesleychapeltoyota.com/inventory/certified-used-2026-toyota-rav4-plug-in-hybrid-xse-awd-sport-utility-jtm7erav3tj037492/",
+      "fuel": "Plug-in hybrid",
+      "drive": "AWD",
+      "checkedAt": "2026-12-21T14:00:00Z",
+      "sourceAgeDays": 30,
+      "priceStatus": "conditional",
+      "availability": "Check with seller",
+      "audio": null,
+      "audioEvidence": "",
+      "photos": [
+        "https://portphotos.setoyota.com/portphoto/Processed/45502026/JTM7ERAV3TJ037492/Exterior/45/High_1024x576_JTM7ERAV3TJ037492_953bed6e5717d038dae438e68621e4e0.Jpeg"
+      ],
+      "features": [
+        "Weather Package",
+        "Power moonroof"
+      ],
+      "opportunities": [],
+      "color": "Midnight Black Metallic",
+      "certification": "Toyota Gold Certified",
+      "notes": "Dated price and optional package; JBL not documented.",
+      "trackerStatus": "unconfirmed"
+    }
+  ]
+}
