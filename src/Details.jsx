@@ -156,6 +156,7 @@ function Review({
           {c.risk ? 'History flags make this an unreliable price comparison.' : c.pickupOnly ? 'Off-site vehicles for local pickup are outside the local benchmark.' : 'We need at least four comparable vehicles from two sellers and matching vehicle details to assign a price badge.'}
         </p>}
       </section>
+      {!!c.opportunities?.length && <section className="valuation"><h3>Hidden deal opportunities</h3><p>Sample evidence, not an added discount. Check actual purchase price and history separately.</p>{c.opportunities.map(x=><div className="opp-detail" key={x.id}><span className={'opp-tag '+(x.risk?'opp-risk':'')}>{x.label}</span><p>{x.detail}</p></div>)}</section>}
       <PriceTrail c={c} updated={updated} />
       <CostLab list={[c]} />
       <h3>
