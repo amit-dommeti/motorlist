@@ -30,6 +30,17 @@ const start = '2026-06-11T16:00:00Z'
 const changed = '2026-06-14T16:00:00Z'
 const changes = new Map([[1, 1500], [8, 800], [14, 600], [21, 950], [27, 400]])
 const arrivals = new Set([3, 11, 17, 32])
+// Synthetic opportunity records, independently documented in this sample.
+const evidence = {
+  1:[['demo','Never-titled manager demonstrator; warranty start needs confirmation.'],['cancel','Original retail order cancelled before title transfer.']],
+  4:[['program','Manufacturer demonstration fleet; title status recorded as new.']],
+  8:[['lease','Returned at end of lease; inspection record supplied.']],
+  10:[['trade','Incoming trade-in now available after reconditioning.']],
+  14:[['loaner','Retired dealer courtesy service vehicle.'],['finance','Sample CPO incentive advertised; eligibility and terms not established.']],
+  17:[['transfer','Available through dealer-group transfer; confirm total charges.']],
+  21:[['clearance','Dealer clearance record identifies outgoing model year; compare equivalent new offers.']],
+  27:[['damage','Minor cosmetic scuff disclosed; inspect and obtain repair estimate.']],
+}
 const stickers = new Set([1, 4, 8, 10, 14, 19, 20, 30])
 
 export function sample() {
@@ -56,6 +67,8 @@ export function sample() {
         msrp: condition === 'New' ? Math.max(...prices) + 900 : null,
         certification: condition === 'CPO' ? 'Factory' : null,
         risk: id === 7 ? 'Accident reported' : '', accidentReported: id === 7,
+        opportunityEvidence: (evidence[id] || []).map(([id,detail])=>({id,detail})),
+        stockedAt: [1,14,21].includes(id) ? '2026-03-05T16:00:00Z' : null,
         firstSeen, priceHistory, changedAt: drop ? updated : null, priceChange: drop ? -drop : null,
         interior: i % 2 ? 'Black' : 'Stone', transmission: 'Automatic',
         features: [
