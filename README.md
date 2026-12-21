@@ -2,7 +2,7 @@
 
 **How much can a dealer add before a great price stops being a great price?** Motorlist compares similar SUVs, shows the offers behind each rating and lets a buyer test a quote before calling a seller.
 
-[Open the demo](https://amit-dommeti.github.io/motorlist/) · [See what a $1,000 fee changes](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001) · [Read the design decisions](docs/decisions.md) · [Changelog](CHANGELOG.md)
+[Open the demo](https://amit-dommeti.github.io/motorlist/) · [See what a $1,000 fee changes](https://amit-dommeti.github.io/motorlist/?fees=1000#DEMO-001) · [Read the design decisions](docs/decisions.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
 [![Inventory with a blue RAV4, red Lexus NX and silver Lexus RX, each priced against its own comparison group](docs/images/shortlist.jpg)](https://amit-dommeti.github.io/motorlist/)
 
