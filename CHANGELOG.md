@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+- **Hidden deal opportunities.** Added evidence-backed sample tags, filters, watch support and CSV export for loaners, demos, CPO, aged inventory, financing, returns and other sourcing routes. Risk flags and independent market ratings remain separate.
+
 - **Find my match.** Choose a budget, powertrain and audio preferences to compare the lowest delivered price, closest option and largest documented discount. When nothing fits the budget, the shortlist shows how far over budget the closest match is. [Screenshot](docs/images/motorlist-picks.jpg) · [Open demo](https://amit-dommeti.github.io/motorlist/?match=1)
 - **Compare the offer.** Published a searchable sample inventory with one primary offer per vehicle, a breakdown of comparable prices and a way to try additional fees. [`4d6e3c68`](https://github.com/amit-dommeti/motorlist/commit/4d6e3c687fb7270419597fcba67d06dfce1e0b38)
 - **Draft the counteroffer.** Added the maximum price for the top rating and a shareable fee scenario. The quote request now asks for the precise reduction needed to get back under that ceiling. [`002b1b57`](https://github.com/amit-dommeti/motorlist/commit/002b1b575abe7154374ca8a8a860b7c4130b6f39)
