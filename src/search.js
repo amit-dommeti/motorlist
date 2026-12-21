@@ -1,3 +1,4 @@
+import {opportunities, opportunityRisk} from './opportunities.js'
 import {name, grade} from './market.js'
 
 const defaults = {
@@ -11,6 +12,7 @@ const defaults = {
   features: [],
   paint: [],
   sources: [],
+  opportunities: [],
   q: '',
   radius: '150',
   odometer: '',
@@ -49,9 +51,11 @@ const cats = [
 const opt = (c, x) => c.features?.some(f => cats.find(([n]) => n === x)?.[1].test(f));
 export const proof = c => c.sticker === true && Boolean(c.audio);
 
-function prepare(cars) {
+function prepare(cars, asOf = null) {
   for (let c of cars) {
-    c.body = [name(c), c.vin, c.seller, c.city, c.state, c.stock, c.interior, c.color, c.fuel, c.audio, c.condition, c.drive, ...c.links.map(x => x.label), ...(c.features || [])].join(' ').toLowerCase();
+    c.opportunities = opportunities(c, asOf)
+    c.risk = c.risk || opportunityRisk(c)
+    c.body = [name(c), c.vin, c.seller, c.city, c.state, c.stock, c.interior, c.color, c.fuel, c.audio, c.condition, c.drive, ...c.links.map(x => x.label), ...(c.features || []), ...c.opportunities.map(x=>x.label)].join(' ').toLowerCase();
     c.paint = Object.entries(colors).find(([k, re]) => re.test(c.color || ''))?.[0] || 'Other';
     c.sources = known(c.links.map(l => l.label));
   }
@@ -114,6 +118,7 @@ function search(data, filters = {}, saved = null) {
     && (!f.trim || c.trim === f.trim)
     && (!f.seller || c.seller === f.seller)
     && (!f.sources.length || f.sources.some(s => c.sources.includes(s)))
+    && (!f.opportunities.length || f.opportunities.some(id=>c.opportunities?.some(x=>x.id===id)))
     && (!f.safe || !c.risk)
     && f.features.every(x => opt(c, x))
     && words.every(x => c.body.includes(x))
