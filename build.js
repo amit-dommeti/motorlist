@@ -14,6 +14,7 @@ const config = {
 
 await mkdir('dist', {recursive: true})
 await cp('index.html', 'dist/index.html')
+await cp('data', 'dist/data', {recursive:true})
 if (serve) {
   const app = await context(config)
   await app.watch()
