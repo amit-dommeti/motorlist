@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-21T14:00:00Z",
+  "updatedAt": "2026-12-21T16:05:44Z",
   "listings": [
     {
       "vin": "JTJCJMGA8R2019393",
@@ -111,34 +111,6 @@
       "certification": "L/Certified",
       "trackerStatus": "lead",
       "notes": "Includes $85 doc and $37 electronic filing fees. Dealer photo URL was a placeholder; use original listing."
-    },
-    {
-      "vin": "JTJCJMGA5R2012983",
-      "year": 2024,
-      "model": "RX",
-      "trim": "450h+ Luxury",
-      "condition": "CPO",
-      "price": 60518,
-      "miles": 54627,
-      "seller": "Lexus of Atlanta",
-      "city": "Atlanta",
-      "state": "GA",
-      "url": "https://www.lexusatlanta.com/certified/LEXUS/2024-LEXUS-RX-450h%2B-69cf575fac183997d148802804dabbc8.htm",
-      "fuel": "Plug-in hybrid",
-      "drive": "AWD",
-      "checkedAt": "2026-12-21T14:00:00Z",
-      "sourceAgeDays": 30,
-      "priceStatus": "advertised",
-      "availability": "Check with seller",
-      "audio": "Mark Levinson",
-      "audioEvidence": "VIN-specific option description lists Mark Levinson; direct page could not be reopened.",
-      "photos": [],
-      "features": [],
-      "opportunities": [],
-      "color": "Eminent White Pearl",
-      "certification": "L/Certified",
-      "trackerStatus": "lead",
-      "notes": "Older indexed listing. Availability, price and history need a fresh check."
     }
   ]
 }
