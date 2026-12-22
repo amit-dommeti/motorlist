@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Used SUV prices &amp; depreciation · Motorlist</title>
+<meta name="description" content="Compare used Toyota, Lexus, Honda and Mazda SUVs by model year. Estimate resale value and depreciation for different ownership periods.">
+<style>
+/* Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:DM;src:url(./fonts/dmsans.ttf) format("truetype");font-weight:100 1000;font-display:swap}
+:root{--ink:#152035;--grey:#596579;--edge:#dee3eb;--blue:#2557dd;--blue2:#edf2ff;--green:#00704d;--light:#f5f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:var(--ink);font:400 1rem/1.45 DM,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,a,summary,select{cursor:pointer;touch-action:manipulation}
+button,input,select{font:inherit;color:inherit;border-radius:8px;border:1px solid #cfd7e5;background:white;padding:8px 11px;min-width:0}
+button,select{font-weight:610;font-size:.88rem}
+button:hover,a:hover{color:var(--blue)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #678dff;outline-offset:2px}
+a{color:var(--blue);text-underline-offset:3px;text-decoration:none;font-weight:640}
+a:hover{text-decoration:underline}
+h1,h2,h3,p,figure{margin:0}
+p{color:var(--grey)}
+h1{font-weight:760;font-size:clamp(1.9rem,2.7vw,2.45rem);line-height:1.16;letter-spacing:-1.5px;margin-bottom:6px}
+h2{font-size:1.25rem;letter-spacing:-.6px;font-weight:740;line-height:1.25}
+h3{font-size:1rem;font-weight:700;letter-spacing:-.3px}
+.wrap{width:93%;max-width:1430px;margin:auto}
+nav{background:white;border-bottom:1px solid var(--edge)}
+.row,nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav .wrap{height:74px}
+.brand{display:flex;align-items:center;font-weight:850;font-size:1.55rem;letter-spacing:-1.25px;gap:9px;color:var(--ink)}
+.brand svg{width:40px;height:31px;color:var(--blue)}
+.back{display:inline-flex;gap:7px;align-items:center;font-size:.925rem}
+header{padding:30px 0 24px}
+header p{font-size:.96rem}
+small,.note{font-size:.83rem;line-height:1.45;color:var(--grey)}
+main{padding-bottom:50px}
+.panel{border:1px solid var(--edge);background:white;border-radius:16px;box-shadow:0 1px 2px #1b2a4004;min-width:0}
+.layout{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(310px,28%);align-items:start}
+.top{padding:20px 22px 14px}
+.segments{display:flex;align-items:stretch;padding:4px;border-radius:10px;background:#eef1f7;gap:3px}
+.segments button{background:transparent;color:var(--grey);border:0;padding:6px 11px;flex:1 0 auto}
+.segments button[aria-pressed=true]{box-shadow:0 1px 4px #19366d1a;background:white;color:var(--blue);border-radius:7px}
+.segments button:hover{color:var(--blue)}
+.toolbar{margin-top:14px;gap:10px}
+.toolbar label,.text-label{display:flex;align-items:center;gap:7px;color:var(--grey);font-size:.84rem;font-weight:560}
+.toolbar select{color:var(--ink);padding:6px 8px}
+#hint{margin-top:13px}
+.scroller{overflow:auto;scrollbar-width:thin}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.91rem;white-space:nowrap;table-layout:fixed}
+thead th{font-size:.8rem;font-weight:650;padding:7px;background:var(--light);border-top:1px solid var(--edge);color:var(--grey)}
+th:first-child{width:188px;text-align:left;padding-left:21px;position:sticky;left:0;z-index:1}
+th,td{border-bottom:1px solid #e8ecf3}
+tbody th{font-weight:680;padding:7px 4px;background:white;letter-spacing:-.2px}
+tbody th small{display:block;font-size:.735rem;letter-spacing:0;font-weight:500}
+tbody td{padding:4px 5px;text-align:center;color:#778398}
+tbody td:last-child{padding-right:10px}
+tbody tr[data-selected],tbody tr[data-selected] th{background:#f4f7ff}
+.cell{display:block;width:100%;font-size:.91rem;border:1px solid transparent;padding:5px 4px 6px;border-radius:7px;background:transparent;font-weight:630;color:var(--ink)}
+.cell:hover{background:var(--blue2);border-color:#b6cafa}
+.cell[aria-pressed=true]{background:var(--blue);color:white}
+.cell .track{display:block;height:4px;background:#e8eef9;border-radius:3px;margin:4px auto 0;overflow:hidden;max-width:92px}
+.cell i{width:var(--w);background:#7397ed;height:100%;border-radius:inherit;display:block}
+.loss .cell i{background:#c47939}
+.loss .cell .track{background:#f6ece3}
+.cell[aria-pressed=true] .track{background:#ffffff4d}
+.cell[aria-pressed=true] i{background:white}
+.cell small{display:block;font-size:.71rem;font-weight:500;line-height:1.25;margin-top:3px;color:inherit}
+.caption{padding:15px 21px 19px}
+aside{padding:21px;position:sticky;top:14px;scroll-margin-top:14px}
+.eyebrow{font-weight:700;font-size:.78rem;letter-spacing:.6px;color:var(--blue);text-transform:uppercase;margin-bottom:7px}
+#current{margin:5px 0 16px}
+.price{display:flex;width:100%;margin:5px 0 7px;align-items:center;gap:6px;position:relative}
+.price span{position:absolute;left:11px;color:var(--grey)}
+.price input{width:100%;padding-left:26px;font-weight:620}
+.plain{border:0;color:var(--blue);font-size:.81rem;padding:0}
+.plain:hover{text-decoration:underline}
+#numbers{background:var(--light);border-radius:11px;margin:15px 0;padding:14px}
+#numbers .row{gap:5px;font-size:.88rem}
+#numbers .row+.row{margin-top:9px}
+#numbers .big{color:var(--blue);font-size:1.57rem;font-weight:760;line-height:1.2;letter-spacing:-.6px}
+#numbers span{color:var(--grey)}
+#numbers .row:first-child{padding-bottom:10px;border-bottom:1px solid var(--edge)}
+#bars{margin:12px 0 14px}
+.step{display:grid;grid-template-columns:38px 1fr 69px;align-items:center;gap:7px;font-size:.82rem;color:var(--grey);margin-top:8px}
+.step b{text-align:right;color:var(--ink);font-weight:620}
+.step i{display:block;background:#e7edfa;height:10px;border-radius:4px;overflow:hidden}
+.step em{background:#7598eb;display:block;height:100%;border-radius:4px}
+.step:last-child em{background:var(--blue)}
+#gap{border-top:1px solid var(--edge);margin-top:15px;padding-top:13px;font-size:.885rem}
+#gap b{color:var(--green)}
+#gap:empty{display:none}
+#return{display:none}
+details{margin-top:20px;padding:17px 22px}
+summary{font-weight:710;letter-spacing:-.3px}
+details p{font-size:.915rem;margin-top:12px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 20px;margin:14px 0;font-size:.86rem}
+.refs a{font-weight:530}
+#sources{scroll-margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:1120px){
+.layout{grid-template-columns:1fr}
+aside{position:static;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#return{display:inline-block;margin-top:16px}
+}
+@media(max-width:760px){
+.wrap{width:95%}
+header{padding:22px 4px 18px}
+nav .wrap{height:62px;padding:0 4px}
+.brand{font-size:1.3rem;gap:6px}
+.brand svg{width:31px}
+.back{font-size:.85rem}
+.top,aside,details{padding:15px}
+.caption{padding:12px 15px}
+aside{display:block}
+.segments{width:100%}
+.segments button{font-size:.82rem;padding:7px 4px}
+.toolbar label{display:grid;gap:4px;flex:1 1 auto}
+.toolbar select{width:100%}
+.toolbar{gap:8px}
+table{min-width:613px}
+th:first-child{width:141px;padding-left:11px;box-shadow:2px 0 4px #122d5510}
+tbody th,.cell{font-size:.84rem}
+tbody th small{font-size:.7rem}
+.layout{gap:14px}
+h1{letter-spacing:-1px}
+}
+@media(prefers-reduced-motion:no-preference){.cell,.segments button{transition:background .13s}}
+@media print{.layout{display:block}aside{position:static;margin-top:20px;break-inside:avoid}nav,.back,#return,button.plain{display:none}.scroller{overflow:visible}table{min-width:0}.wrap{width:100%}.cell{color:black!important}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="./"><svg viewBox="0 0 46 32" fill="currentColor" aria-hidden="true"><path d="M0 29 14 3h9L9 29zm13 0L27 3h9L22 29zm13 0 11-21 9 21H35l-1-5-3 5z"/></svg>Motorlist</a><a class="back" href="./"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to inventory</a></div></nav>
+<main class="wrap">
+<header class="row">
+<div><h1>Used SUV prices &amp; depreciation</h1><p>Compare model years, then estimate how much value you could lose before you sell.</p></div>
+<small>Dec 21, 2026 snapshot · <a href="#sources" id="showSources">Data &amp; assumptions</a></small>
+</header>
+<noscript>Enable JavaScript to explore the price chart and ownership estimates.</noscript>
+<div class="layout">
+<section class="panel" id="chart" aria-label="Model year comparison">
+<div class="top">
+<div class="row"><h2 id="heading">Average asking prices</h2>
+<div class="segments" id="mode" role="group" aria-label="Comparison metric"><button data-mode="prices" aria-pressed="true">Used price</button><button data-mode="loss" aria-pressed="false">Loss in $</button><button data-mode="rate" aria-pressed="false">Loss in %</button></div></div>
+<div class="row toolbar">
+<label id="region" hidden>Market<select id="market"><option value="us">U.S.</option><option value="atl">Atlanta</option></select></label>
+<label>Type<select id="filter"><option value="">All types</option><option>Plug-in</option><option>Hybrid</option><option>Electric</option><option>Gas</option></select></label>
+<label>Hold for<select id="hold"><option value="1">1 year</option><option value="2">2 years</option><option value="3" selected>3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="7">7 years</option></select></label>
+<label>Sort by<select id="sort"><option value="">Model</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></label>
+</div>
+<p class="note" id="hint"></p>
+</div>
+<div class="scroller" tabindex="0" role="region" aria-label="Scroll across model years">
+<table aria-labelledby="heading"><thead><tr><th scope="col">Model year →</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<p class="caption note" id="caption"></p>
+</section>
+<aside class="panel" id="scenario" tabindex="-1" aria-label="Depreciation estimate">
+<div>
+<div class="eyebrow" id="period"></div>
+<h2 id="vehicle"></h2>
+<p class="note" id="current"></p>
+<div class="row"><label class="text-label" for="quote">Purchase price</label><button class="plain" id="reset">Reset price</button></div>
+<div class="price"><span>$</span><input type="text" inputmode="numeric" maxlength="9" id="quote" autocomplete="off"></div>
+<div id="numbers" aria-live="polite"></div>
+</div>
+<div>
+<h3 id="pathTitle">Estimated resale value</h3>
+<div id="bars"></div>
+<p id="caveat" class="note"></p>
+<p id="gap"></p>
+<button id="return" class="plain">↑ Back to comparison</button>
+</div>
+</aside>
+</div>
+<details class="panel" id="sources">
+<summary>How to read the numbers &amp; check the sources</summary>
+<p><b>Used prices.</b> Each column is a model year offered in the same market snapshot. A price difference between two columns can reflect mileage, options, condition, a redesign or a change in the vehicles listed. The prices do not track one car over time. National averages combine trims within the named model. Listing prices can differ from the price a buyer pays.</p>
+<p id="localDescription" hidden></p>
+<p><b>Depreciation.</b> For used vehicles, approximate age equals 2026 minus the model year. The resale estimate multiplies today’s average by the ratio of CarEdge’s value at the end of the hold to its value at the starting age. The loss equals the purchase price minus that estimated resale value. Changing your offer leaves the projected market value unchanged. The comparison table always uses the market price. Figures are rounded to the nearest dollar.</p>
+<p><b>Assumptions.</b> CarEdge assumes about 13,500 miles a year and a vehicle in good condition. Some curves cover a broader model family. The calculator identifies those cases. Actual trade-in proceeds can be lower than retail prices. Taxes, fees, energy, maintenance, financing, insurance and changing incentives are excluded.</p>
+<p id="specifics"></p>
+<p><b>Price sources</b></p><div class="refs" id="pricesources"></div>
+<p><b>Resale estimates from CarEdge</b></p><div class="refs" id="curvesources"></div>
+</details>
+</main>
+<script>
+'use strict';
+const {prices,urls,curves}={"urls":["https://www.cargurus.com/research/price-trends/Toyota-RAV4-Hybrid-d2318","https://www.cargurus.com/research/price-trends/Toyota-RAV4-Prime-d2992","https://www.cargurus.com/research/price-trends/Toyota-RAV4-Plug-in-Hybrid-d3446","https://www.cargurus.com/research/price-trends/Toyota-Venza-d1516","https://www.cargurus.com/research/price-trends/Honda-CR-V-Hybrid-d3002","https://www.cargurus.com/research/price-trends/Mazda-CX-5-d2133","https://www.cargurus.com/research/price-trends/Toyota-RAV4-d306","https://www.iseecars.com/car/lexus-nx-350h","https://www.iseecars.com/car/2026-lexus-rx_350h","https://www.iseecars.com/car/2026-lexus-rz_450e","https://www.iseecars.com/car/lexus-rz-300e","https://www.iseecars.com/car/lexus-nx-450hplus","https://www.iseecars.com/car/2026-lexus-rx_450h%2B","https://caredge.com/toyota/rav4-prime/depreciation","https://caredge.com/toyota/rav4/depreciation","https://caredge.com/lexus/nx-350h/depreciation","https://caredge.com/lexus/rx-350h/depreciation","https://caredge.com/lexus/rz/depreciation","https://caredge.com/toyota/venza/depreciation","https://caredge.com/honda/cr-v/depreciation","https://caredge.com/mazda/cx-5/depreciation","https://www.iseecars.com/resale-value/luxury-electric-suvs","https://www.iseecars.com/resale-value/luxury-hybrid-suvs","https://www.cars.com/shopping/lexus-rz_350e/","https://pressroom.toyota.com/new-name-same-great-powertrain-for-the-2025-toyota-rav4-plug-in-hybrid/","https://www.iseecars.com/best-used-cars-under-40k/electric-luxury-crossover-suvs","https://www.iseecars.com/car/lexus-nx-350","https://www.iseecars.com/car/2026-lexus-rx_350","https://www.iseecars.com/car/lexus-nx-450hplus/resale-value","https://www.iseecars.com/car/lexus-rx-450hplus/resale-value"],"curves":[[0,39552,36683,35870,34616,33448,30987,28388,24465,23172,21434,19828,18341],[0,32683,31439,30572,28849,27315,25887,21677,20248,19962,18465,17082,15800],[0,40287,37265,34468,31883,29492,27282,25237,23343,21594,19975,18477,17089],[0,47413,43857,40566,37522,34709,32108,29702,27472,25414,23509,21746,20112],[0,33345,30845,28530,26392,24413,22581,20890,19322,17870,16528,15291,14145],[0,37926,32508,30632,28312,26188,24224,22407,21614,20472,18936,17517,16204],[0,30642,29883,29205,27367,27069,25330,22200,20816,19066,17636,16312,15088],[0,28189,26568,26160,24266,22787,20968,20408,19847,18861,17445,16138,14927]],"prices":{"0":[28650,31345,32715,34319],"1":[33273,34910,37620,43302,47406],"3":[27602,31597,33387],"4":[26042,29073,32168,34082,37329],"5":[22269,24091,26155,26097,32420],"7":[39886,42874,46285,50878],"8":[null,50959,55341,59816],"9":[null,34107,36536,38180],"11":[41520,45398,49165,56621],"12":[null,null,62182,69235],"25":[null,null,33966,37173],"26":[36936,39756,41905,46011],"27":[40963,46805,49900,53745]}};
+const local={"0":{"2022":{"avg":27124,"miles":68645,"n":27},"2023":{"avg":31025,"miles":58921,"n":29},"2024":{"avg":32535,"miles":46557,"n":62},"2025":{"avg":35113,"miles":34472,"n":77},"2026":{"avg":40814,"miles":14018,"n":64}},"1":{"2022":{"avg":33386,"miles":69844,"n":1},"2023":{"avg":32499,"miles":46453,"n":3},"2024":{"avg":36990,"miles":44352,"n":1},"2025":{"avg":40208,"miles":28282,"n":1},"2026":{"avg":46795,"miles":4631,"n":9}},"3":{"2022":{"avg":26178,"miles":90790,"n":6},"2023":{"avg":31207,"miles":69108,"n":9},"2024":{"avg":29294,"miles":85494,"n":5}},"4":{"2022":{"avg":27298,"miles":68414,"n":10},"2023":{"avg":30295,"miles":49751,"n":37},"2024":{"avg":33363,"miles":37169,"n":101},"2025":{"avg":34954,"miles":28037,"n":78},"2026":{"avg":38116,"miles":13015,"n":79}},"5":{"2022":{"avg":22980,"miles":56500,"n":22},"2023":{"avg":25232,"miles":45653,"n":36},"2024":{"avg":27035,"miles":35339,"n":71},"2025":{"avg":26782,"miles":33221,"n":167},"2026":{"avg":34002,"miles":4618,"n":47}},"7":{"2023":{"avg":39131,"miles":60371,"n":2},"2024":{"avg":45506,"miles":38578,"n":5},"2025":{"avg":48194,"miles":30917,"n":4},"2026":{"avg":56996,"miles":6,"n":2}},"8":{"2023":{"avg":48539,"miles":47182,"n":7},"2024":{"avg":51566,"miles":39384,"n":10},"2025":{"avg":57341,"miles":19492,"n":8},"2026":{"avg":64212,"miles":11413,"n":8}},"9":{"2023":{"avg":35201,"miles":33060,"n":3}},"11":{"2022":{"avg":41704,"miles":25950,"n":1},"2025":{"avg":52347,"miles":19233,"n":5}},"12":{"2024":{"avg":53898,"miles":22595,"n":1},"2026":{"avg":69807,"miles":1741,"n":1}},"23":{"2026":{"avg":45320,"miles":794,"n":2}},"25":{"2024":{"avg":34942,"miles":41879,"n":1}},"26":{"2022":{"avg":36301,"miles":39617,"n":12},"2023":{"avg":39481,"miles":31033,"n":13},"2024":{"avg":40638,"miles":35712,"n":27},"2025":{"avg":44136,"miles":26211,"n":10},"2026":{"avg":48324,"miles":9272,"n":39}},"27":{"2022":{"avg":36624,"miles":71377,"n":29},"2023":{"avg":45089,"miles":39583,"n":52},"2024":{"avg":49026,"miles":30773,"n":114},"2025":{"avg":53317,"miles":18982,"n":52},"2026":{"avg":56776,"miles":9968,"n":49}}};
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const pct=n=>(n*100).toFixed(1)+'%';
+const link=(url,title)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+' ↗</a>';
+curves.push([0,40017,37016,34238,31669,29295,27100,25069,23187,21450,19842,18354,16975],
+ [0,52825,51510,45424,40305,38654,34745,33332,29227,28352,26227,24258,22440]);
+const curveLinks=[...urls.slice(13,21),'https://caredge.com/lexus/nx-350/depreciation','https://caredge.com/lexus/rx-350/depreciation'];
+const curveNames=['Toyota RAV4 Prime','Toyota RAV4','Lexus NX 350h','Lexus RX 350h','Lexus RZ','Toyota Venza','Honda CR-V','Mazda CX-5','Lexus NX 350','Lexus RX 350'];
+const cars=[
+ [1,'Toyota','RAV4 Plug-in','Plug-in',0],
+ [0,'Toyota','RAV4 Hybrid','Hybrid',1,true],
+ [11,'Lexus','NX 450h+','Plug-in',null],
+ [7,'Lexus','NX 350h','Hybrid',2],
+ [26,'Lexus','NX 350','Gas',8],
+ [12,'Lexus','RX 450h+','Plug-in',null],
+ [8,'Lexus','RX 350h','Hybrid',3],
+ [27,'Lexus','RX 350','Gas',9],
+ [23,'Lexus','RZ 350e','Electric',null],
+ [25,'Lexus','RZ 300e','Electric',4,true],
+ [9,'Lexus','RZ 450e','Electric',4,true],
+ [3,'Toyota','Venza','Hybrid',5],
+ [4,'Honda','CR-V Hybrid','Hybrid',6,true],
+ [5,'Mazda','CX-5','Gas',7]
+].map(([id,make,name,type,curve,proxy])=>({id,make,name,type,curve,proxy}));
+const years=[2022,2023,2024,2025,2026];
+let active=cars[0],year=2024,mode='prices',atl=false,hold=3;
+function price(car,y){
+ return atl ? local[car.id]?.[y]?.avg : prices[car.id]?.[y-2022];
+}
+function resale(car,y,h){
+ const age=2026-y, row=curves[car.curve], avg=price(car,y);
+ if(!avg||!row?.[age]||!row[age+h]||(atl&&local[car.id][y].n<3))return null;
+ return avg*row[age+h]/row[age];
+}
+function metric(car,y){
+ const avg=price(car,y);
+ if(mode==='prices')return avg;
+ const end=resale(car,y,hold);
+ if(!end)return null;
+ return mode==='rate'?1-end/avg:avg-end;
+}
+function redraw(resetPrice=true){
+ const type=$('filter').value, sort=Number($('sort').value);
+ atl=$('market').value==='atl';
+ hold=Number($('hold').value);
+ const shown=cars.filter(c=>!type||c.type===type);
+ if(!shown.includes(active)||!price(active,year)){
+   const options=shown.flatMap(c=>[2024,2025,2023,2022,2026].map(y=>[c,y]));
+   [active,year]=options.find(([c,y])=>resale(c,y,hold))||options.find(([c,y])=>price(c,y))||[shown[0],2024];
+   resetPrice=true;
+ }
+ if(sort)shown.sort((a,b)=>(metric(a,sort)??Infinity)-(metric(b,sort)??Infinity));
+ const estimate=mode!=='prices', scale=Math.max(...shown.flatMap(c=>years.map(y=>metric(c,y)||0)));
+ $('rows').className=estimate?'loss':'';
+ $('heading').textContent=estimate?'Estimated '+hold+'-year loss':'Average asking prices';
+ $('hint').textContent=(estimate?'Projected from today’s prices. Shorter bars mean less estimated loss. ':'Each bar shows an asking price on the same scale. ')+
+ (atl?'Counts show the number of local listings. ':'U.S. averages include multiple trims. ')+
+ 'Select a value to test a purchase price.'+(sort?' Sorted by '+sort+', lowest first.':'');
+ $('rows').innerHTML=shown.map(car=>{
+  let cells=years.map(y=>{
+    const val=metric(car,y), selected=car===active&&y===year;
+    let cell='—';
+    if(val!=null){
+      const formatted=mode==='rate'?pct(val):money(val), n=atl?local[car.id][y].n:0;
+      cell='<button class="cell" data-key="'+car.id+'" data-year="'+y+'" aria-pressed="'+selected+'" aria-label="'+y+' '+car.make+' '+car.name+' '+formatted+(n?', '+n+' listings':'')+'">'+formatted+
+       '<span class="track"><i style="--w:'+100*val/scale+'%"></i></span>'+(n?'<small>'+n+(n===1?' car':' cars')+(n<3?' *':'')+'</small>':'')+'</button>';
+    }else if(car.id===23&&y===2026&&!atl){
+      cell='<button class="plain" data-local="true">See ATL</button>';
+    }else if(estimate&&price(car,y))cell='<button class="plain" data-key="'+car.id+'" data-year="'+y+'" aria-label="Why there is no estimate for '+y+' '+car.name+'">Why?</button>';
+    return '<td>'+cell+'</td>';
+  }).join('');
+  return '<tr'+(car===active?' data-selected':'')+'><th scope="row">'+car.name+(estimate&&car.proxy?' †':'')+'<small>'+car.make+' · '+(car.id===1?'Prime / PHEV':car.type)+'</small></th>'+cells+'</tr>';
+ }).join('');
+ $('caption').innerHTML=(estimate?'† Uses a broader model’s resale history. We skip 2026 used estimates, models without a suitable curve and local samples below three vehicles. ':'Dashes indicate unavailable averages. ')+
+ (atl?'* One or two listings give a weak benchmark. The RZ 350e sample can include any wheel size.':'The RZ 350e has no reliable U.S. average here. The 2026 RAV4 overall averages '+link(urls[6],'$39,731')+'. It is a separate series from the RAV4 Hybrid.')+
+ ' '+(estimate?'':'These are different vehicles offered at the same time. Differences across years include mileage and trim changes.');
+ $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ showSelection(resetPrice);
+}
+function showSelection(resetPrice){
+ const c=active, avg=price(c,year), localCell=atl?local[c.id]?.[year]:null;
+ const label=c.id===1&&year<=2024?'RAV4 Prime':c.name;
+ $('period').textContent=hold+'-year estimate · 2026–'+(2026+hold);
+ $('vehicle').textContent=year+' '+c.make+' '+label;
+ $('current').textContent=(atl?'Atlanta':'U.S.')+' average '+money(avg)+(localCell?' · '+localCell.n+(localCell.n===1?' car':' cars')+' · '+localCell.miles.toLocaleString('en-US')+' mi on average':'');
+ if(resetPrice)$('quote').value=avg.toLocaleString('en-US');
+ let alt=years.find(y=>y>year&&price(c,y));
+ if(!alt)alt=years.slice().reverse().find(y=>y<year&&price(c,y));
+ const gap=alt?price(c,alt)-avg:0;
+ $('gap').innerHTML=alt&&gap?'The '+year+' averages <b>'+money(Math.abs(gap))+(gap>0?' less':' more')+'</b> than the '+alt+' at '+money(price(c,alt))+'.':'';
+ updateNumbers();
+}
+function updateNumbers(){
+ const c=active, avg=price(c,year), end=resale(c,year,hold), sample=atl?local[c.id][year]:null;
+ const inputs=[$('quote'),$('reset'),$('quote').parentElement,$('reset').parentElement,$('pathTitle'),$('bars')];
+ inputs.forEach(el=>el.hidden=!end);
+ if(!end){
+   const reasons=[];
+   if(year===2026)reasons.push('Current-year used vehicles have no age-zero used benchmark on these curves.');
+   if(c.id===23)reasons.push('Older RZ variants have different range and equipment. Their prices are a poor guide to the 350e.');
+   if([11,12].includes(c.id))reasons.push('We lack a comparable age-by-age curve for the plug-in Lexus. Its hybrid sibling has a different powertrain.');
+   if(sample?.n<3)reasons.push('Fewer than three local listings make this average especially sensitive to mileage and options.');
+   $('numbers').innerHTML='<b>Price comparison only</b><p class="note">'+reasons.join(' ')+'</p>';
+   $('caveat').innerHTML=c.id===23?'The Atlanta sample includes all wheel sizes. '+link(urls[23],'Check RZ 350e listings'):'Select an older model year with a published resale curve to estimate depreciation.';
+   return;
+ }
+ const entered=$('quote').value.trim().replace(/[$, ]/g,''), paid=Number(entered);
+ const loss=paid-Math.round(end), abs=Math.abs(loss);
+ const row=(label,value,style='')=>'<div class="row"><span>'+label+'</span><b class="'+style+'">'+value+'</b></div>';
+ $('numbers').innerHTML=/^\d{1,6}$/.test(entered)&&paid>0?
+    row(loss>=0?'Estimated loss':'Estimated gain',money(abs),'big')+
+    row('Resale in '+(2026+hold),money(end))+
+    row(loss>=0?'Value lost':'Gain vs. price paid',pct(abs/paid))+
+    row(loss>=0?'Loss per month':'Gain per month',money(abs/(12*hold))):
+    '<p class="note">Enter a purchase price from $1 to $999,999 in whole dollars.</p>';
+ $('bars').innerHTML=Array.from({length:hold+1},(_,h)=>{
+  const value=resale(c,year,h);
+  return '<div class="step"><span>'+(2026+h)+'</span><i><em style="width:'+value/avg*100+'%"></em></i><b>'+money(value)+'</b></div>';
+ }).join('');
+ $('caveat').innerHTML='Based on the '+link(curveLinks[c.curve],curveNames[c.curve]+' curve')+(c.proxy?' for the full model family':'')+' at 13,500 mi/year. Your offer changes your loss, while projected resale stays tied to the market average.';
+}
+$('rows').addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.local){$('market').value='atl';mode='prices';active=cars.find(c=>c.id===23);year=2026;}
+ else {active=cars.find(c=>c.id===Number(b.dataset.key));year=Number(b.dataset.year);}
+ redraw();
+ if(matchMedia('(max-width:1120px)').matches){$('scenario').focus({preventScroll:true});$('scenario').scrollIntoView({block:'start'});}
+ else $('rows').querySelector('[data-key="'+active.id+'"][data-year="'+year+'"]')?.focus({preventScroll:true});
+});
+$('return').onclick=()=>{$('chart').scrollIntoView({block:'start'});$('rows').querySelector('[data-key="'+active.id+'"][data-year="'+year+'"]')?.focus({preventScroll:true});};
+$('mode').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;redraw(false);}};
+for(const id of ['filter','market','sort','hold'])$(id).onchange=()=>redraw(id==='market');
+$('reset').onclick=()=>showSelection(true);
+$('quote').oninput=updateNumbers;
+$('quote').onfocus=e=>e.target.select();
+$('showSources').onclick=()=>{$('sources').open=true;};
+$('region').hidden=false;
+$('localDescription').hidden=false;
+$('localDescription').innerHTML='<b>Atlanta.</b> The '+link('https://www.cars.com/shopping/','Cars.com')+' sample covers 1,399 unique used vehicles within roughly 150 miles of Atlanta. Each VIN counts once. The table shows the mean asking price and vehicle count. Select a cell for average mileage. Inventory changes and the sample may omit listings. We withhold forecasts where fewer than three cars were observed.';
+$('specifics').innerHTML='<b>Model changes.</b> Toyota '+link(urls[24],'renamed the RAV4 Prime')+' for 2025. The plug-in row follows both names. The 2026 RAV4 redesign makes prior-year comparisons less reliable. We omit 2026 resale forecasts because new-car depreciation would overstate the effect of a used purchase. The RZ 350e has a separate row from the 300e and 450e. No RZ figure is specific to 18-inch wheels.';
+$('pricesources').innerHTML=cars.filter(c=>c.id!==23).map(c=>link(urls[c.id],(c.make==='Lexus'?'iSeeCars':'CarGurus')+' · '+(c.id===1?'RAV4 Prime':c.name))).concat([link(urls[2],'CarGurus · RAV4 Plug-in'),link(urls[6],'CarGurus · RAV4 overall'),link(urls[23],'Cars.com · RZ 350e')]).join('');
+$('curvesources').innerHTML=curveNames.map((name,i)=>link(curveLinks[i],name)).join('');
+redraw();
+</script>
+</body>
+</html>
