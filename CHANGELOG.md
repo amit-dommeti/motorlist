@@ -1,5 +1,11 @@
 # Motorlist changelog
 
+## 2026-12-21
+
+- Restored the Atlanta inventory UI with grid, list and clustered map views, saved searches, local price badges and a working Watch view for saved VINs. Try the Map button and save a vehicle.
+- Added a regional public inventory snapshot with VIN history, dealer feeds, and a dedicated [RZ 350e 18-inch filter](https://amit-dommeti.github.io/motorlist/?model=rz). Wheel evidence and audio evidence are evaluated separately.
+- Open [Price by year](https://amit-dommeti.github.io/motorlist/value.html) to compare local and national used prices, test a purchase offer and change the ownership period.
+
 ## 2026-12-20
 
 - **Hidden deal opportunities.** Added evidence-backed sample tags, filters, watch support and CSV export for loaners, demos, CPO, aged inventory, financing, returns and other sourcing routes. Risk flags and independent market ratings remain separate.

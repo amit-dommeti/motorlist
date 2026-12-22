@@ -1,6 +1,6 @@
 import {categories} from './opportunities.js'
-export const feeds = ['rx','new','used','other']
-export const feedLabels = {rx:'Lexus RX',new:'New RAV4',used:'Used RAV4',other:'Other SUVs'}
+export const feeds = ['rx','new','used','other','rz']
+export const feedLabels = {rx:'Lexus RX',new:'New RAV4',used:'Used RAV4',other:'Other SUVs',rz:'RZ 350e · 18″'}
 export const validHttps = url => {try {return new URL(url).protocol==='https:'}catch{return false}}
 const ids = new Set(categories.map(x=>x[0]))
 const DAY=86400000
@@ -8,8 +8,14 @@ export function age(c, now=Date.now()) {
  const observed=Date.parse(c.checkedAt)
  return Number.isFinite(observed) ? Math.max(0,Math.floor((now-observed)/DAY)) + (Number.isFinite(c.sourceAgeDays)?Math.max(0,c.sourceAgeDays):8) : Infinity
 }
+export function exactRZ(c) {
+ return c?.model==='RZ' && c.year===2026 && ['350e','350e Premium'].includes(c.trim) &&
+  c.drive==='FWD' && c.fuel==='Electric' && c.wheelSize===18 && typeof c.wheelEvidence==='string' &&
+  /(?:18[ -]?(?:in|″|")|R18)/i.test(c.wheelEvidence) && !c.audio
+}
 export function normalize(c,feed) {
- if(!c || !/^[A-HJ-NPR-Z0-9]{17}$/.test(c.vin)||!['RX','NX','RAV4'].includes(c.model)||!['New','Used','CPO'].includes(c.condition)||!Number.isFinite(c.price)||c.price<=0||!validHttps(c.url)||!Number.isFinite(Date.parse(c.checkedAt))||!Number.isInteger(c.year)) return null
+ if ((c?.model==='RZ'||feed==='rz')&&!exactRZ(c)) return null
+ if(!c || !/^[A-HJ-NPR-Z0-9]{17}$/.test(c.vin)||!['RX','NX','RAV4','RZ'].includes(c.model)||!['New','Used','CPO'].includes(c.condition)||!Number.isFinite(c.price)||c.price<=0||!validHttps(c.url)||!Number.isFinite(Date.parse(c.checkedAt))||!Number.isInteger(c.year)) return null
  const opportunities=(Array.isArray(c.opportunities)?c.opportunities:[]).filter(x=>ids.has(x?.id)&&typeof x.detail==='string'&&x.detail.trim()&&!['cpo','aged','drop'].includes(x.id))
  if(c.condition==='CPO'&&['L/Certified','Toyota Gold Certified','Toyota Silver Certified'].includes(c.certification)) opportunities.push({id:'cpo',detail:'Manufacturer certification advertised by seller: '+c.certification})
  const days=(Date.parse(c.checkedAt)-Date.parse(c.stockedAt))/DAY
@@ -42,7 +48,7 @@ export function mergeSnapshots(snapshots) {
  return [...vehicles.values()]
 }
 export function qualifies(c,now=Date.now()) {
- return c.trackerStatus==='qualified'&&c.priceStatus==='verified'&&age(c,now)<=2&&c.audio&&c.audioEvidence&&c.historyStatus==='clean'&&!c.risk&&c.availability==='Advertised in stock'
+ return c.trackerStatus==='qualified'&&c.priceStatus==='verified'&&age(c,now)<=2&&(c.model==='RZ'?exactRZ(c):c.audio&&c.audioEvidence)&&c.historyStatus==='clean'&&!c.risk&&c.availability==='Advertised in stock'
 }
 export function priceRating(c,rows,now=Date.now()) {
  if(c.risk)return {label:'Check history'}

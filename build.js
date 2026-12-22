@@ -3,7 +3,8 @@ import { build, context } from 'esbuild'
 
 const serve = process.argv.includes('--serve')
 const config = {
-  entryPoints: ['src/main.jsx'],
+  entryPoints: {main:'src/atlanta/main.jsx',demo:'src/main.jsx'},
+  loader: {'.ttf':'file'}, assetNames:'fonts/[name]',
   outdir: 'dist',
   bundle: true,
   minify: !serve,
@@ -14,6 +15,8 @@ const config = {
 
 await mkdir('dist', {recursive: true})
 await cp('index.html', 'dist/index.html')
+await cp('static','dist',{recursive:true})
+await cp('value.html','dist/value.html')
 await cp('data', 'dist/data', {recursive:true})
 if (serve) {
   const app = await context(config)

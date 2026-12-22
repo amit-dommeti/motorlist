@@ -1,10 +1,18 @@
 # Motorlist
 
-## Real inventory mode
+[Browse Atlanta inventory](https://amit-dommeti.github.io/motorlist/) · [RZ 350e on 18-inch wheels](https://amit-dommeti.github.io/motorlist/?model=rz) · [Price by year](https://amit-dommeti.github.io/motorlist/value.html)
 
-The default [live inventory](https://amit-dommeti.github.io/motorlist/) reads public VIN-specific dealer snapshots from `data/rx.json`, `data/new.json`, `data/used.json` and `data/other.json`. It refreshes the published feeds automatically while open and on demand; this is periodically checked public inventory, not a real-time dealer reservation/API. Photos link to the vehicle’s original dealer gallery; failed images show a no-photo state. Verified tracker matches are separate from leads and unknown fees/audio/availability are not silently filled. The original inventory, Watch, Saved, Compare and matching tools work with these feeds. [Tracker leads](https://amit-dommeti.github.io/motorlist/?tracker=leads) include out-of-area listings. Synthetic fixtures stay in [sample mode](https://amit-dommeti.github.io/motorlist/?demo=1).
+## Atlanta inventory
 
-See [feed contract](data/README.md) for evidence, refresh, and privacy rules.
+The production interface is in `src/atlanta`. It includes the original grid, list, clustered seller map, local comparisons, Watch, Saved, Compare, cost calculator and CSV export. The public reference point is Lindbergh Center station. The optional location button recalculates straight-line distances within the current browser tab.
+
+The application merges the [regional market scan](collect/README.md) and the [dealer and tracker feeds](data/README.md) by VIN. Each open tab checks periodically and the refresh button requests the latest published data. This is a collection of advertised offers. Check a VIN's observation date, fees, incentives and availability with the seller. Older sources and conditional prices cannot earn a price badge. Gallery images come from seller listings and may be unavailable.
+
+The model-year chart is a separate, dated comparison. It includes national and Atlanta averages and estimates possible resale loss from age curves. The inventory refresh does not re-date this research.
+
+## Sample scenarios
+
+The examples below use the isolated demonstration entry point. Keep the default build entry on the Atlanta marketplace. All fictional VINs stay in sample mode.
 
 **How much can a dealer add before a great price stops being a great price?** Motorlist compares similar SUVs, shows the offers behind each rating and lets a buyer test a quote before calling a seller.
 
@@ -16,7 +24,7 @@ I built this while comparing plug-in SUVs. I cared about premium audio, which of
 
 ## Find hidden deal opportunities
 
-[Try retired loaners](https://amit-dommeti.github.io/motorlist/?opportunity=loaner) or [aged inventory](https://amit-dommeti.github.io/motorlist/?opportunity=aged). Filter by documented opportunity, view supporting evidence on each vehicle, and save the filter as a watched search. Signals are independent of the price grade: certification, prior use, inventory age, clearance, lease returns, cancelled orders, trade-ins, transfers, cosmetic damage, buyback risks, promotional finance and price history never stack into an invented discount. A first-seen date is not actual lot age. Only the optional demo uses fictional opportunities. Browser watches track published changes locally.
+[Try retired loaners](https://amit-dommeti.github.io/motorlist/?demo=1&opportunity=loaner) or [aged inventory](https://amit-dommeti.github.io/motorlist/?demo=1&opportunity=aged). Filter by documented opportunity, view supporting evidence on each vehicle, and save the filter as a watched search. Signals are independent of the price grade: certification, prior use, inventory age, clearance, lease returns, cancelled orders, trade-ins, transfers, cosmetic damage, buyback risks, promotional finance and price history never stack into an invented discount. A first-seen date is not actual lot age. Only the optional demo uses fictional opportunities. Browser watches track published changes locally.
 
 ## Find a match
 
@@ -43,16 +51,3 @@ I built this while comparing plug-in SUVs. I cared about premium audio, which of
 ## Run locally
 
 Use Node.js 22 or newer and npm.
-
-```sh
-npm ci
-npm test
-npm run dev
-```
-
-Open [localhost on port 4173](http://127.0.0.1:4173/). Run `npm run build` to generate a static site in `dist/`.
-
-The optional sample mode uses **40 fictional vehicles**, including one pickup-only listing hidden by default. All sellers, identifiers, prices, histories and equipment evidence are simulated. The browser stores saved vehicles, watched searches, comparison selections and calculator inputs locally. The demo needs no sign-in, live inventory, outbound messages or device location access.
-
-[How the benchmark works](docs/decisions.md#how-a-badge-is-earned) · [Source map](docs/decisions.md#source-map) · [Regression tests](tests/market.test.js)
-
