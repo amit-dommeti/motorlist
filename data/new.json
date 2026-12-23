@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T04:05:49Z",
+  "updatedAt": "2026-12-23T05:15:39+00:00",
   "listings": [
     {
       "vin": "JTM7ERAV7TJ015379",
@@ -93,6 +93,44 @@
       "color": "Wind Chill Pearl / black roof",
       "notes": "Older indexed listing; includes $499 added options and $999 doc fee; no JBL proof.",
       "trackerStatus": "unconfirmed"
+    },
+    {
+      "vin": "JTM7ERAV2TD040611",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XSE",
+      "condition": "New",
+      "price": 49079,
+      "seller": "Rick McGill's Airport Toyota",
+      "city": "Alcoa",
+      "state": "TN",
+      "lat": 35.78522,
+      "lng": -83.980895,
+      "geo": "city center",
+      "fuel": "Plug-in hybrid",
+      "drive": "AWD",
+      "checkedAt": "2026-12-23T05:06:01+00:00",
+      "priceStatus": "advertised",
+      "availability": "Check availability",
+      "color": "Midnight Black Metallic",
+      "msrp": 50234,
+      "url": "https://www.rickmcgillairporttoyota.com/new/Toyota/2026-Toyota-RAV4-Plug-in-Hybrid-b5cfdce4ac180c38478479ee87ad9dab.htm",
+      "source": "Dealer",
+      "photos": [],
+      "audio": "JBL",
+      "audioEvidence": "The dealer equipment list for this VIN names JBL Premium Audio with nine speakers and a subwoofer.",
+      "features": [
+        "JBL Premium Audio"
+      ],
+      "trackerStatus": "lead",
+      "sourceAgeDays": 14,
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:50:37+00:00",
+          "price": 49079
+        }
+      ],
+      "notes": "Edmunds lists the same advertised price. Dealer disclosure includes a $699 documentation fee, excludes dealer accessories. Recheck stock, equipment, accessories and pricing."
     }
   ]
 }
