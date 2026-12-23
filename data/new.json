@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-21T14:00:00Z",
+  "updatedAt": "2026-12-23T04:05:49Z",
   "listings": [
     {
       "vin": "JTM7ERAV7TJ015379",
@@ -50,14 +50,19 @@
       "sourceAgeDays": 2,
       "priceStatus": "advertised",
       "availability": "In transit",
-      "audio": null,
-      "audioEvidence": "",
+      "audio": "JBL",
+      "audioEvidence": "VIN-specific Rick Hendrick Toyota option list shows $620 JBL Premium Audio with nine speakers and subwoofer. Request the window sticker for confirmation.",
       "photos": [],
-      "features": [],
+      "features": [
+        "JBL Premium Audio",
+        "Panoramic roof",
+        "Head-up display",
+        "Digital rearview mirror"
+      ],
       "opportunities": [],
       "color": "Storm Cloud / black roof",
-      "notes": "Includes listed add-ons and doc fee; exact JBL equipment not verified.",
-      "trackerStatus": "unconfirmed"
+      "notes": "In transit at last observation. Includes $1,297 in dealer options and a $999 documentation fee. Equipment verified against the indexed listing. Confirm arrival and price.",
+      "trackerStatus": "lead"
     },
     {
       "vin": "JTM7ERAV3TD031464",

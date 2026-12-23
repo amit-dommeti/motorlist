@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T12:30:00Z",
+  "updatedAt": "2026-12-23T04:08:16Z",
   "listings": [
     {
       "vin": "2T2AGCEZ9TC108342",
@@ -8,7 +8,7 @@
       "model": "NX",
       "trim": "350 Base",
       "condition": "CPO",
-      "price": 45568,
+      "price": 45318,
       "miles": 8276,
       "seller": "Lexus of Atlanta",
       "city": "Atlanta",
@@ -16,7 +16,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-NX-350-5e4ec2baac18027767d8c2630b1da79b.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-22T12:30:00Z",
+      "checkedAt": "2026-12-23T04:05:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -36,7 +36,8 @@
         "Heated steering wheel",
         "Lane departure",
         "Parking sensors",
-        "Navigation"
+        "Navigation",
+        "Blind spot monitor"
       ],
       "opportunities": [
         {
@@ -52,11 +53,22 @@
         {
           "date": "2026-12-22T12:30:00Z",
           "price": 45568
+        },
+        {
+          "date": "2026-12-23T04:05:28Z",
+          "price": 45318
         }
       ],
       "color": "Ultra White",
       "certification": "L/Certified",
-      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily."
+      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily.",
+      "address": "5955 Peachtree Industrial Blvd.",
+      "zip": "30341",
+      "lat": 33.890102,
+      "lng": -84.278222,
+      "geo": "ZIP center",
+      "stock": "TC108342",
+      "interior": "Black"
     },
     {
       "vin": "2T2AGCEZ9TC105358",
@@ -386,23 +398,38 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-RX-350-6f8391afac18127d8549846d8f25b667.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-22T12:30:00Z",
+      "checkedAt": "2026-12-23T04:05:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
-      "features": [],
+      "features": [
+        "Blind spot monitor",
+        "Navigation",
+        "Ventilated front seats"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
           "date": "2026-12-22T12:30:00Z",
           "price": 54018
+        },
+        {
+          "date": "2026-12-23T04:05:28Z",
+          "price": 54018
         }
       ],
       "color": "Eminent White Pearl",
-      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily."
+      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily.",
+      "address": "3383 Satellite Boulevard",
+      "zip": "30096",
+      "lat": 33.984534,
+      "lng": -84.152915,
+      "geo": "ZIP center",
+      "stock": "S2021147",
+      "interior": "Black w Black Open Pore"
     },
     {
       "vin": "2T2GGCEZ9SC061175",
@@ -475,29 +502,51 @@
       "trim": "450h+ Luxury",
       "condition": "Used",
       "price": 51018,
-      "miles": null,
+      "miles": 25655,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-NX-450h%2B-79ab216aac185b5fc1fc5f610fa78c9c.htm",
       "fuel": "Plug-in hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-22T12:30:00Z",
+      "checkedAt": "2026-12-23T04:05:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
-      "audio": null,
-      "audioEvidence": "",
+      "audio": "Mark Levinson",
+      "audioEvidence": "Lexus Gwinnett lists the 17-speaker Mark Levinson Premium Surround Sound option in this VIN’s equipment description.",
       "photos": [],
-      "features": [],
+      "features": [
+        "Blind spot monitor",
+        "Navigation",
+        "Ventilated front seats",
+        "Panoramic view monitor",
+        "Panoramic glass roof",
+        "Advanced Park with Remote Park",
+        "Front cross-traffic alert",
+        "Lane change assist",
+        "Towing package"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
           "date": "2026-12-22T12:30:00Z",
           "price": 51018
+        },
+        {
+          "date": "2026-12-23T04:05:28Z",
+          "price": 51018
         }
       ],
-      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily."
+      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily.",
+      "address": "3383 Satellite Boulevard",
+      "zip": "30096",
+      "lat": 33.984534,
+      "lng": -84.152915,
+      "geo": "ZIP center",
+      "stock": "S2070773",
+      "color": "Cloudburst Gray",
+      "interior": "Palomino"
     },
     {
       "vin": "2T2BAMCA1SC102073",
@@ -646,29 +695,45 @@
       "trim": "350 Premium",
       "condition": "Used",
       "price": 48018,
-      "miles": null,
+      "miles": 9253,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350-82ee8f42ac181499af0159aa87833204.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-22T12:30:00Z",
+      "checkedAt": "2026-12-23T04:05:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
-      "features": [],
+      "features": [
+        "Blind spot monitor",
+        "Navigation",
+        "Ventilated front seats"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
           "date": "2026-12-22T12:30:00Z",
           "price": 48018
+        },
+        {
+          "date": "2026-12-23T04:05:28Z",
+          "price": 48018
         }
       ],
-      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily."
+      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily.",
+      "address": "3383 Satellite Boulevard",
+      "zip": "30096",
+      "lat": 33.984534,
+      "lng": -84.152915,
+      "geo": "ZIP center",
+      "stock": "RC027876",
+      "color": "Nori Green Pearl",
+      "interior": "Black w Black Open Pore"
     },
     {
       "vin": "2T2BBMCA8RC063070",
@@ -708,29 +773,44 @@
       "trim": "350",
       "condition": "Used",
       "price": 46018,
-      "miles": null,
+      "miles": 5031,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
       "url": "https://www.lexusgwinnett.com/used/Lexus/2024-Lexus-RX-350-613e4aa2ac185ed4d52f455ceb250afd.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-19T12:00:00Z",
-      "sourceAgeDays": 3,
+      "checkedAt": "2026-12-23T04:05:28Z",
+      "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
-      "features": [],
+      "features": [
+        "Blind spot monitor",
+        "Navigation"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
           "date": "2026-12-19T12:00:00Z",
           "price": 46018
+        },
+        {
+          "date": "2026-12-23T04:05:28Z",
+          "price": 46018
         }
       ],
-      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily."
+      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily.",
+      "address": "3383 Satellite Boulevard",
+      "zip": "30096",
+      "lat": 33.984534,
+      "lng": -84.152915,
+      "geo": "ZIP center",
+      "stock": "RC049825",
+      "color": "Iridium",
+      "interior": "Black"
     },
     {
       "vin": "2T3W1RFV6NW201905",
@@ -1194,6 +1274,52 @@
       ],
       "certification": "Toyota Gold Certified",
       "notes": "Advertised final price includes the dealer's $799 documentation fee and $99 electronic filing fee; taxes, title, tag and registration are extra."
+    },
+    {
+      "vin": "2T2BBMCA0RC040382",
+      "year": 2024,
+      "model": "RX",
+      "condition": "Used",
+      "seller": "Drive A Dream",
+      "lat": 33.982269,
+      "lng": -84.48803,
+      "geo": "ZIP center",
+      "zip": "30062",
+      "city": "Marietta",
+      "state": "GA",
+      "drive": "AWD",
+      "fuel": "Hybrid",
+      "miles": 27704,
+      "color": "White",
+      "source": "Cars.com",
+      "url": "https://www.cars.com/vehicledetail/d9950cb2-1c9d-42b6-a997-d74d87ca02e4/",
+      "checkedAt": "2026-12-23T04:04:43+00:00",
+      "sourceAgeDays": 0,
+      "availability": "Check availability",
+      "price": 44898,
+      "trim": "350h Premium",
+      "priceStatus": "advertised",
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/Dj4KYDh23Va--tyI0sUlyG/9Agiu1yElFh0Qoamo-FkMmnQQtY.jpg",
+        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/Dj4KYDh23Va--tyI0sUlyG/KYW0vjNf5_ejFlfTOIYzyQ1P5mQ.jpg",
+        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/Dj4KYDh23Va--tyI0sUlyG/R28ismOTM7iMQaGJYuGdV3QzUA0.jpg",
+        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/Dj4KYDh23Va--tyI0sUlyG/INwAjee2FT90plM2XCfTrPutAqM.jpg",
+        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/Dj4KYDh23Va--tyI0sUlyG/Q1-aEZ_ON7ZThXsUdmFzdO5qXuw.jpg",
+        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/Dj4KYDh23Va--tyI0sUlyG/0wpaGpEXZCXKRm8c6LK6Vp0T9UA.jpg"
+      ],
+      "features": [],
+      "risk": true,
+      "riskReason": "Title and damage warnings",
+      "historyStatus": "flagged",
+      "notes": "CarGurus reports a lemon title, an accident and frame damage for this VIN. Verify the title and history report before considering it.",
+      "historySource": "https://cargur.us/details/461783158",
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:50:37+00:00",
+          "price": 44898
+        }
+      ]
     }
   ]
 }

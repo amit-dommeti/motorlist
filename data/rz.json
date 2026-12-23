@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T04:43:39Z",
+  "updatedAt": "2026-12-23T04:05:03Z",
   "listings": [
     {
       "vin": "JTJBDADB1TA001295",
@@ -47,7 +47,7 @@
       "manufacturer": "Lexus",
       "wheelSize": 18,
       "range": 301,
-      "checkedAt": "2026-12-22T04:43:39Z",
+      "checkedAt": "2026-12-23T04:05:03Z",
       "sourceAgeDays": 0,
       "lat": 34.027783,
       "lng": -84.320162,
@@ -61,7 +61,17 @@
       "audioEvidence": "",
       "opportunities": [],
       "notes": "Advertised price includes dealer fees. Verify two-mile odometer reading and warranty start date. CARFAX showed a different price of $43,497.",
-      "certificationType": "Manufacturer"
+      "certificationType": "Manufacturer",
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 42898
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 42898
+        }
+      ]
     },
     {
       "vin": "JTJBDADB7TA000345",
@@ -117,7 +127,7 @@
       "manufacturer": "Lexus",
       "wheelSize": 18,
       "range": 301,
-      "checkedAt": "2026-12-22T04:43:39Z",
+      "checkedAt": "2026-12-23T04:05:03Z",
       "sourceAgeDays": 0,
       "lat": 35.858018,
       "lng": -84.119383,
@@ -133,7 +143,17 @@
       "notes": "Dealer internet price $45,746 plus $898 in dealer fees. CARFAX reports prior rental use.",
       "certificationType": "Manufacturer",
       "risk": true,
-      "riskLabel": "Former rental"
+      "riskLabel": "Former rental",
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 46644
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 46644
+        }
+      ]
     },
     {
       "vin": "JTJBDADB4TA013926",
@@ -162,17 +182,24 @@
         "Cold Area Package",
         "Illuminated cargo sills",
         "All-weather floor liners and cargo mat",
-        "Black emblem overlays"
+        "Black emblem overlays",
+        "Mudguards",
+        "Rear puddle lamp",
+        "Heated and ventilated power front seats",
+        "Lexus Safety System+ 3.0",
+        "Blind spot monitor with rear cross traffic alert",
+        "Dual-voltage charging cable",
+        "NACS port with CCS1 and J1772 adapters"
       ],
-      "wheelEvidence": "Butler lists base grade. DriversHub lists 18-inch wheels and both R18 tires for this VIN, but differs on trim. Confirm the sticker.",
-      "wheelSource": "https://www.drivershub.com/v/JTJBDADB4TA013926",
+      "wheelEvidence": "Lexus window sticker for JTJBDADB4TA013926 lists 18-inch alloy wheels and FWD. No wheel upgrade is listed under installed options.",
+      "wheelSource": "https://butlerlexussouthatlanta.com/inventory/window-sticker/4921646",
       "availability": "Listed in stock",
       "wheelSize": 18,
       "range": 301,
       "windowStickerLink": "https://butlerlexussouthatlanta.com/inventory/window-sticker/4921646",
       "photos": [],
       "manufacturer": "Lexus",
-      "checkedAt": "2026-12-22T04:43:39Z",
+      "checkedAt": "2026-12-23T04:05:03Z",
       "sourceAgeDays": 0,
       "lat": 33.573098,
       "lng": -84.551011,
@@ -184,7 +211,17 @@
       "audio": null,
       "audioEvidence": "",
       "opportunities": [],
-      "notes": "Itemized price includes $3,000 Lexus Cash and $944 in fees. General disclaimer conflicts on fees. Request a written total. Dealer lists base trim. A third-party listing reports 18-inch wheels but disagrees on trim. Confirm both on the window sticker."
+      "notes": "The Lexus window sticker confirms the base 350e with 18-inch wheels despite a third-party Premium label. The itemized price includes $3,000 Lexus Cash and $944 in fees. Verify rebate eligibility and request a written total because the fee disclaimer differs.",
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 47977
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 47977
+        }
+      ]
     },
     {
       "vin": "JTJBDADB9TA013596",
@@ -287,7 +324,7 @@
         "https://pictures.dealer.com/l/lexusofgwinnett/0502/652e9d721e89db5491d46b08601a9a48x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
       ],
       "manufacturer": "Lexus",
-      "checkedAt": "2026-12-22T04:43:39Z",
+      "checkedAt": "2026-12-23T04:05:03Z",
       "sourceAgeDays": 0,
       "lat": 33.984534,
       "lng": -84.152915,
@@ -300,7 +337,17 @@
       "audioEvidence": "",
       "opportunities": [],
       "notes": "Dealer total is $1,423 above MSRP including destination. Request a breakdown.",
-      "miles": null
+      "miles": null,
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 51501
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 51501
+        }
+      ]
     },
     {
       "vin": "JTJBDADBXTA013624",
@@ -405,8 +452,8 @@
       "range": 301,
       "photos": [],
       "manufacturer": "Lexus",
-      "checkedAt": "2026-12-22T04:43:39Z",
-      "sourceAgeDays": 4,
+      "checkedAt": "2026-12-23T04:05:03Z",
+      "sourceAgeDays": 0,
       "lat": 34.027783,
       "lng": -84.320162,
       "distance": 20,
@@ -418,7 +465,17 @@
       "audioEvidence": "",
       "opportunities": [],
       "notes": "Advertised price includes $1,098 dealer service and title service fees.",
-      "miles": null
+      "miles": null,
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 53556
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 53556
+        }
+      ]
     },
     {
       "vin": "JTJBDADB7TA014472",
@@ -465,7 +522,7 @@
       "range": 301,
       "photos": [],
       "manufacturer": "Lexus",
-      "checkedAt": "2026-12-22T04:43:39Z",
+      "checkedAt": "2026-12-23T04:05:03Z",
       "sourceAgeDays": 0,
       "lat": 33.890102,
       "lng": -84.278222,
@@ -478,7 +535,17 @@
       "audioEvidence": "",
       "opportunities": [],
       "notes": "Dealer total is $1,423 above MSRP including destination. Request a breakdown.",
-      "miles": null
+      "miles": null,
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 54006
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 54006
+        }
+      ]
     },
     {
       "vin": "JTJBDADB8TA013931",
@@ -525,7 +592,7 @@
       "range": 301,
       "photos": [],
       "manufacturer": "Lexus",
-      "checkedAt": "2026-12-22T04:43:39Z",
+      "checkedAt": "2026-12-23T04:05:03Z",
       "sourceAgeDays": 0,
       "lat": 33.984534,
       "lng": -84.152915,
@@ -538,7 +605,17 @@
       "audioEvidence": "",
       "opportunities": [],
       "notes": "Dealer total is $1,423 above MSRP including destination. Request a breakdown.",
-      "miles": null
+      "miles": null,
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 54356
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 54356
+        }
+      ]
     },
     {
       "vin": "JTJBDADB3TA013805",
@@ -585,8 +662,8 @@
       "range": 301,
       "photos": [],
       "manufacturer": "Lexus",
-      "checkedAt": "2026-12-22T04:43:39Z",
-      "sourceAgeDays": 14,
+      "checkedAt": "2026-12-23T04:05:03Z",
+      "sourceAgeDays": 0,
       "lat": 33.890102,
       "lng": -84.278222,
       "distance": 12,
@@ -597,8 +674,18 @@
       "audio": null,
       "audioEvidence": "",
       "opportunities": [],
-      "notes": "Dealer total is $1,423 above MSRP including destination. Request a breakdown. Listing indexed about two weeks ago. Reconfirm price and availability.",
-      "miles": null
+      "notes": "Dealer total is $1,423 above MSRP including destination. Request a breakdown.",
+      "miles": null,
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 54356
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 54356
+        }
+      ]
     },
     {
       "vin": "JTJBDADB7TA013936",
@@ -645,7 +732,7 @@
       "range": 301,
       "photos": [],
       "manufacturer": "Lexus",
-      "checkedAt": "2026-12-22T04:43:39Z",
+      "checkedAt": "2026-12-23T04:05:03Z",
       "sourceAgeDays": 0,
       "lat": 33.984534,
       "lng": -84.152915,
@@ -658,7 +745,17 @@
       "audioEvidence": "",
       "opportunities": [],
       "notes": "Dealer total is $1,423 above MSRP including destination. Request a breakdown.",
-      "miles": null
+      "miles": null,
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 54506
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 54506
+        }
+      ]
     },
     {
       "vin": "JTJBDADB2TA013844",
@@ -705,8 +802,8 @@
       "range": 301,
       "photos": [],
       "manufacturer": "Lexus",
-      "checkedAt": "2026-12-22T04:43:39Z",
-      "sourceAgeDays": 4,
+      "checkedAt": "2026-12-23T04:05:03Z",
+      "sourceAgeDays": 0,
       "lat": 34.027783,
       "lng": -84.320162,
       "distance": 20,
@@ -718,7 +815,17 @@
       "audioEvidence": "",
       "opportunities": [],
       "notes": "Advertised price includes $1,098 dealer service and title service fees.",
-      "miles": null
+      "miles": null,
+      "priceHistory": [
+        {
+          "date": "2026-12-22T04:43:39Z",
+          "price": 54526
+        },
+        {
+          "date": "2026-12-23T04:05:03Z",
+          "price": 54526
+        }
+      ]
     }
   ]
 }
