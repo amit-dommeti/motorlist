@@ -120,7 +120,7 @@ def reseller_task(name, url):
 
 def trader_search():
     for model in ('toyota/rav4','lexus/nx','lexus/rx'):
-        for year in (['2026'] if 'toyota' in model else ['2026','2025','2024']):
+        for year in (['2026'] if 'toyota' in model else ['2026','2025','2024','2023']):
             yield (model, year, 0), Path('public-'+model.replace('/','')+year+'-0'), (
                 f'https://www.autotrader.com/cars-for-sale/{year}/{model}/atlanta-ga')
 

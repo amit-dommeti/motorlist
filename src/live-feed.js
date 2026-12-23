@@ -1,6 +1,6 @@
 import {categories} from './opportunities.js'
-export const feeds = ['rx','new','used','other','rz']
-export const feedLabels = {rx:'Lexus RX',new:'New RAV4',used:'Used RAV4',other:'Other SUVs',rz:'RZ 350e · 18″'}
+export const feeds = ['rx','new','used','other','rz','shortlist']
+export const feedLabels = {rx:'Lexus RX',new:'New RAV4',used:'Used RAV4',other:'Other SUVs',rz:'RZ 350e · 18″',shortlist:'Hybrid shortlist'}
 export const validHttps = url => {try {return new URL(url).protocol==='https:'}catch{return false}}
 const ids = new Set(categories.map(x=>x[0]))
 const DAY=86400000

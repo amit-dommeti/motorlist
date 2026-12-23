@@ -15,9 +15,10 @@ test('the real catalog shares the original Motorlist UI and keeps the demo isola
         import rx from './data/rx.json'
         import fresh from './data/new.json'
         import used from './data/used.json'
+        import shortlist from './data/shortlist.json'
         import other from './data/other.json'
         import rz from './data/rz.json'
-        const {inventory} = catalog(feeds.map(feed=>({feed,data:({rx,new:fresh,used,other,rz})[feed]})))
+        const {inventory} = catalog(feeds.map(feed=>({feed,data:({rx,new:fresh,used,other,rz,shortlist})[feed]})))
         const saved = inventory.slice(0, 1)
         export const render = live => renderToStaticMarkup(<App live={live} />)
         export const watch = renderToStaticMarkup(<WatchHome saved={saved} live watches={[]} missing={[]}

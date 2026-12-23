@@ -8,7 +8,7 @@ BASE='https://www.edmunds.com/'
 def paths():
     for model in ['lexus-rx','lexus-nx','toyota-rav4-plug-in-hybrid','toyota-rav4']:
         yield f'new-{model}-for-sale-atlanta-ga/', 6 if model.startswith('lexus') else 4
-        for year in ([2026,2025,2024] if model.startswith('lexus') else [2026]):
+        for year in ([2026,2025,2024,2023] if model.startswith('lexus') else [2026]):
             yield f'used-{year}-{model}-atlanta-ga/', 2 if year!=2026 else 3
     for model in ['lexus-rx','lexus-nx']:
         yield f'used-{model}-atlanta-ga/', 6
@@ -92,7 +92,7 @@ def parse(s):
         if x.get('@type')!='Vehicle': continue
         vin=x.get('vehicleIdentificationNumber');y=int(x.get('vehicleModelDate') or 0);model=x.get('model','')
         if not vin or vin not in cards:continue
-        if not ((model in ('RX','NX') and y>=2024 and x['manufacturer']=='Lexus') or (model in ('RAV4','RAV4 Plug-In Hybrid') and y==2026 and x['manufacturer']=='Toyota')):continue
+        if not ((model in ('RX','NX') and y>=2023 and x['manufacturer']=='Lexus') or (model in ('RAV4','RAV4 Plug-In Hybrid') and y==2026 and x['manufacturer']=='Toyota')):continue
         path,card=cards[vin]
         trim=x.get('name','').split(model,1)[-1].strip()
         off=x.get('offers') or {};seller=off.get('seller') or {};add=seller.get('address') or {}

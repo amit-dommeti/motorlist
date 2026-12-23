@@ -58,7 +58,7 @@ def assemble(batches):
   for a in batch:
    if not a.get('price') or not a.get('seller') or not a.get('url','').startswith('https://'):continue
    if a.get('condition') not in ['CPO','Used','New'] or not re.fullmatch('[A-HJ-NPR-Z0-9]{17}',a.get('vin','')):continue
-   if not isinstance(a.get('year'),int) or a['model'] not in ('RX','NX','RAV4') or (a['model']=='RAV4' and a['year']!=2026) or a['year']<2024:continue
+   if not isinstance(a.get('year'),int) or a['model'] not in ('RX','NX','RAV4') or (a['model']=='RAV4' and a['year']!=2026) or a['year']<2023:continue
    grouped[a['vin']].append(truth(a))
  inventory=[]
  for vin,items in grouped.items():
@@ -75,7 +75,9 @@ def assemble(batches):
 
   try:x=norm(a)
   except (ValueError,KeyError,TypeError,AttributeError):continue
-  if x:inventory.append(x)
+  # Older inventory is restricted to the full hybrids on the watch list.
+  if x and (x['year'] >= 2024 or re.search(r'\b350h\b',x['trim'],re.I)):
+   inventory.append(x)
  return inventory
 
 def main():

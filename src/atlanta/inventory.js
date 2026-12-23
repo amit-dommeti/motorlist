@@ -22,7 +22,7 @@ async function market(url) {
  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12500)})
  return decodeInventory(r)
 }
-const localModel=c=>c.model==='RAV4'?c.year===2026:['NX','RX'].includes(c.model)&&c.year>=2024
+const localModel=c=>c.model==='RAV4'?c.year===2026:['NX','RX'].includes(c.model)&&(c.year>=2024||c.year===2023&&/\b350h\b/i.test(c.trim))
 const photos=(imgs=[])=>imgs.filter(s=>validHttps(s)&&!/(stock[_-]?photo|generic-|place[_-]?holder|no[_-]?image|coming[_-]?soon|stock-photos)/i.test(s))
 function tracker(c) {
  if(!localModel(c)&&c.model!=='RZ')return
@@ -67,6 +67,14 @@ export function combine(d,feeds) {
    notes:a.notes||null,risk:a.risk||b.risk,features:[...new Set([...(a.features||[]),...(b.features||[])])],
    opportunities:same?[...new Map([...b.opportunities,...a.opportunities].map(o=>[o.id,o])).values()]:a.opportunities,
    links:[...a.links,...b.links.filter(l=>!a.links.some(p=>p.url===l.url))]})
+ }
+ for(const c of all.values()){
+  // Lexus sold the US 2024 RX plug-in in Luxury grade only.
+  if(c.year===2024&&c.model==='RX'&&c.trim==='450h+'&&c.fuel==='Plug-in hybrid')c.trim='450h+ Luxury'
+  if(c.year===2026&&c.model==='RAV4'&&c.trim==='Limited'&&c.fuel==='Hybrid'&&!c.audio){
+   c.audio='JBL'
+   c.audioEvidence='Standard on the U.S. Limited. Confirm the trim and VIN on the window sticker.'
+  }
  }
  return {...d,cars:[...all.values()]}
 }

@@ -6,7 +6,7 @@ def get(url,fn):
  try:return open(fn).read()
  except:return ''
 def page_url(model,page):
- year='2026' if 'toyota' in model else '2024'
+ year='2026' if 'toyota' in model else '2023' if model in ('lexus-rx_350h','lexus-nx_350h') else '2024'
  return 'https://www.cars.com/shopping/results/?'+urllib.parse.urlencode({'stock_type':'all','makes[]':model.split('-')[0],'models[]':model,'year_min':year,**({'year_max':year} if year=='2026' else {}),'zip':'30324','maximum_distance':150,'page_size':100,'page':page})
 def grab(args):
  model,page=args
