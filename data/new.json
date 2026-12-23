@@ -111,14 +111,14 @@
       "drive": "AWD",
       "checkedAt": "2026-12-23T05:06:01+00:00",
       "priceStatus": "advertised",
-      "availability": "Check availability",
+      "availability": "In transit",
       "color": "Midnight Black Metallic",
       "msrp": 50234,
       "url": "https://www.rickmcgillairporttoyota.com/new/Toyota/2026-Toyota-RAV4-Plug-in-Hybrid-b5cfdce4ac180c38478479ee87ad9dab.htm",
       "source": "Dealer",
       "photos": [],
       "audio": "JBL",
-      "audioEvidence": "The dealer equipment list for this VIN names JBL Premium Audio with nine speakers and a subwoofer.",
+      "audioEvidence": "Dealer equipment list shows JBL Premium Audio with nine speakers and a subwoofer. The dealer page indicated in transit from factory. Confirm arrival and final price.",
       "features": [
         "JBL Premium Audio"
       ],
@@ -130,7 +130,7 @@
           "price": 49079
         }
       ],
-      "notes": "Edmunds lists the same advertised price. Dealer disclosure includes a $699 documentation fee, excludes dealer accessories. Recheck stock, equipment, accessories and pricing."
+      "notes": "In transit on indexed dealer page. Dealer disclosure includes $699 documentation fee and excludes dealer accessories. Recheck availability and pricing."
     }
   ]
 }
