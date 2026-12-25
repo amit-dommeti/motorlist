@@ -1,6 +1,6 @@
 # Motorlist
 
-[Browse Atlanta inventory](https://amit-dommeti.github.io/motorlist/) · [RZ 350e on 18-inch wheels](https://amit-dommeti.github.io/motorlist/?model=rz) · [Price by year](https://amit-dommeti.github.io/motorlist/value.html)
+[Browse Atlanta inventory](https://amit-dommeti.github.io/motorlist/) · [RZ 350e on 18-inch wheels](https://amit-dommeti.github.io/motorlist/?model=rz) · [Price by year](https://amit-dommeti.github.io/motorlist/value.html) · [Luxury %](https://amit-dommeti.github.io/motorlist/luxury.html)
 
 ## Atlanta inventory
 
@@ -9,6 +9,8 @@ The production interface is in `src/atlanta`. It includes the original grid, lis
 The application merges the [regional market scan](collect/README.md) and the [dealer and tracker feeds](data/README.md) by VIN. Each open tab checks periodically and the refresh button requests the latest published data. This is a collection of advertised offers. Check a VIN's observation date, fees, incentives and availability with the seller. Older sources and conditional prices cannot earn a price badge. Gallery images come from seller listings and may be unavailable.
 
 The model-year chart is a separate, dated comparison. It includes national and Atlanta averages and estimates possible resale loss from age curves. The inventory refresh does not re-date this research.
+
+The [Luxury % chart](https://amit-dommeti.github.io/motorlist/luxury.html) compares 41 original U.S. sticker configurations and 15 national used estimates from December 24, 2026. Select rows to compare only those vehicles. The share is the estimated comfort and brand premium divided by the reference price. These estimates stay separate from inventory pricing and deal ratings. The chart ships from `static/` with the data in `luxury-data.js`.
 
 ## Sample scenarios
 

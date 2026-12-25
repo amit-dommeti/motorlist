@@ -1,5 +1,9 @@
 # Motorlist changelog
 
+## 2026-12-25
+
+- Added the [Luxury % chart](https://amit-dommeti.github.io/motorlist/luxury.html). Compare estimated spending on the vehicle, comfort and brand across 56 configurations. Switch between original MSRP and used prices, filter by make or model and compare selected rows.
+
 ## 2026-12-21
 
 - Restored the Atlanta inventory UI with grid, list and clustered map views, saved searches, local price badges and a working Watch view for saved VINs. Try the Map button and save a vehicle.
