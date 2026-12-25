@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T12:46:59Z",
+  "updatedAt": "2026-12-25T12:48:34Z",
   "listings": [
     {
       "vin": "2T2AGCEZ9TC105358",
@@ -16,18 +16,32 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-NX-350-5e4ecb5dac185292810002d9e26c06ec.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
-      "features": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofatlanta/1090/5b92c1378a74e8eef678892b13b6b907x_314952640.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/1813/f45e4fb3c2512c90d08c310fb32c4304x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/0517/a7d8999aab673dfb89586e91e4103accx.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "cpo",
-          "detail": "Dealer page identifies this VIN as manufacturer certified; confirm coverage dates."
+          "detail": "The dealer identifies this VIN as Lexus certified. Confirm coverage dates."
+        },
+        {
+          "id": "drop",
+          "detail": "Advertised at $47,018 on 2026-12-15 and $44,244 on 2026-12-25."
         }
       ],
       "priceHistory": [
@@ -46,16 +60,17 @@
       "lat": 33.890102,
       "lng": -84.278222,
       "zip": "30341",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2AGCEZ8TC107988",
       "year": 2026,
       "model": "NX",
       "trim": "350 Base",
-      "condition": "Used",
+      "condition": "CPO",
       "price": 45018,
-      "miles": null,
+      "miles": 14768,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
@@ -66,20 +81,32 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2026-LEXUS-NX-350-7ef74b63ac180f71a84243dfffd28ac0.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofgwinnett/1006/6b012ccad7daf801c25b983aa8177790x_1469147790.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1699/79acbf3bd34572f9d836119d27e8770fx.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1595/6ed148b59df31a81bab49a1b87e2f3eax.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
       "features": [
         "Navigation",
-        "Heated driver seat",
-        "Lane departure",
-        "Parking sensors"
+        "Parking sensors",
+        "Lane departure alert",
+        "Heated front seats",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
       ],
-      "opportunities": [],
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "The dealer identifies this VIN as Lexus certified. Confirm coverage dates."
+        }
+      ],
       "priceHistory": [
         {
           "date": "2026-12-22T13:00:00Z",
@@ -87,7 +114,9 @@
         }
       ],
       "color": "Ultra White",
-      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily."
+      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily.",
+      "trackerStatus": "unconfirmed",
+      "certification": "L/Certified"
     },
     {
       "vin": "2T2AGCEZ9TC108342",
@@ -103,7 +132,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-NX-350-5e4ec2baac18027767d8c2630b1da79b.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -119,17 +148,22 @@
         "https://pictures.dealer.com/l/lexusofatlanta/1914/3de9fe8f360d9dcb83c1437f64a4a3c1x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
       ],
       "features": [
-        "Heated driver seat",
         "Heated steering wheel",
-        "Lane departure",
         "Parking sensors",
         "Navigation",
-        "Blind spot monitor"
+        "Lane departure alert",
+        "Heated front seats",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
       ],
       "opportunities": [
         {
           "id": "cpo",
-          "detail": "Dealer page identifies this VIN as manufacturer certified; confirm coverage dates."
+          "detail": "The dealer identifies this VIN as Lexus certified. Confirm coverage dates."
+        },
+        {
+          "id": "drop",
+          "detail": "Advertised at $45,568 on 2026-12-22 and $45,318 on 2026-12-25."
         }
       ],
       "priceHistory": [
@@ -159,7 +193,8 @@
       "lng": -84.278222,
       "geo": "ZIP center",
       "stock": "TC108342",
-      "interior": "Black"
+      "interior": "Black",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2AGCEZ4TC111116",
@@ -175,18 +210,32 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-NX-350-5e4eca32ac182632e7c2077b29e1d4a4.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
-      "features": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofatlanta/0279/74ec61740b52285fa870d16893bfe597x_314952640.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/0056/2e4b560c4bc5744b6905705dd27e51bfx.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/1458/42fccba2e22d4d6f013eac78d345bf7fx.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "cpo",
-          "detail": "Dealer page identifies this VIN as manufacturer certified; confirm coverage dates."
+          "detail": "The dealer identifies this VIN as Lexus certified. Confirm coverage dates."
+        },
+        {
+          "id": "drop",
+          "detail": "Advertised at $47,018 on 2026-12-15 and $45,524 on 2026-12-25."
         }
       ],
       "priceHistory": [
@@ -205,7 +254,8 @@
       "lat": 33.890102,
       "lng": -84.278222,
       "zip": "30341",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJHKCFZ8T2077547",
@@ -311,21 +361,31 @@
       "trim": "250 Premium",
       "condition": "Used",
       "price": 42018,
-      "miles": 21271,
+      "miles": 21275,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-NX-250-652995f1ac180d667356789dcb9d3d44.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-21T12:00:00Z",
-      "sourceAgeDays": 1,
+      "checkedAt": "2026-12-25T12:48:34Z",
+      "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
-      "features": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofgwinnett/1905/c124fd7991817cf1f1474f6e1823607cx_1469147790.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1742/47bf4d76eba493eae8f96939ebe7a6f2x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/0405/c5590d193b1384a90f7357afde58fb80x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Ventilated front seats",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
@@ -338,7 +398,8 @@
       "lat": 33.984534,
       "lng": -84.152915,
       "zip": "30096",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2GGCEZ4SC085920",
@@ -388,21 +449,31 @@
       "trim": "350 Premium",
       "condition": "Used",
       "price": 47018,
-      "miles": 27737,
+      "miles": 27738,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-NX-350-6529942aac18127d8549846deb74cb14.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
-      "features": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofgwinnett/1683/d2bafc964e0abcea302282fd0e46cedex_1469147790.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/0549/a0a3227d376f688416b8785fcae03abax.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1751/1bed7abbbfa3b8820cb71a8c23e77b98x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Ventilated front seats",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
@@ -415,7 +486,8 @@
       "lat": 33.984534,
       "lng": -84.152915,
       "zip": "30096",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJHKCFZ6S2070773",
@@ -436,7 +508,7 @@
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": "Mark Levinson",
-      "audioEvidence": "Lexus Gwinnett lists the 17-speaker Mark Levinson Premium Surround Sound option in this VIN\u2019s equipment description.",
+      "audioEvidence": "Lexus Gwinnett lists the 17-speaker Mark Levinson Premium Surround Sound option in this VIN’s equipment description.",
       "photos": [],
       "features": [
         "Blind spot monitor",
@@ -485,19 +557,29 @@
       "lng": -83.680078,
       "geo": "ZIP center",
       "url": "https://www.butlertoyota.com/inventory/new-2026-toyota-rav4-le-fwd-hybrid-fwd-2t36drbv5tc036473/",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "fuel": "Hybrid",
       "drive": "FWD",
       "notes": "Dealer's final price includes $799 documentation, $99 electronic filing and installed accessories. Tax, title, registration and government fees are extra. Dealer states that financing or a trade-in is optional.",
-      "photos": [],
+      "photos": [
+        "https://vehicle-images.carscommerce.inc/fc92-110009682/2T36DRBV5TC036473/d679cd49149905d0476498fbdc18b50f.jpg",
+        "https://vehicle-images.carscommerce.inc/f80d-110009682/2T36DRBV5TC036473/9878bc9df2c9d7b91a9968cbaab43fa6.jpg"
+      ],
       "priceHistory": [
         {
           "date": "2026-12-24T12:46:59Z",
           "price": 35137
         }
+      ],
+      "trackerStatus": "unconfirmed",
+      "color": "Storm Cloud",
+      "features": [
+        "Lane departure alert",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
       ]
     },
     {
@@ -545,7 +627,7 @@
       "lng": -83.680078,
       "geo": "ZIP center",
       "url": "https://www.butlertoyota.com/inventory/new-2026-toyota-rav4-le-all-wheel-drive-sport-utility-4t36crav0tu030440/",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -558,6 +640,13 @@
           "date": "2026-12-24T12:46:59Z",
           "price": 36540
         }
+      ],
+      "trackerStatus": "unconfirmed",
+      "color": "Ice Cap",
+      "features": [
+        "Lane departure alert",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
       ]
     },
     {
@@ -651,21 +740,24 @@
       "trim": "XLE",
       "condition": "Used",
       "price": 30034,
-      "miles": 51342,
+      "miles": 51353,
       "seller": "World Toyota",
       "city": "Atlanta",
       "state": "GA",
       "url": "https://www.worldtoyota.com/inventory/used-2025-toyota-rav4-xle-fwd-fwd-2t3w1rfv4sc325894/",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
-      "features": [],
+      "features": [
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
@@ -682,7 +774,8 @@
       "lat": 33.952045,
       "lng": -84.223129,
       "zip": "30341",
-      "geo": "seller coordinates"
+      "geo": "seller coordinates",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T3P1RFV5SC515014",
@@ -691,21 +784,24 @@
       "trim": "XLE",
       "condition": "CPO",
       "price": 30500,
-      "miles": null,
+      "miles": 43907,
       "seller": "World Toyota",
       "city": "Atlanta",
       "state": "GA",
       "url": "https://www.worldtoyota.com/inventory/certified-used-2025-toyota-rav4-xle-awd-awd-2t3p1rfv5sc515014/",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-21T12:00:00Z",
-      "sourceAgeDays": 1,
+      "checkedAt": "2026-12-25T12:48:34Z",
+      "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
-      "features": [],
+      "features": [
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "cpo",
@@ -723,7 +819,9 @@
       "lat": 33.952045,
       "lng": -84.223129,
       "zip": "30341",
-      "geo": "seller coordinates"
+      "geo": "seller coordinates",
+      "trackerStatus": "unconfirmed",
+      "color": "Ice Cap"
     },
     {
       "vin": "2T3P1RFV9SW548449",
@@ -732,21 +830,24 @@
       "trim": "XLE",
       "condition": "CPO",
       "price": 30500,
-      "miles": null,
+      "miles": 43994,
       "seller": "World Toyota",
       "city": "Atlanta",
       "state": "GA",
       "url": "https://www.worldtoyota.com/inventory/certified-used-2025-toyota-rav4-xle-awd-awd-2t3p1rfv9sw548449/",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-21T12:00:00Z",
-      "sourceAgeDays": 1,
+      "checkedAt": "2026-12-25T12:48:34Z",
+      "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
-      "features": [],
+      "features": [
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "cpo",
@@ -764,7 +865,9 @@
       "lat": 33.952045,
       "lng": -84.223129,
       "zip": "30341",
-      "geo": "seller coordinates"
+      "geo": "seller coordinates",
+      "trackerStatus": "unconfirmed",
+      "color": "Midnight Black Metallic"
     },
     {
       "vin": "2T3C1RFV1SC318033",
@@ -808,21 +911,24 @@
       "trim": "Hybrid XLE",
       "condition": "CPO",
       "price": 37149,
-      "miles": null,
+      "miles": 13562,
       "seller": "World Toyota",
       "city": "Atlanta",
       "state": "GA",
       "url": "https://www.worldtoyota.com/inventory/certified-used-2025-toyota-rav4-hybrid-xle-awd-awd-jtmrwrfv6sj070497/",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
-      "features": [],
+      "features": [
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "cpo",
@@ -840,7 +946,9 @@
       "lat": 33.952045,
       "lng": -84.223129,
       "zip": "30341",
-      "geo": "seller coordinates"
+      "geo": "seller coordinates",
+      "trackerStatus": "unconfirmed",
+      "color": "Silver Sky Metallic"
     },
     {
       "vin": "2T3P1RFV3RC457057",
@@ -890,14 +998,14 @@
       "trim": "XLE",
       "condition": "CPO",
       "price": 28570,
-      "miles": null,
+      "miles": 57154,
       "seller": "World Toyota",
       "city": "Atlanta",
       "state": "GA",
       "url": "https://www.worldtoyota.com/inventory/certified-used-2024-toyota-rav4-xle-awd-awd-2t3p1rfv5rc431754/",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -907,7 +1015,10 @@
         "https://vehicle-images.carscommerce.inc/a497-11001113/2T3P1RFV5RC431754/0d64959531d969bae989d974ab937e07.jpg",
         "https://vehicle-images.carscommerce.inc/cb09-11001113/2T3P1RFV5RC431754/1c115a04d863d294ed449a3b96eeb66e.jpg"
       ],
-      "features": [],
+      "features": [
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "cpo",
@@ -933,7 +1044,9 @@
       "lat": 33.952045,
       "lng": -84.223129,
       "zip": "30341",
-      "geo": "seller coordinates"
+      "geo": "seller coordinates",
+      "trackerStatus": "unconfirmed",
+      "color": "Magnetic Gray Metallic"
     },
     {
       "vin": "2T3W1RFV3RC259364",
@@ -996,18 +1109,26 @@
       "url": "https://www.worldtoyota.com/inventory/used-2024-toyota-rav4-prime-se-awd-sport-utility-jtmab3fv0rd179178/",
       "fuel": "Plug-in hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
-      "features": [],
+      "features": [
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "cpo",
           "detail": "Dealer page identifies this VIN as Toyota Gold Certified; confirm coverage dates."
+        },
+        {
+          "id": "drop",
+          "detail": "Advertised at $37,185 on 2026-12-17 and $36,054 on 2026-12-25."
         }
       ],
       "priceHistory": [
@@ -1025,7 +1146,9 @@
       "lat": 33.952045,
       "lng": -84.223129,
       "zip": "30341",
-      "geo": "seller coordinates"
+      "geo": "seller coordinates",
+      "trackerStatus": "unconfirmed",
+      "color": "Blueprint"
     },
     {
       "vin": "2T3W1RFV6NW201905",
@@ -1041,7 +1164,7 @@
       "url": "https://www.worldtoyota.com/inventory/used-2022-toyota-rav4-xle-fwd-fwd-2t3w1rfv6nw201905/",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1049,10 +1172,12 @@
       "audioEvidence": "",
       "photos": [
         "https://vehicle-images.carscommerce.inc/9efa-110010079/2T3W1RFV6NW201905/8a08baf3c3b0c22fe45dc1c8c3772924.jpg",
-        "https://vehicle-images.carscommerce.inc/5cbe-110007412/2T3W1RFV6NW201905/bf8a989f69b956bf98cf7674f62e6b4f.jpg",
         "https://vehicle-images.carscommerce.inc/3bd9-110007412/2T3W1RFV6NW201905/fedcb7be55a4beeeb21d21face140266.jpg"
       ],
-      "features": [],
+      "features": [
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
@@ -1069,7 +1194,8 @@
       "lat": 33.952045,
       "lng": -84.223129,
       "zip": "30341",
-      "geo": "seller coordinates"
+      "geo": "seller coordinates",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJCJMGA9V2054714",
@@ -1086,7 +1212,7 @@
       "lng": -84.278222,
       "geo": "ZIP center",
       "url": "https://www.hennessyauto.com/new/Lexus/2027-Lexus-RX-450h-Plus-38db5912ac183410e003442aec71c8a9.htm",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "In transit",
@@ -1101,7 +1227,19 @@
         }
       ],
       "audio": "Mark Levinson",
-      "audioEvidence": "Dealer equipment for this VIN lists the 21-speaker, 1,800-watt Mark Levinson PurePlay system."
+      "audioEvidence": "Dealer equipment for this VIN lists the 21-speaker, 1,800-watt Mark Levinson PurePlay system.",
+      "trackerStatus": "unconfirmed",
+      "color": "Ultra White",
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Ventilated front seats",
+        "Panoramic View Monitor",
+        "Panoramic roof",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ]
     },
     {
       "vin": "JTJCHMAAXT2037101",
@@ -1151,7 +1289,7 @@
       "trim": "350 Premium",
       "condition": "CPO",
       "price": 57018,
-      "miles": null,
+      "miles": 11171,
       "seller": "Lexus of Atlanta",
       "city": "Atlanta",
       "state": "GA",
@@ -1162,23 +1300,32 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-RX-350-5e4e684aac1810eecf57f4d352c328e0.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofatlanta/0237/44a1ba7af888cfe66e15120f3b4708f3x_314952640.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/0951/15ae463f354efab6aa3d9b2693c40766x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/1192/50fee9d82277aeed3e6d61af8a8fa11ex.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
       "features": [
         "Navigation",
-        "Heated and ventilated front seats",
-        "Lane departure",
-        "Parking sensors"
+        "Parking sensors",
+        "Lane departure alert",
+        "Heated front seats",
+        "Ventilated front seats",
+        "Panoramic View Monitor",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
       ],
       "opportunities": [
         {
           "id": "cpo",
-          "detail": "Dealer page identifies this VIN as manufacturer certified; confirm coverage dates."
+          "detail": "The dealer identifies this VIN as Lexus certified. Confirm coverage dates."
         }
       ],
       "priceHistory": [
@@ -1189,7 +1336,8 @@
       ],
       "color": "Nightfall Mica",
       "certification": "L/Certified",
-      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily."
+      "notes": "Advertised sale price includes the dealer's displayed $1,028 price-to-sale-price increase. Taxes, title and registration are extra; offers expire daily.",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2BBMCA4TC113499",
@@ -1205,7 +1353,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-RX-350h-288a9f69ac1845c87a6d655260edde3b.htm",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1217,12 +1365,19 @@
       "features": [
         "Panoramic View Monitor",
         "Digital rearview mirror",
-        "Advanced Park with Remote Park"
+        "Advanced Park with Remote Park",
+        "Lane departure alert",
+        "Heated front seats",
+        "Ventilated front seats",
+        "Panoramic roof",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
       ],
       "opportunities": [
         {
           "id": "cpo",
-          "detail": "Dealer page identifies this VIN as manufacturer certified; confirm coverage dates."
+          "detail": "The dealer identifies this VIN as Lexus certified. Confirm coverage dates."
         },
         {
           "id": "drop",
@@ -1245,7 +1400,8 @@
       "lat": 33.890102,
       "lng": -84.278222,
       "zip": "30341",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2BCMEA7TC023628",
@@ -1254,25 +1410,37 @@
       "trim": "500h F SPORT Performance",
       "condition": "CPO",
       "price": 71026,
-      "miles": null,
+      "miles": 15187,
       "seller": "Lexus of Atlanta",
       "city": "Atlanta",
       "state": "GA",
       "url": "https://www.lexusatlanta.com/certified/Lexus/2026-Lexus-RX-500h-12c30edfac18071e7af4b67b3d71935c.htm",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
-      "features": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofatlanta/1442/c05039cfa9c9c03fb745ee760697a1c6x_314952640.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/1880/9bd7e407f18a7fdef527fd5578350e21x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/0811/3c2d9cefb98b3c7a695a476ba642319ex.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Ventilated front seats",
+        "Panoramic View Monitor",
+        "Panoramic roof",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "cpo",
-          "detail": "Dealer page identifies this VIN as manufacturer certified; confirm coverage dates."
+          "detail": "The dealer identifies this VIN as Lexus certified. Confirm coverage dates."
         }
       ],
       "priceHistory": [
@@ -1286,7 +1454,9 @@
       "lat": 33.890102,
       "lng": -84.278222,
       "zip": "30341",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed",
+      "color": "Incognito"
     },
     {
       "vin": "2T2BAMCA1SC102073",
@@ -1302,14 +1472,25 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-RX-350-f5da1693ac184e9cc585269cb2ca713e.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
-      "features": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofgwinnett/0436/6ace96f4ce18795319bfcb395b0796c7x_1469147790.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/0803/c5f24c79270ccb6bf62be12e728f8197x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/0576/650276c58c017ca3245d1613a9d11f33x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Ventilated front seats",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "drop",
@@ -1331,7 +1512,8 @@
       "lat": 33.984534,
       "lng": -84.152915,
       "zip": "30096",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJCHMAA0S2021147",
@@ -1340,24 +1522,32 @@
       "trim": "350 Premium",
       "condition": "Used",
       "price": 54018,
-      "miles": 14970,
+      "miles": 14972,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-RX-350-6f8391afac18127d8549846d8f25b667.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofgwinnett/0412/60dbce30aff00622a61ce7c0f1aac25cx_1469147790.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1389/30ba076facdd658af019e87c407e39c8x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1257/758eed294a41e3ee41da0f8b42221490x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
       "features": [
-        "Blind spot monitor",
         "Navigation",
-        "Ventilated front seats"
+        "Ventilated front seats",
+        "Lane departure alert",
+        "Heated front seats",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
       ],
       "opportunities": [],
       "priceHistory": [
@@ -1378,7 +1568,8 @@
       "lng": -84.152915,
       "geo": "ZIP center",
       "stock": "S2021147",
-      "interior": "Black w Black Open Pore"
+      "interior": "Black w Black Open Pore",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2BBMCA0RC040382",
@@ -1398,7 +1589,7 @@
       "color": "White",
       "source": "Dealer",
       "url": "https://www.driveadream.com/inventory/used-2024-lexus-rx-rx-350h-premium-w-convenience-package-2t2bbmca0rc040382-in-marietta-ga",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "availability": "Check availability",
       "price": 45000,
@@ -1416,10 +1607,10 @@
         "Surround-view camera"
       ],
       "risk": true,
-      "riskReason": "Title and damage warnings",
+      "riskReason": "Edmunds reports frame damage and lemon history",
       "historyStatus": "flagged",
-      "notes": "Dealer advertises $45,000 as retail value. Dealer fees and physical availability are unconfirmed. CarGurus reports a lemon title, an accident and frame damage for this VIN. Review the title and vehicle history.",
-      "historySource": "https://cargur.us/details/461783158",
+      "notes": "Dealer displays $45,000 retail, excluding document fee and optional GPS. Government charges are extra. Edmunds reports frame damage, two accidents and a lemon flag. Obtain the title and repair records.",
+      "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/2T2BBMCA0RC040382/",
       "priceHistory": [
         {
           "date": "2026-12-22T04:50:37+00:00",
@@ -1445,16 +1636,23 @@
       "url": "https://www.lexusgwinnett.com/used/Lexus/2024-Lexus-RX-350-613e4aa2ac185ed4d52f455ceb250afd.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofgwinnett/1541/30fd016111b76fe002d43a4929fca47ex_1469147790.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/0952/5a1010b1553f9bc213256198834978d2x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1434/72098fbec076be3d30f138ca734a07c9x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
       "features": [
-        "Blind spot monitor",
-        "Navigation"
+        "Navigation",
+        "Lane departure alert",
+        "Heated front seats",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
       ],
       "opportunities": [],
       "priceHistory": [
@@ -1475,7 +1673,8 @@
       "geo": "ZIP center",
       "stock": "RC049825",
       "color": "Iridium",
-      "interior": "Black"
+      "interior": "Black",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2BAMBA4RC051275",
@@ -1484,21 +1683,30 @@
       "trim": "350",
       "condition": "Used",
       "price": 46018,
-      "miles": null,
+      "miles": 12025,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350-7ef740edac185053f293a01e18c1d6cd.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
-      "features": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofgwinnett/0157/af382883457d95601584260a2806a71fx_1469147790.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/0836/4b50c2e63278510ab5b0e621cdef7376x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1474/73375701971b820ec435e8f14f4711b3x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
@@ -1510,7 +1718,9 @@
       "lat": 33.984534,
       "lng": -84.152915,
       "zip": "30096",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed",
+      "color": "Caviar"
     },
     {
       "vin": "2T2BAMBA0RC044940",
@@ -1519,25 +1729,34 @@
       "trim": "350",
       "condition": "CPO",
       "price": 47125,
-      "miles": null,
+      "miles": 31771,
       "seller": "Lexus of Atlanta",
       "city": "Atlanta",
       "state": "GA",
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2024-LEXUS-RX-350-0f9a97bcac183dfbac663ed26d976014.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
-      "features": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofatlanta/1817/fca4e18ca9ca97ba558f641e71035a8fx_314952640.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/1008/d5288c0d991d6cf63d802132af7a073fx.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofatlanta/1767/380ea4e544d685f873d36eec13dae49bx.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [
         {
           "id": "cpo",
-          "detail": "Dealer page identifies this VIN as manufacturer certified; confirm coverage dates."
+          "detail": "The dealer identifies this VIN as Lexus certified. Confirm coverage dates."
         }
       ],
       "priceHistory": [
@@ -1551,7 +1770,9 @@
       "lat": 33.890102,
       "lng": -84.278222,
       "zip": "30341",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed",
+      "color": "Cloudburst Gray"
     },
     {
       "vin": "2T2BAMBA9RC027876",
@@ -1567,17 +1788,25 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350-82ee8f42ac181499af0159aa87833204.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofgwinnett/0475/0e75c74aaaaf8b29f7c887bb21b031c0x_1469147790.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1183/6068976442c8820b93abc379b38ce2edx.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/1151/02db3f490258c20464a10fc99911669dx.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
       "features": [
-        "Blind spot monitor",
         "Navigation",
-        "Ventilated front seats"
+        "Ventilated front seats",
+        "Lane departure alert",
+        "Heated front seats",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
       ],
       "opportunities": [],
       "priceHistory": [
@@ -1598,7 +1827,8 @@
       "geo": "ZIP center",
       "stock": "RC027876",
       "color": "Nori Green Pearl",
-      "interior": "Black w Black Open Pore"
+      "interior": "Black w Black Open Pore",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2BAMBA6RC030881",
@@ -1614,7 +1844,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350-6f838eddac185ed4d52f455c32f183bb.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1625,7 +1855,14 @@
         "https://pictures.dealer.com/l/lexusofgwinnett/0680/869227375181ab5cde1062ca519cd163x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
         "https://pictures.dealer.com/l/lexusofgwinnett/0148/58ca0e8a09945701cdf21879314efd1cx.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
       ],
-      "features": [],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Ventilated front seats",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
       "opportunities": [],
       "priceHistory": [
         {
@@ -1642,31 +1879,48 @@
       "lat": 33.984534,
       "lng": -84.152915,
       "zip": "30096",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2BBMCA8RC063070",
       "year": 2024,
       "model": "RX",
       "trim": "350h Premium",
-      "condition": "Used",
+      "condition": "CPO",
       "price": 51518,
-      "miles": null,
+      "miles": 46334,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350h-eeb74be1ac185e6998a548711729abf9.htm",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-24T12:46:59Z",
+      "checkedAt": "2026-12-25T12:48:34Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
       "audio": null,
       "audioEvidence": "",
-      "photos": [],
-      "features": [],
-      "opportunities": [],
+      "photos": [
+        "https://pictures.dealer.com/l/lexusofgwinnett/0994/7480b6cf136b5cc010004451163568c2x_1469147790.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/0476/96738454328bf1ae3d68a43c2cf7ce86x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
+        "https://pictures.dealer.com/l/lexusofgwinnett/0917/6aeeb3952da23dfbd3f9326585c6c585x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024"
+      ],
+      "features": [
+        "Lane departure alert",
+        "Heated front seats",
+        "Ventilated front seats",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "The dealer identifies this VIN as Lexus certified. Confirm coverage dates."
+        }
+      ],
       "priceHistory": [
         {
           "date": "2026-12-22T12:30:00Z",
@@ -1677,7 +1931,145 @@
       "lat": 33.984534,
       "lng": -84.152915,
       "zip": "30096",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed",
+      "color": "Cloudburst Gray",
+      "certification": "L/Certified"
+    },
+    {
+      "vin": "2T2BAMBA8RC051151",
+      "url": "https://www.driveadream.com/inventory/used-2024-lexus-rx-rx-350-w-technology-package-2t2bamba8rc051151-in-marietta-ga",
+      "price": 40398,
+      "city": "Marietta",
+      "state": "GA",
+      "zip": "30062",
+      "geo": "ZIP center",
+      "lat": 33.982269,
+      "lng": -84.48803,
+      "seller": "Drive A Dream",
+      "model": "RX",
+      "condition": "Used",
+      "fuel": "Gas",
+      "drive": "FWD",
+      "notes": "Cars.com itemizes $39,500 plus $799 documentation and $99 filing before government charges. The dealer shows $40,500 retail value excluding documentation fees. Confirm total and optional GPS. Edmunds reports prior lease use and a lemon flag. Cars.com reports a clean title. Buyback status and repairs remain unverified.",
+      "checkedAt": "2026-12-25T12:48:34Z",
+      "sourceAgeDays": 0,
+      "availability": "Check with seller",
+      "trackerStatus": "unconfirmed",
+      "priceStatus": "advertised",
+      "photos": [
+        "https://static.overfuel.com/photos/2202/2130326/xCMkntP31600x01792448408uecl4it5URo8QPTVE0g75tCw6g-thumb.webp",
+        "https://static.overfuel.com/photos/2202/2130326/QkVVD9GG1600x01792448405ueclewszVI1xg2L6Fd42vsIgWg.webp",
+        "https://static.overfuel.com/photos/2202/2130326/yfVCoPQ-1600x01792448411ueclBP38L9UuIOTyJFIHl3dC8w-thumb.webp"
+      ],
+      "priceHistory": [
+        {
+          "date": "2026-12-25T12:48:34Z",
+          "price": 40398
+        }
+      ],
+      "year": 2024,
+      "trim": "350",
+      "miles": 15364,
+      "color": "Caviar",
+      "risk": true,
+      "riskReason": "Edmunds reports a lemon history. Title records conflict",
+      "historyStatus": "flagged",
+      "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/2T2BAMBA8RC051151/?radius=25",
+      "features": [
+        "Technology Package",
+        "12-speaker audio",
+        "Heated steering wheel",
+        "Adaptive cruise control",
+        "Blind spot monitoring"
+      ],
+      "priceSource": "https://www.cars.com/vehicledetail/7374534d-3864-4b01-a433-86eed2dea27b/"
+    },
+    {
+      "vin": "2T2BAMBA3TC087739",
+      "url": "https://www.lexusatlanta.com/new/LEXUS/2026-LEXUS-RX-350-f3dca3ffac18446d2f0b4f4989afc767.htm",
+      "price": 69438,
+      "city": "Atlanta",
+      "state": "GA",
+      "zip": "30341",
+      "geo": "ZIP center",
+      "lat": 33.890102,
+      "lng": -84.278222,
+      "seller": "Lexus of Atlanta",
+      "model": "RX",
+      "condition": "New",
+      "fuel": "Gas",
+      "drive": "FWD",
+      "notes": "Advertised total includes dealer charges above MSRP with delivery. State charges and any financing fees are separate. Offers expire daily.",
+      "checkedAt": "2026-12-25T12:48:34Z",
+      "sourceAgeDays": 0,
+      "availability": "Check with seller",
+      "trackerStatus": "unconfirmed",
+      "priceStatus": "advertised",
+      "photos": [],
+      "priceHistory": [
+        {
+          "date": "2026-12-25T12:48:34Z",
+          "price": 69438
+        }
+      ],
+      "year": 2026,
+      "trim": "350 Luxury",
+      "color": "Eminent White Pearl",
+      "audio": "Mark Levinson",
+      "audioEvidence": "Dealer equipment for this VIN lists the 21-speaker, 1,800-watt Mark Levinson PurePlay system.",
+      "features": [
+        "Technology Package",
+        "Panoramic roof",
+        "Panoramic View Monitor",
+        "Heated and ventilated front seats"
+      ],
+      "opportunities": [
+        {
+          "id": "finance",
+          "detail": "Dealer displays 2.99% APR for 48 months on select models. VIN eligibility, credit terms and expiration are unconfirmed."
+        }
+      ]
+    },
+    {
+      "vin": "2T36CRAV9TW149166",
+      "url": "https://www.butlertoyota.com/inventory/new-2026-toyota-rav4-xse-awd-hybrid-awd-2t36crav9tw149166/",
+      "price": 46783,
+      "city": "Macon",
+      "state": "GA",
+      "zip": "31210",
+      "geo": "ZIP center",
+      "lat": 32.843368,
+      "lng": -83.680078,
+      "seller": "Butler Toyota",
+      "model": "RAV4",
+      "condition": "New",
+      "fuel": "Hybrid",
+      "drive": "AWD",
+      "notes": "Dealer shows $1,716 savings from $47,601 TSRP. Dealer's final price includes $799 documentation, $99 electronic filing and installed accessories. Tax, title, registration and government fees are extra. Dealer states that financing or a trade-in is optional.",
+      "checkedAt": "2026-12-25T12:48:34Z",
+      "sourceAgeDays": 0,
+      "availability": "Check with seller",
+      "trackerStatus": "unconfirmed",
+      "priceStatus": "advertised",
+      "photos": [
+        "https://vehicle-images.carscommerce.inc/1a9a-110009682/2T36CRAV9TW149166/31fefcd83eb0e92b259b3ab2044a1863.jpg",
+        "https://vehicle-images.carscommerce.inc/fd3d-110009682/2T36CRAV9TW149166/b95cd515db57140bc031ddfebf6e11d2.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2026-12-25T12:48:34Z",
+          "price": 46783
+        }
+      ],
+      "year": 2026,
+      "trim": "XSE",
+      "color": "Wind Chill Pearl with Midnight Black Metallic roof",
+      "features": [
+        "Adaptive cruise control",
+        "Blind spot monitoring",
+        "Backup camera"
+      ]
     }
   ]
 }
