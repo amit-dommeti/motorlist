@@ -12,7 +12,7 @@
     const mode=new URLSearchParams(location.search).get('demo')==='1'||location.hash.startsWith('#DEMO-')?'demo':'main'
     const css=document.createElement('link')
     css.rel='stylesheet'
-    css.href='./'+mode+'.css?v=atl-20261223'
+    css.href='./'+mode+'.css?v=atl-20261225'
     document.head.append(css)
   </script>
 </head>
@@ -20,7 +20,7 @@
   <div id="app"></div>
   <script>
     const bundle=document.createElement('script')
-    bundle.src='./'+mode+'.js?v=atl-20261223'
+    bundle.src='./'+mode+'.js?v=atl-20261225'
     document.body.append(bundle)
   </script>
   <noscript>Please enable JavaScript to compare listings.</noscript>

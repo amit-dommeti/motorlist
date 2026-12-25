@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%232557dd'/%3E%3Cpath fill='white' d='M4 30L14 13h7L11 30zm10 0 10-17h7l-10 17zm10 0 9-15 7 15z'/%3E%3C/svg%3E">
+  <title>Luxury % by SUV · Motorlist</title>
+  <meta name="description" content="Compare estimated shares of SUV prices for the vehicle, comfort upgrades and brand. Explore original sticker prices and national used values.">
+  <link rel="stylesheet" href="./luxury.css">
+  <script type="module" src="./luxury.js"></script>
+</head>
+<body>
+  <nav aria-label="Motorlist">
+    <div class="wrap">
+      <a class="brand" href="./"><svg viewBox="0 0 46 32" fill="currentColor" aria-hidden="true"><path d="M0 29 14 3h9L9 29zm13 0L27 3h9L22 29zm13 0 11-21 9 21H35l-1-5-3 5z"/></svg>Motorlist</a>
+      <a href="./">Inventory</a>
+      <a href="./value.html">Price by year</a>
+      <a class="current" href="./luxury.html" aria-current="page">Luxury %</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header>
+      <div>
+        <h1>Luxury share by SUV</h1>
+        <p>See how much of the price goes toward comfort upgrades and the brand.</p>
+      </div>
+      <div class="about">
+        <time datetime="2026-12-24">Dec 24, 2026 estimates</time>
+        <button type="button" id="explain" aria-expanded="false" aria-controls="method">How we estimate it <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
+      </div>
+    </header>
+    <section id="method" hidden aria-label="Estimation method">
+      <div>
+        <h2 class="vehicle">Vehicle &amp; technology</h2>
+        <p>Start with a similar mainstream SUV or a lower trim. Allow for the powertrain, battery, body, safety systems, cameras and other practical equipment.</p>
+      </div>
+      <div>
+        <h2 class="comfort">Comfort &amp; finish</h2>
+        <p>The remaining price after vehicle and brand includes upholstery, cabin noise reduction, premium audio, glass roofs, styling and any unmatched differences.</p>
+      </div>
+      <div>
+        <h2 class="badge">Brand estimate</h2>
+        <p>For premium makes, we assign roughly half the base price gap over a mainstream alternative to the brand, rounded to $500. A dash marks the mainstream baseline.</p>
+      </div>
+      <p class="example">For the 2025 RX 350h Luxury, $13,990 in comfort and $4,000 for the brand add up to $17,990, or 28% of $64,500. Actual factory costs are private. Moving $2,000 to $4,000 between vehicle and luxury is plausible, especially for less similar SUVs.</p>
+    </section>
+    <noscript>Enable JavaScript to compare SUV prices.</noscript>
+    <section aria-label="Luxury price comparison" class="panel">
+      <div class="controls">
+        <div class="segments" role="group" aria-label="Price basis">
+          <button type="button" data-basis="original" aria-pressed="true">Original MSRP</button>
+          <button type="button" data-basis="used" aria-pressed="false">Used prices</button>
+        </div>
+        <div class="filters">
+          <label class="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" id="query" aria-label="Search year, make, model or trim" placeholder="Year, model or trim">
+          </label>
+          <select id="make" aria-label="Make"><option value="">All makes</option></select>
+          <select id="sort" aria-label="Sort by">
+            <option value="high">Highest luxury %</option>
+            <option value="low">Lowest luxury %</option>
+            <option value="dollars">Most luxury $</option>
+            <option value="price">Lowest price</option>
+            <option value="model">Make &amp; model</option>
+          </select>
+        </div>
+      </div>
+      <div class="context">
+        <span id="basisNote"></span>
+        <span id="count" role="status"></span>
+      </div>
+      <div class="key">
+        <div class="legend">
+          <span class="vehicle">Vehicle</span>
+          <span class="comfort">Comfort</span>
+          <span class="badge">Brand</span>
+        </div>
+        <div id="actions">
+          <span id="tip">Select rows to compare</span>
+          <button type="button" id="only" hidden>Show selected</button>
+          <button type="button" id="clear" hidden>Clear</button>
+        </div>
+      </div>
+      <div class="head layout" aria-hidden="true">
+        <span>Model &amp; trim</span><span>Price</span><span>Estimated breakdown</span><span>Luxury %</span>
+      </div>
+      <ul id="chart" aria-label="Vehicle estimates"></ul>
+      <div id="empty" hidden>
+        <h2>No matches in this price group</h2>
+        <button type="button" id="reset">Clear filters</button>
+      </div>
+    </section>
+    <footer>
+      <p>Each bar represents 100% of the reference price. Estimates stay separate from listings and deal ratings.</p>
+      <a href="./value.html">Compare depreciation by year →</a>
+    </footer>
+  </main>
+  <template id="entry">
+    <li>
+      <label class="layout item">
+        <span class="title"><input type="checkbox"><span><strong class="model"></strong><small class="trim"></small></span></span>
+        <span class="price"><span class="sr">Reference price </span><b></b></span>
+        <span class="breakdown">
+          <span class="bar" aria-hidden="true"><i class="vehicle"></i><i class="comfort"></i><i class="badge"></i></span>
+          <span class="values">
+            <span class="vehicle"><span class="sr">Vehicle </span><b></b></span>
+            <span class="comfort"><span class="sr">Comfort </span><b></b></span>
+            <span class="badge"><span class="sr">Brand </span><b></b></span>
+          </span>
+        </span>
+        <span class="share"><span class="sr">Luxury </span><strong></strong><small></small></span>
+      </label>
+    </li>
+  </template>
+</body>
+</html>
