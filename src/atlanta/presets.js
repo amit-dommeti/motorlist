@@ -15,6 +15,29 @@ export const shortlist=[
  watch('rx-plug',2024,'RX','450h+ Luxury',true),
  watch('rav-plug',2026,'RAV4','XSE',true)
 ]
+// Separate from the six price-target slots and the broader 2023 hybrid watch.
+export const nxLuxury={
+ id:'nx-350h-luxury-35k',
+ label:'2023–24 NX 350h Luxury · under 35k mi',
+ filters:{models:['NX'],years:[2023,2024],trim:'350h Luxury',power:['Hybrid'],drive:['AWD'],
+  radius:'150',odometer:'34999',audio:['Mark Levinson'],features:['Panoramic roof','360° camera','Advanced Park'],
+  current:true,safe:true}
+}
+export function installNxLuxury(rows,installed){
+ return installed||rows.some(w=>w.id===nxLuxury.id)?rows:[nxLuxury,...rows]
+}
+export const nxOptions={
+ 'Panoramic roof':/\bpanoram(?:a|ic)\s+(?:(?:power|slid(?:e|ing)|tilt|glass|fixed|electric|open|sun|moon)[ -]+)*(?:moonroof|sunroof|roof)\b/i,
+ '360° camera':/\b(?:360(?:\s*(?:°|º|deg(?:ree)?s?))?[ -]*(?:(?:surround|panoramic) )?(?:camera|view)|panoramic view monitor|surround[ -]view(?: camera)?)\b/i,
+ 'Advanced Park':/\badvanced park\b/i
+}
+export function hasOption(c,key){
+ return c.features?.some(feature=>nxOptions[key]?.test(feature)&&
+   !/\b(?:no|not|without|missing|unconfirmed|unverified|unavailable)\b/i.test(feature))||false
+}
+export function needsNxOptions(c){
+ return c.audio!=='Mark Levinson'||nxLuxury.filters.features.some(key=>!hasOption(c,key))
+}
 export function watchList(previous,installed,fragment=''){
  const rows=installed?previous:[...shortlist.filter(s=>!previous.some(w=>w.id===s.id)),...previous]
  // Fragments stay on this device. Do not overwrite a customized target.
@@ -27,6 +50,7 @@ export function watchList(previous,installed,fragment=''){
  })
 }
 export function watchEligible(c,f){
- if(f.current&&(c.stale||c.priceStatus==='conditional'||/sold|reserved|unavailable|on hold/i.test(c.availability||'')))return false
+ if(f.current&&(c.stale||c.priceStatus==='conditional'||/sold|reserved|unavailable|on hold|off market|removed|pending sale|not available/i.test(c.availability||'')))return false
+ if(f.needsOptions&&!needsNxOptions(c))return false
  return !(f.needsAudio&&c.audio)
 }

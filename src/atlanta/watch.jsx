@@ -3,6 +3,7 @@ import React,{useState} from 'react'
 import {BookmarkPlus, ChevronRight, CircleCheck, TrendingDown, History, ArrowUpRight, Pencil, BadgeCheck, AudioLines, ArrowRight, Car, FileCheck, ShieldCheck, TriangleAlert, Gauge, BatteryCharging, BellRing} from 'lucide-react'
 import {money,name,count,spot,cost} from './market'
 import evidence from './evidence.json'
+import {nxLuxury} from './presets.js'
 import './watch.css'
 
 const dt=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'})
@@ -58,13 +59,18 @@ export function WatchHome({watches,edit,show,open,changes,activity,updated,saved
  <button key={key} onClick={()=>show(key)} disabled={!d.length}><Icon/><span><small>{l}</small><strong>{count(d.length)}</strong></span>{!!d.length&&<ChevronRight/>}</button>)}</div>
  <div className="activityNote"><span>{seen==='current'?'You’ve seen the latest changes.':seen?'Additions and price cuts since '+seen+'.':latest?'Additions and price cuts since the previous scan.':'First scan recorded. Future changes will appear here.'} Sticker and steal counts show all current local matches.</span>{(changes.drops.length+changes.added.length)>0&&<button onClick={read} className="link">Mark seen</button>}</div>
  <section className="watchDeck"><div className="watchTitle"><h2>Watched searches</h2><button className="link" onClick={()=>show('new')}><BookmarkPlus/>Create from filters</button></div>
- <p className="watchHint">The six featured searches use recent local ads without known history flags or conditional prices. Audio can come from a listing or standard equipment. Verify the sticker, availability and fees before you go.</p>
+ <p className="watchHint">The featured searches use recent local ads without known history flags or conditional prices. Audio can come from a listing or standard equipment. Verify the sticker, availability and fees before you go.</p>
  <div className="watchCards">{watches.map(w=>{
  const list=w.list,under=w.target?list.filter(c=>c.price<=w.target):[],best=list.find(c=>!c.risk)||list[0]
- return <div className="watchTile" key={w.id}>
+ const exactNx=w.id===nxLuxury.id
+ return <div className="watchTile" key={w.id} id={w.id}>
  <div className="watchTileHead"><b>{w.label}</b><button aria-label={'Edit '+w.label} onClick={()=>edit(w)}><Pencil/></button></div>
+ {exactNx&&<div className="nxSpec"><small>Within {w.filters.radius} mi · All four options required</small>
+ <div>{[...w.filters.audio,...w.filters.features].map(name=><span key={name}>{name}</span>)}</div></div>}
  <div className="watchData"><button className="watchCount" onClick={()=>show('watch',w)}>{count(list.length)} matches <ChevronRight/></button>{w.target?<button className="atTarget" onClick={()=>show('target',w)}>{under.length} at or below {money(w.target)}</button>:<button className="link" onClick={()=>edit(w)}>Set target price</button>}</div>
- {!!w.pending&&<button className="link checkAudio" onClick={()=>show('watch',{filters:{...w.filters,audio:[],needsAudio:true}})}>{w.pending} more to check for audio <ChevronRight size={14}/></button>}
+ {exactNx&&!!w.pending&&<button className="link checkAudio" onClick={()=>show('watch',{filters:{...w.filters,audio:[],features:[],needsOptions:true}})}>{count(w.pending)} with options to verify <ChevronRight size={14}/></button>}
+ {exactNx&&!list.length&&<small className="nxHint">No recent local listing confirms all four options. This watch checks every inventory update.</small>}
+ {!exactNx&&!!w.pending&&<button className="link checkAudio" onClick={()=>show('watch',{filters:{...w.filters,audio:[],needsAudio:true}})}>{w.pending} more to check for audio <ChevronRight size={14}/></button>}
  {best&&<button className="watchPick" onClick={()=>open(best)}> {best.images?.length>0&&<img src={best.images[0]} alt="" referrerPolicy="no-referrer" loading="lazy" onError={e=>e.currentTarget.hidden=true}/>}<span><small>{best.risk?'Check history':best===list[0]?'Lowest ask':'Lowest without flags'} · {best.condition}</small><b>{name(best)}</b><small>{spot(best)} · {best.distance.toFixed(1)} mi</small></span><strong>{money(best.price)}</strong><ChevronRight/></button>}
  {best&&list[0]!==best&&<button className="warningLink" onClick={()=>open(list[0])}><TriangleAlert/>{money(list[0].price)} · {list[0].risk}<ChevronRight/></button>}
  <div className="watchStats"><span>{list.filter(x=>x.added).length} added</span><span>{list.filter(x=>x.dropped).length} price cuts</span><span>{list.filter(x=>x.rate<=1).length} good or better</span></div>

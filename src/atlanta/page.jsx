@@ -1,6 +1,6 @@
 "use client"
 import React,{useState as state,useEffect as effect,useMemo as memo,useRef as ref} from 'react'
-import {watchList,watchEligible} from './presets.js'
+import {watchList,watchEligible,nxLuxury,installNxLuxury,nxOptions,hasOption} from './presets.js'
 import {getInventory} from './inventory.js'
 import {categories} from '../opportunities.js'
 import CostLab from './CostLab'
@@ -8,10 +8,10 @@ import {WatchHome,WatchEditor,AudioProof,PriceTrail,proof,examples} from './watc
 import {Activity,BookmarkPlus,ChartNoAxesColumn,TrendingDown,BadgeCheck,Search,MapPin,SlidersHorizontal,Heart,Columns2,LayoutGrid,List,Map as MapIcon,ArrowUpDown,ChevronDown,ChevronRight,ChevronLeft,RefreshCw,Info,Flame,PlugZap,AudioLines,X,Check,Car,CarFront,TriangleAlert,Navigation,Clock3,CheckCircle2,Camera,RotateCcw,Copy,Download,Scale,Store,Filter,LocateFixed,Music2,Star,Plus,Compass,GitCompareArrows} from 'lucide-react'
 import {money,count,cost,name,spot,grade,rates,point,distance} from './market'
 const models={NX:'Lexus NX',RX:'Lexus RX',RAV4:'Toyota RAV4',RZ:'Lexus RZ 350e · 18″'}
-const defaults={models:[],status:[],years:[],power:[],audio:[],rating:[],drive:[],features:[],paint:[],sources:[],opportunity:'',q:'',radius:'150',odometer:'',max:'',min:'',trim:'',seller:'',online:false,safe:false,photo:false,arrivals:false,drops:false,proof:false,current:false,needsAudio:false}
+const defaults={models:[],status:[],years:[],power:[],audio:[],rating:[],drive:[],features:[],paint:[],sources:[],opportunity:'',q:'',radius:'150',odometer:'',max:'',min:'',trim:'',seller:'',online:false,safe:false,photo:false,arrivals:false,drops:false,proof:false,current:false,needsAudio:false,needsOptions:false}
 const sorts=['Recommended','Best deals','Lowest price','Highest price','Nearest first','Lowest mileage','Newest year','Largest price drop']
-const cats=[['360° camera',/360|panoramic view|surround view/i],['Ventilated seats',/ventilat|cooled seats|a\/c seat/i],['Panoramic roof',/panoramic (glass|roof|sun|moon)/i],['Head-up display',/head[ -]?up/i],['Blind spot monitor',/blind.spot/i],['Adaptive cruise',/adaptive cruise|automated cruise|radar cruise/i],['Heated seats',/heated (front )?seats|front seat heaters/i],['Advanced Park',/advanced park/i],['Lane assistance',/lane (keep|assist|departure|trac)/i]]
-const opt=(c,x)=>c.features?.some(f=>cats.find(([n])=>n===x)?.[1].test(f))
+const cats=[['360° camera',nxOptions['360° camera']],['Ventilated seats',/ventilat|cooled seats|a\/c seat/i],['Panoramic roof',nxOptions['Panoramic roof']],['Head-up display',/head[ -]?up/i],['Blind spot monitor',/blind.spot/i],['Adaptive cruise',/adaptive cruise|automated cruise|radar cruise/i],['Heated seats',/heated (front )?seats|front seat heaters/i],['Advanced Park',nxOptions['Advanced Park']],['Lane assistance',/lane (keep|assist|departure|trac)/i]]
+const opt=(c,x)=>Object.hasOwn(nxOptions,x)?hasOption(c,x):c.features?.some(f=>cats.find(([n])=>n===x)?.[1].test(f))
 const colors={'White':/white|pearl|iridium white|blizzard|ultra white|ice cap|emin[ae]nt|wind chill/i,'Black':/black|caviar|obsidian|midnight/i,'Silver':/silver|iridium|sonic chrome/i,'Gray':/gr[ea]y|graphite|cloud|cement|meteor|pavement|seamless|smoked|charcoal/i,'Blue':/blue|ultrasonic|cavalry|nightfall|navy/i,'Green':/green|earth|olive|forest|khaki/i,'Red':/red|matador|ruby|crimson|copper/i}
 const known=xs=>[...new Set(xs.filter(Boolean))].sort()
 const stamp=d=>new Date(d).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET'
@@ -170,15 +170,16 @@ export default function Market(){
  effect(()=>{const prior=storage('watches',examples)
  const existing=storage('range-added',false)||prior.some(w=>w.id==='rz')?prior:[...prior,examples[0]]
  const importing=location.hash.startsWith('#targets=')
- const migrated=watchList(existing,storage('six-added',false),storage('limits-added',false)?'':location.hash)
+ const migrated=installNxLuxury(watchList(existing,storage('six-added',false),storage('limits-added',false)?'':location.hash),storage('nx-luxury-added',false))
  if(importing){
   if(migrated.some(w=>w.target&&!existing.find(x=>x.id===w.id)?.target)){persist('limits-added',true);msg('Price targets saved on this browser.')}
   window.history.replaceState(null,'',location.pathname+location.search)
  }
- persist('six-added',true)
+ persist('six-added',true);persist('nx-luxury-added',true)
  setWatches(migrated);persist('watches',migrated);persist('range-added',true);mark(storage('baseline',null));setSaved(storage('saved',legacy('saved')));setComp(storage('compare',legacy('compare')));loadStock()
  const u=new URLSearchParams(location.search)
  if(u.get('fuel')==='phev'||u.get('audio')||u.get('deal')==='steal')setF({...defaults,power:u.get('fuel')==='phev'?['Plug-in hybrid']:[],audio:u.get('audio')==='jbl'?['JBL']:u.get('audio')==='ml'?['Mark Levinson']:[],rating:u.get('deal')==='steal'?[0]:[]})
+ if(u.get('watch')===nxLuxury.id){setF({...defaults,...nxLuxury.filters});setSort('Lowest price')}
  if(u.get('model')==='rz'){setF({...defaults,models:['RZ']});setSort('Lowest price')}
  if(categories.some(c=>c[0]===u.get('opportunity')))setF(f=>({...f,opportunity:u.get('opportunity')}))
  if(u.get('tab')==='watch')setTab('Watch')
@@ -203,11 +204,11 @@ export default function Market(){
  function matches(f,savedOnly=false){
  const has=(arr,x)=>!arr.length||arr.includes(x)
  const words=f.q.toLowerCase().trim().split(/\s+/)
- return data.filter(c=>watchEligible(c,f)&&(!savedOnly||saved.includes(c.vin))&&(!c.pickupOnly||f.online||savedOnly)&&(!f.opportunity||c.opportunities?.some(o=>o.id===f.opportunity))&&(!f.drops||c.dropped)&&(!f.arrivals||c.added)&&(!f.proof||proof(c))&&c.distance<=Number(f.radius)&&has(f.models,c.model)&&has(f.years,c.year)&&has(f.status,c.condition)&&has(f.drive,c.drive)&&has(f.rating,c.rate)&&has(f.power,c.fuel)&&has(f.audio,c.audio)&&has(f.paint,c.paint)&&(!f.min||c.price>=+f.min)&&(!f.max||c.price<=+f.max)&&(!f.odometer||(c.miles!=null&&c.miles<=+f.odometer))&&(!f.trim||c.trim===f.trim)&&(!f.seller||c.seller===f.seller)&&(!f.sources.length||f.sources.some(s=>c.sources.includes(s)))&&(!f.safe||!c.risk)&&(!f.photo||c.images?.length)&&f.features.every(x=>opt(c,x))&&words.every(x=>c.body.includes(x)))
+ return data.filter(c=>watchEligible(c,f)&&(!savedOnly||saved.includes(c.vin))&&(!c.pickupOnly||f.online||savedOnly)&&(!f.opportunity||c.opportunities?.some(o=>o.id===f.opportunity))&&(!f.drops||c.dropped)&&(!f.arrivals||c.added)&&(!f.proof||proof(c))&&c.distance<=Number(f.radius)&&has(f.models,c.model)&&has(f.years,c.year)&&has(f.status,c.condition)&&has(f.drive,c.drive)&&has(f.rating,c.rate)&&has(f.power,c.fuel)&&has(f.audio,c.audio)&&has(f.paint,c.paint)&&(!f.min||c.price>=+f.min)&&(!f.max||c.price<=+f.max)&&(!f.odometer||(Number.isFinite(c.miles)&&c.miles>=0&&c.miles<=+f.odometer))&&(!f.trim||c.trim===f.trim)&&(!f.seller||c.seller===f.seller)&&(!f.sources.length||f.sources.some(s=>c.sources.includes(s)))&&(!f.safe||!c.risk)&&(!f.photo||c.images?.length)&&f.features.every(x=>opt(c,x))&&words.every(x=>c.body.includes(x)))
  }
  const cars=memo(()=>arrange(matches(f,tab==='Saved'),sort),[data,f,tab,saved,sort])
  const changes=memo(()=>{const local=data.filter(c=>!c.pickupOnly);return {added:local.filter(c=>c.added),drops:local.filter(c=>c.dropped),proved:local.filter(proof),steals:local.filter(c=>c.rate===0)}},[data])
- const tracked=memo(()=>watches.map(w=>({...w,pending:w.filters.current&&w.filters.audio?.length?matches({...defaults,...w.filters,audio:[],needsAudio:true}).length:0,list:matches({...defaults,...w.filters}).sort((a,b)=>a.price-b.price)})),[data,watches])
+ const tracked=memo(()=>watches.map(w=>({...w,pending:w.id===nxLuxury.id?matches({...defaults,...w.filters,audio:[],features:[],needsOptions:true}).length:w.filters.current&&w.filters.audio?.length?matches({...defaults,...w.filters,audio:[],needsAudio:true}).length:0,list:matches({...defaults,...w.filters}).sort((a,b)=>a.price-b.price)})),[data,watches])
  function show(key,w){
  if(key==='saved')return tabTo('Saved')
  tabTo('Inventory')
@@ -216,6 +217,7 @@ export default function Market(){
  if(key==='target')filters.max=String(Math.min(+filters.max||Infinity,+w.target))
  if(key==='steals')filters.rating=[0]
  if(['drops','proof','arrivals'].includes(key))filters[key]=true
+ if(key==='watch'&&w?.id===nxLuxury.id)history.replaceState(null,'',location.pathname+'?watch='+nxLuxury.id)
  setF(filters);setSort(key==='drops'?'Largest price drop':key==='target'||key==='watch'?'Lowest price':'Recommended')
  }
  const filters=Object.entries(f).filter(([k,v])=>Array.isArray(v)?v.length:v!==defaults[k])
@@ -228,7 +230,7 @@ export default function Market(){
  <FilterGroup label="Price"><div className="money"><label>$<input type="number" min={0} placeholder="Min" value={f.min} aria-label="Minimum price" onChange={e=>field('min',e.target.value)}/></label><span>–</span><label>$<input type="number" placeholder="Max" min={0} aria-label="Maximum price" value={f.max} onChange={e=>field('max',e.target.value)}/></label></div><div className="rangebox"><input type="range" step="500" min="15000" max="100000" aria-label="Maximum price slider" value={f.max||100000} style={{'--pos':Math.min(100,Math.max(0,((f.max||100000)-15000)*100/85000))+'%'}} onChange={e=>field('max',e.target.value==='100000'?'':e.target.value)}/></div></FilterGroup>
  <FilterGroup label="Condition">{checkGroup('status',counts([['New','New'],['Used','Used'],['CPO','Certified pre-owned']],'condition'))}</FilterGroup>
  <FilterGroup label="Distance">{select('radius',[10,25,50,75,100,125,150].map(i=>[String(i),'Within '+i+' miles']),null,'Radius')}<label className="tick"><input type="checkbox" checked={f.online} onChange={()=>field('online',!f.online)}/>Include out-of-area cars for Atlanta pickup</label></FilterGroup>
- <FilterGroup label="Mileage">{select('odometer',[1000,5000,10000,15000,20000,30000,40000,50000,75000,100000].map(i=>[String(i),'Up to '+count(i)+' mi']),'Any mileage')}</FilterGroup>
+ <FilterGroup label="Mileage">{select('odometer',[1000,5000,10000,15000,20000,30000,34999,40000,50000,75000,100000].map(i=>[String(i),'Up to '+count(i)+' mi']),'Any mileage')}</FilterGroup>
  <FilterGroup label="Year">{checkGroup('years',counts(known(base.map(x=>x.year)).reverse().map(x=>[x,x]),'year'))}</FilterGroup>
  <FilterGroup label="Trim">{select('trim',known(base.filter(x=>!f.models.length||f.models.includes(x.model)).map(x=>x.trim)).map(t=>[t,t]),'All trims')}</FilterGroup>
  <FilterGroup label="Powertrain">{checkGroup('power',counts(['Gas','Hybrid','Plug-in hybrid','Electric'].map(x=>[x,x]),'fuel'))}</FilterGroup>
@@ -274,7 +276,7 @@ export default function Market(){
  <div className="modes">{modes.map(([label,I])=><Seg key={label} title={label+' view'} active={view===label} onClick={()=>setView(label)}><I/></Seg>)}</div>
  </div>
  <div className="quick"><Seg active={!filters.length} onClick={reset}>All vehicles</Seg>{quick('rating',0,'Steals',<Flame/>)}{quick('power','Plug-in hybrid','Plug-in hybrid',<PlugZap/>)}{quick('audio','JBL','JBL',<AudioLines/>)}{quick('audio','Mark Levinson','Mark Levinson',<Music2/>)}<button onClick={()=>location.assign('./value.html')}><TrendingDown/>Price by year</button><button className="luxuryChart" onClick={()=>location.assign('./luxury.html')}><ChartNoAxesColumn/>Luxury %</button><button className="export" title="Download filtered listings" aria-label="Download filtered listings" onClick={()=>csvExport(cars)}><Download/>CSV</button></div>
- {filters.some(([k])=>!['q','audio','power','rating'].includes(k)||k==='power'&&f.power.some(x=>x!=='Plug-in hybrid')||k==='rating'&&f.rating.some(x=>x!==0))&&<div className="chips">{filters.flatMap(([key,val])=>(Array.isArray(val)?val:[val]).map(x=>[key,x])).filter(([k,x])=>!['q','audio'].includes(k)&&!(k==='rating'&&x===0)&&!(k==='power'&&x==='Plug-in hybrid')).map(([k,x])=><button key={k+x} onClick={()=>field(k,Array.isArray(f[k])?check(f[k],x):defaults[k])}>{k==='rating'?rates[x]:k==='min'?'From '+money(x):k==='max'?'To '+money(x):k==='radius'?x+' mi':k==='odometer'?'Up to '+count(+x)+' mi':k==='online'?'Atlanta pickup':k==='current'?'Recent ads':k==='needsAudio'?'Audio unconfirmed':k==='safe'?'No warnings':k==='photo'?'Has photos':k==='proof'?'Sticker verified':k==='arrivals'?'Just added':k==='drops'?'Price drops':String(x)}<X/></button>)}</div>}
+ {filters.some(([k])=>!['q','audio','power','rating'].includes(k)||k==='power'&&f.power.some(x=>x!=='Plug-in hybrid')||k==='rating'&&f.rating.some(x=>x!==0))&&<div className="chips">{filters.flatMap(([key,val])=>(Array.isArray(val)?val:[val]).map(x=>[key,x])).filter(([k,x])=>!['q','audio'].includes(k)&&!(k==='rating'&&x===0)&&!(k==='power'&&x==='Plug-in hybrid')).map(([k,x])=><button key={k+x} onClick={()=>field(k,Array.isArray(f[k])?check(f[k],x):defaults[k])}>{k==='rating'?rates[x]:k==='min'?'From '+money(x):k==='max'?'To '+money(x):k==='radius'?x+' mi':k==='odometer'?'Up to '+count(+x)+' mi':k==='online'?'Atlanta pickup':k==='current'?'Recent ads':k==='needsAudio'?'Audio unconfirmed':k==='needsOptions'?'Options to verify':k==='safe'?'No warnings':k==='photo'?'Has photos':k==='proof'?'Sticker verified':k==='arrivals'?'Just added':k==='drops'?'Price drops':String(x)}<X/></button>)}</div>}
  {view==='Map'&&cars.length>0&&<StockMap data={cars} open={open} origin={origin}/>}
  {busy&&!data.length?<div className="cards">{[1,2,3,4,5,6].map(i=><div className="skel" key={i}/>)}</div>:cars.length?<><div className={'cards '+(view==='List'?'rows':'')}>{cars.slice(0,limit).map(card)}</div>
  <div className="more">Showing {count(Math.min(limit,cars.length))} of {count(cars.length)}{cars.length>limit&&<button onClick={()=>setLimit(limit+24)}>Show more vehicles</button>}</div></>:<Empty title="No vehicles match" explain="Try a wider price range, a different model or fewer filters." go={reset}/>}

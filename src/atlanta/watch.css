@@ -12,3 +12,4 @@
 @media(max-width:540px){.watchPick{display:grid;grid-template-columns:80px minmax(0,1fr);gap:3px 10px}.watchPick img{grid-row:1/3;width:80px;height:66px}.watchPick>svg{display:none}.watchPick small{font-size:.74rem}.watchPick>span,.watchPick>strong{grid-column:2}.watchPick:has(img[hidden]),.watchPick:not(:has(img)){grid-template-columns:0 1fr;column-gap:0}}
 
 .watchHint{font-size:13px;line-height:1.5;color:#53657e;margin:0 0 16px}.watchTile .checkAudio{font-size:13px;margin:2px 0 10px}
+.nxSpec{margin:10px 0 5px}.nxSpec>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.nxSpec span{font-size:.78rem;color:#264996;background:#edf3ff;border-radius:6px;padding:4px 8px;font-weight:550}.watchTile .nxHint{line-height:1.48;font-size:.82rem}

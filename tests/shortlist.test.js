@@ -24,3 +24,35 @@ test('only Limited hybrid gets inferred JBL, 2023 scope stays narrow',()=>{
  const cars=[{},{trim:'XSE',fuel:'Plug-in hybrid'},{model:'NX',year:2023,trim:'350h Luxury'},{model:'NX',year:2023,trim:'350 Luxury'}].map((d,vin)=>({...c,...d,vin}))
  assert.deepEqual(combine({cars},[]).cars.map(x=>x.audio),['JBL',undefined,undefined])
 })
+
+import {nxLuxury,installNxLuxury,hasOption,needsNxOptions} from '../src/atlanta/presets.js'
+test('the two-year NX search preserves the original watches, edits, targets and deletions',()=>{
+ const before=watchList([],false,'#targets=41000-42000-43000-44000-45000-46000')
+ const rows=installNxLuxury(before,false)
+ assert.deepEqual(rows.slice(1),before)
+ assert.equal(rows[0],nxLuxury)
+ assert.deepEqual(rows[0].filters.years,[2023,2024])
+ assert.equal(rows[0].filters.trim,'350h Luxury')
+ assert.equal(+rows[0].filters.odometer,34999)
+ assert.equal(+rows[0].filters.radius,150)
+ assert.equal(rows[0].filters.power[0],'Hybrid')
+ assert.equal(rows[0].target,undefined)
+ const edited=[{...rows[0],label:'Custom',target:40000},...before]
+ assert.equal(installNxLuxury(edited,false),edited)
+ assert.equal(installNxLuxury(before,true),before)
+})
+test('the NX needs four distinct options and ignores generic sensors or moonroof',()=>{
+ const c={audio:'Mark Levinson',features:['Panorama Glass Moonroof','Panoramic View Monitor','Advanced Park with Remote Park']}
+ const passes=x=>!needsNxOptions(x)&&watchEligible(x,nxLuxury.filters)
+ assert.ok(passes(c))
+ assert.ok(passes({...c,features:['Panoramic Slide Moonroof/Sunroof','360° camera','Advanced Park']}))
+ assert.ok(!passes({...c,audio:null}))
+ for(const features of [['Panoramic View Monitor','Advanced Park','Power moonroof'],['Panoramic roof','Backup Camera','Advanced Park'],['Panorama Glass Roof','360 camera','Intuitive Parking Assist'],['Panoramic roof','360 camera','Advanced Park unconfirmed']]){
+  assert.ok(!passes({...c,features}))
+  assert.ok(watchEligible({...c,features},{current:true,needsOptions:true}))
+ }
+ assert.ok(!watchEligible(c,{needsOptions:true}))
+ assert.ok(!hasOption({features:['Panoramic View Monitor']},'Panoramic roof'))
+ assert.ok(!passes({...c,availability:'Off market'}))
+ assert.ok(!passes({...c,stale:true}))
+})
