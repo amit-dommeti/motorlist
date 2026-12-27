@@ -1,5 +1,9 @@
 # Motorlist changelog
 
+## 2026-12-27
+
+- Made the [Luxury % chart](https://amit-dommeti.github.io/motorlist/luxury.html) easier to use with a keyboard. Select two vehicles and activate **Show selected**. Focus moves to the first selected vehicle so you can review or change the comparison immediately. Activate **Back to results** to return to the full list with focus on the same button.
+
 ## 2026-12-25
 
 - Added the [Luxury % chart](https://amit-dommeti.github.io/motorlist/luxury.html). Compare estimated spending on the vehicle, comfort and brand across 56 configurations. Switch between original MSRP and used prices, filter by make or model and compare selected rows.
