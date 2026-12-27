@@ -125,7 +125,13 @@ id('reset').addEventListener('click', () => {
 id('only').addEventListener('click', () => {
   comparing = !comparing
   render()
-  id('chart').scrollIntoView({block:'start'})
+  if (comparing) {
+    const chart = id('chart')
+    chart.scrollIntoView({block:'start'})
+    chart.querySelector('input').focus({preventScroll:true})
+  } else {
+    id('only').focus()
+  }
 })
 id('clear').addEventListener('click', () => {
   selected.clear()
