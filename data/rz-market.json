@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-27T01:43:27Z",
+  "updatedAt": "2026-12-27T13:03:53Z",
   "listings": [
     {
       "vin": "JTJAAAAB7PA015927",
@@ -26,7 +26,7 @@
           "price": 27867
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -120,7 +120,8 @@
       "geo": "seller",
       "recalls": "No open recalls reported",
       "title": "Clean title",
-      "range": 196
+      "range": 196,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAABXPA004016",
@@ -131,17 +132,17 @@
       "condition": "Used",
       "price": 28799,
       "miles": 25576,
-      "source": "CARFAX",
+      "source": "Edmunds",
       "stock": "21349",
       "seller": "Carma Auto Group",
       "city": "Duluth",
       "state": "GA",
       "zip": "30096",
       "address": "4189 Abbotts Bridge Rd",
-      "url": "https://www.carfax.com/vehicle/JTJAAAABXPA004016",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "url": "https://www.edmunds.com/lexus/rz-450e/2023/vin/JTJAAAABXPA004016/?radius=25",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
-      "priceStatus": "advertised",
+      "priceStatus": "conditional",
       "availability": "Confirm availability",
       "fuel": "Electric",
       "drive": "AWD",
@@ -161,8 +162,8 @@
       "accidents": "Accident/Minor Damage",
       "owners": "1",
       "wheelSize": 18,
-      "wheelEvidence": "18-inch wheels listed for this VIN.",
-      "wheelSource": "https://www.carfax.com/vehicle/JTJAAAABXPA004016",
+      "wheelEvidence": "Edmunds identifies the VIN as Premium AWD with 18-inch wheels.",
+      "wheelSource": "https://www.edmunds.com/lexus/rz-450e/2023/vin/JTJAAAABXPA004016/?radius=25",
       "priceHistory": [
         {
           "price": 28799,
@@ -175,12 +176,14 @@
       "geo": "ZIP center",
       "links": [
         {
-          "url": "https://www.edmunds.com/lexus/rz-450e/2023/vin/JTJAAAABXPA004016/?radius=25",
-          "label": "Edmunds",
+          "url": "https://www.carfax.com/vehicle/JTJAAAABXPA004016",
+          "label": "CARFAX (earlier observation)",
           "price": 28799
         }
       ],
-      "range": 220
+      "range": 220,
+      "trackerStatus": "unconfirmed",
+      "notes": "Edmunds advertises $28,799 without fee details. Verify the dealer total and prior damage."
     },
     {
       "vin": "JTJABABB8RA005535",
@@ -199,7 +202,7 @@
       "zip": "30062",
       "address": "1666 Roswell Rd #400",
       "url": "https://gaschargedmotors.com/inventory/used-2024-lexus-rz-rz-300e-luxury-jtjababb8ra005535-in-marietta-ga",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
@@ -224,13 +227,11 @@
         "Brake Assist",
         "Lane Departure Warning"
       ],
-      "notes": "Dealer advertises no doc fees. Request full fee and title history.",
+      "notes": "The dealer advertises $30,000 with no documentation fee. Cars.com shows $29,000. Confirm the total and title history.",
       "photos": [
         "https://static.overfuel.com/photos/2230/2246583/1486391528.webp",
-        "https://static.overfuel.com/photos/2230/2246583/1486393088-thumb.webp",
         "https://static.overfuel.com/photos/2230/2246583/1486391538-thumb.webp",
-        "https://static.overfuel.com/photos/2230/2246583/1486391548-thumb.webp",
-        "https://static.overfuel.com/photos/2230/2246583/1486393098-thumb.webp"
+        "https://static.overfuel.com/photos/2230/2246583/1486391548-thumb.webp"
       ],
       "risk": true,
       "historyStatus": "unknown",
@@ -258,7 +259,8 @@
           "price": 29000
         }
       ],
-      "range": 224
+      "range": 224,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB5PA022536",
@@ -269,7 +271,7 @@
       "condition": "CPO",
       "certification": "L/Certified",
       "certifier": "Lexus",
-      "price": 30586,
+      "price": 29996,
       "miles": 42572,
       "source": "Cars.com",
       "stock": "PA022536P",
@@ -279,7 +281,7 @@
       "zip": "30076",
       "address": "980 Mansell Rd",
       "url": "https://www.cars.com/vehicledetail/f0f5025e-434c-4c0c-a9de-c477ec2a9546/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -300,7 +302,7 @@
         "Lane Departure Warning",
         "Ventilated seats"
       ],
-      "notes": "CARFAX feed has a lower $30,087 subtotal. Confirm dealer charges.",
+      "notes": "Nalley and Cars.com both total $29,996 including the $1,098 service charge. The VIN heading lists 20-inch wheels but the generic specification lists 18. Confirm tire size.",
       "photos": [
         "https://platform.cstatic-images.com/large/in/v2/7b2d2813-c3c2-5201-8c09-461090bdc7c9/2a48706c-926d-4620-9459-a624de782e11/JSipRJJ_G0mK4XyeXY9UfiL52DE.jpg",
         "https://platform.cstatic-images.com/large/in/v2/7b2d2813-c3c2-5201-8c09-461090bdc7c9/2a48706c-926d-4620-9459-a624de782e11/mFi8XisxHYAPgOVf-sVbOwqL0_I.jpg",
@@ -314,8 +316,8 @@
       "accidents": "No Accident or Damage Reported",
       "owners": "1",
       "wheelSize": 20,
-      "wheelEvidence": "20-inch wheels listed for this VIN.",
-      "wheelSource": "https://www.carfax.com/vehicle/JTJAAAAB5PA022536",
+      "wheelEvidence": "The VIN-specific certified listing identifies Premium with 20-inch wheels. Generic specifications conflict.",
+      "wheelSource": "https://www.nalleylexusroswell.com/certified/LEXUS/2023-LEXUS-RZ-450e-46e6eaeaac184e8ee10f99ebbd0fb7db.htm",
       "priceHistory": [
         {
           "price": 32996,
@@ -328,6 +330,10 @@
         {
           "price": 30586,
           "date": "2026-12-18T12:00:00-05:00"
+        },
+        {
+          "date": "2026-12-27T13:03:53Z",
+          "price": 29996
         }
       ],
       "listed": "2026-12-05",
@@ -337,7 +343,15 @@
       "geo": "ZIP center",
       "recalls": "No open recalls reported",
       "title": "Clean title",
-      "range": 196
+      "range": 196,
+      "trackerStatus": "unconfirmed",
+      "links": [
+        {
+          "url": "https://www.nalleylexusroswell.com/certified/LEXUS/2023-LEXUS-RZ-450e-46e6eaeaac184e8ee10f99ebbd0fb7db.htm",
+          "label": "Dealer",
+          "price": 29996
+        }
+      ]
     },
     {
       "vin": "JTJAAAAB8PA005889",
@@ -348,17 +362,17 @@
       "condition": "Used",
       "price": 30793,
       "miles": 20362,
-      "source": "CARFAX",
+      "source": "Dealer",
       "stock": "PA005889",
       "seller": "Carvilla",
       "city": "Kennesaw",
       "state": "GA",
       "zip": "30144",
       "address": "890 Cobb Place Boulevard Northwest",
-      "url": "https://www.carfax.com/vehicle/JTJAAAAB8PA005889",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "url": "https://www.grandmotorcars.com/inventory/used-2023-lexus-rz-450e-premium-jtjaaaab8pa005889-in-georgia",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
-      "priceStatus": "advertised",
+      "priceStatus": "conditional",
       "availability": "Confirm availability",
       "fuel": "Electric",
       "drive": "AWD",
@@ -367,9 +381,11 @@
       "features": [
         "18-inch wheels"
       ],
-      "notes": "CARFAX Atlanta inventory shows $30,793 fee-inclusive today. Dealer shows $29,495 base. Confirm full quote.",
+      "notes": "Carvilla advertises $32,495 less a $3,000 discount plus $999 documentation and $299 electronic registration. Confirm discount eligibility and review the reported damage.",
       "photos": [
-        "https://carfax-img.vast.com/carfax/v2/7159276226009769106/1/640x480"
+        "https://static.overfuel.com/photos/1238/2108706/1db84bca-8692-4a76-9b45-019202a98642.webp",
+        "https://static.overfuel.com/photos/1238/2108706/4d228441-6961-4473-9454-b101f6235f65-thumb.webp",
+        "https://static.overfuel.com/photos/1238/2108706/335eb648-04d4-43a4-a028-a9149ff83e7b-thumb.webp"
       ],
       "risk": true,
       "riskReason": "Minor Damage",
@@ -389,7 +405,15 @@
       "lng": -84.597433,
       "distance": 19.7,
       "geo": "ZIP center",
-      "range": 220
+      "range": 220,
+      "trackerStatus": "unconfirmed",
+      "links": [
+        {
+          "url": "https://www.carfax.com/vehicle/JTJAAAAB8PA005889",
+          "label": "CARFAX (earlier observation)",
+          "price": 30793
+        }
+      ]
     },
     {
       "vin": "JTJAAAAB7PA000425",
@@ -408,9 +432,9 @@
       "zip": "30096",
       "address": "3020 Satellite Blvd",
       "url": "https://www.cars.com/vehicledetail/4b28f100-8307-486c-83f6-da24d63347c5/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
-      "priceStatus": "advertised",
+      "priceStatus": "conditional",
       "availability": "Confirm availability",
       "fuel": "Electric",
       "drive": "AWD",
@@ -425,7 +449,7 @@
         "Apple CarPlay®",
         "Brake Assist"
       ],
-      "notes": "Cars.com and CARFAX regional search show 39,112 mi and $31,078, overriding older listing with 38,233 mi.",
+      "notes": "Cars.com shows $31,078. The dealer lists $34,176 including $899 documentation and $199 electronic registration. Confirm which total applies.",
       "photos": [
         "https://platform.cstatic-images.com/large/in/v2/59aa55c8-7847-4bed-bb1c-c57d57983393/98f19ff3-e9c8-4a62-b067-764aeb78fcd5/II9wMhwzDwsnw1Lls381_lTMzFQ.jpg",
         "https://platform.cstatic-images.com/large/in/v2/59aa55c8-7847-4bed-bb1c-c57d57983393/98f19ff3-e9c8-4a62-b067-764aeb78fcd5/ILMiX7MmGlgU_5yMQIkLWo0LZkU.jpg",
@@ -451,7 +475,15 @@
       "geo": "ZIP center",
       "recalls": "No open recalls reported",
       "title": "Clean title",
-      "range": 220
+      "range": 220,
+      "trackerStatus": "unconfirmed",
+      "links": [
+        {
+          "url": "https://www.gravityautos.com/inventory/2023-lexus-rz-450e-premium-JTJAAAAB7PA000425",
+          "label": "Dealer total",
+          "price": 34176
+        }
+      ]
     },
     {
       "vin": "JTJAAAABXPA002573",
@@ -470,9 +502,9 @@
       "zip": "30096",
       "address": "3020 Satellite Blvd",
       "url": "https://www.cars.com/vehicledetail/c671ead5-68d7-4a96-8b27-0f8661bf15c6/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
-      "priceStatus": "advertised",
+      "priceStatus": "conditional",
       "availability": "Confirm availability",
       "fuel": "Electric",
       "drive": "AWD",
@@ -489,7 +521,7 @@
         "Ventilated seats",
         "Blind spot monitor"
       ],
-      "notes": "Cars.com and CARFAX agree. Older dealer page has higher price.",
+      "notes": "Cars.com shows $31,986. The dealer lists $35,084 including $899 documentation and $199 electronic registration. Confirm which total applies.",
       "photos": [
         "https://platform.cstatic-images.com/large/in/v2/59aa55c8-7847-4bed-bb1c-c57d57983393/40c34f8b-6f8a-44d9-b36b-062df6a5704a/OGBGF9KthWRcrVk52T-HEHnBPEg.jpg",
         "https://platform.cstatic-images.com/large/in/v2/59aa55c8-7847-4bed-bb1c-c57d57983393/40c34f8b-6f8a-44d9-b36b-062df6a5704a/nvB5sQhMF60m4ec9rex91ZpywsA.png",
@@ -532,9 +564,15 @@
           "url": "https://www.edmunds.com/lexus/rz-450e/2023/vin/JTJAAAABXPA002573/?radius=100",
           "label": "Edmunds",
           "price": 35084
+        },
+        {
+          "url": "https://www.gravityautos.com/inventory/2023-lexus-rz-450e-premium-JTJAAAABXPA002573",
+          "label": "Dealer total",
+          "price": 35084
         }
       ],
-      "range": 220
+      "range": 220,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB0PA020726",
@@ -555,7 +593,7 @@
       "zip": "30076",
       "address": "980 Mansell Rd",
       "url": "https://www.cars.com/vehicledetail/54816446-478a-4773-b02f-b79f06a48087/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -613,7 +651,8 @@
           "price": 31996
         }
       ],
-      "range": 196
+      "range": 196,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB3PA015746",
@@ -634,7 +673,7 @@
       "url": "https://www.carfax.com/vehicle/JTJAAAAB3PA015746",
       "checkedAt": "2026-12-27T01:43:27Z",
       "sourceAgeDays": 0,
-      "priceStatus": "advertised",
+      "priceStatus": "conditional",
       "availability": "Confirm availability",
       "fuel": "Electric",
       "drive": "AWD",
@@ -645,7 +684,7 @@
         "20-inch wheels"
       ],
       "photos": [
-        "https://carfax-img.vast.com/carfax/v2/-6338685299868645802/1/640x480"
+        "https://images.dealersync.com/3143/Photos/1578871/wm_8cadfc9ec0d14ffdb26d292ba22d2e52_1578871.jpg?_=1b7a5987f17c74527f300c2d75b773d1759c1b0b"
       ],
       "risk": true,
       "riskReason": "Accident/Minor Damage",
@@ -653,8 +692,8 @@
       "accidents": "Accident/Minor Damage",
       "owners": "1",
       "wheelSize": 20,
-      "wheelEvidence": "20-inch wheels listed for this VIN.",
-      "wheelSource": "https://www.carfax.com/vehicle/JTJAAAAB3PA015746",
+      "wheelEvidence": "Dealer options specify 20-inch ten-spoke alloy wheels.",
+      "wheelSource": "https://www.automaxatlanta.com/pre-owned-cars/detail/2023-Lexus-RZ-450e/1578871",
       "priceHistory": [
         {
           "price": 32705,
@@ -665,7 +704,15 @@
       "lng": -84.072463,
       "distance": 17.2,
       "geo": "ZIP center",
-      "range": 196
+      "range": 196,
+      "links": [
+        {
+          "url": "https://www.automaxatlanta.com/pre-owned-cars/detail/2023-Lexus-RZ-450e/1578871",
+          "label": "Dealer before fees",
+          "price": 32106
+        }
+      ],
+      "notes": "The earlier CARFAX figure of $32,705 is unchanged in history. Automax advertises $32,106 excluding documentation and government fees. Verify the $599 difference and prior damage."
     },
     {
       "vin": "JTJAAAAB8PA021896",
@@ -686,7 +733,7 @@
       "zip": "30076",
       "address": "980 Mansell Rd",
       "url": "https://www.cars.com/vehicledetail/64c675d4-3d9a-4355-ad79-3e9d5ec4e739/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -745,7 +792,8 @@
       "geo": "ZIP center",
       "recalls": "No open recalls reported",
       "title": "Clean title",
-      "range": 196
+      "range": 196,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB3PA018954",
@@ -766,7 +814,7 @@
       "zip": "30076",
       "address": "980 Mansell Rd",
       "url": "https://www.nalleylexusroswell.com/certified/Lexus/2023-Lexus-RZ-450e-362a565eac18037e9f76b2d24b160f59.htm",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -845,7 +893,8 @@
           "price": 33996
         }
       ],
-      "range": 196
+      "range": 196,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB1PA014921",
@@ -866,7 +915,7 @@
       "zip": "30076",
       "address": "980 Mansell Rd",
       "url": "https://www.nalleycars.com/car/JTJAAAAB1PA014921",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -949,7 +998,8 @@
           "price": 33996
         }
       ],
-      "range": 196
+      "range": 196,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJABABB8RA006121",
@@ -958,19 +1008,19 @@
       "year": 2024,
       "trim": "300e Premium",
       "condition": "Used",
-      "price": 34942,
+      "price": 34437,
       "miles": 41879,
-      "source": "CARFAX",
+      "source": "Cars.com",
       "stock": "PW006121",
       "seller": "Beaver Toyota Cumming",
       "city": "Cumming",
       "state": "GA",
       "zip": "30041",
       "address": "1875 Buford Hwy",
-      "url": "https://www.carfax.com/vehicle/JTJABABB8RA006121",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "url": "https://www.cars.com/vehicledetail/25032929-3a6c-4d47-a21f-2a98fcef69a4/",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
-      "priceStatus": "advertised",
+      "priceStatus": "conditional",
       "availability": "Confirm availability",
       "fuel": "Electric",
       "drive": "FWD",
@@ -1001,6 +1051,10 @@
         {
           "price": 34942,
           "date": "2026-12-27T01:43:27Z"
+        },
+        {
+          "date": "2026-12-27T13:03:53Z",
+          "price": 34437
         }
       ],
       "lat": 34.203659,
@@ -1012,12 +1066,14 @@
       "title": "Clean title",
       "links": [
         {
-          "url": "https://www.cars.com/vehicledetail/25032929-3a6c-4d47-a21f-2a98fcef69a4/",
-          "label": "Cars.com",
-          "price": 34437
+          "url": "https://www.carfax.com/vehicle/JTJABABB8RA006121",
+          "label": "CARFAX (earlier observation)",
+          "price": 34942
         }
       ],
-      "range": 266
+      "range": 266,
+      "trackerStatus": "unconfirmed",
+      "notes": "Cars.com totals $31,500 plus $268 filing, $995 documentation and an optional $1,674 Beaver Benefits package. Confirm removal and recall status. Earlier observation was from CARFAX."
     },
     {
       "vin": "JTJAAAAB5PA019801",
@@ -1038,7 +1094,7 @@
       "zip": "30080",
       "address": "2750 Cobb Pkwy SE",
       "url": "https://www.cars.com/vehicledetail/c4f069ab-fc10-4b01-8d34-c8d8c1de6ea9/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -1098,7 +1154,8 @@
           "price": 34996
         }
       ],
-      "range": 196
+      "range": 196,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB7PA020822",
@@ -1119,7 +1176,7 @@
       "zip": "30096",
       "address": "3383 Satellite Blvd",
       "url": "https://www.lexusgwinnett.com/used/Lexus/2023-Lexus-RZ-450e-5cd968acac1838fa9c942a7d1be7d83c.htm",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -1188,7 +1245,8 @@
           "price": 35318
         }
       ],
-      "range": 220
+      "range": 220,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB0PA012724",
@@ -1209,7 +1267,7 @@
       "zip": "30080",
       "address": "2750 Cobb Pkwy SE",
       "url": "https://www.cars.com/vehicledetail/8080b14e-5ae1-462e-bfdf-8ae795b7a178/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -1274,7 +1332,8 @@
           "price": 35746
         }
       ],
-      "range": 196
+      "range": 196,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB4RA026242",
@@ -1296,7 +1355,7 @@
       "interior": "Palomino",
       "color": "Caviar",
       "fuel": "Electric",
-      "checkedAt": "2026-12-27T01:33:32+00:00",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check availability",
@@ -1333,87 +1392,9 @@
           "date": "2026-12-27T01:33:32+00:00",
           "price": 35767
         }
-      ]
-    },
-    {
-      "vin": "JTJAAAAB2PA014930",
-      "model": "RZ",
-      "manufacturer": "Lexus",
-      "year": 2023,
-      "trim": "450e Luxury",
-      "condition": "CPO",
-      "certification": "L/Certified",
-      "certifier": "Lexus",
-      "price": 35996,
-      "miles": 19698,
-      "source": "Cars.com",
-      "stock": "PA014930P",
-      "seller": "Nalley Lexus Roswell",
-      "city": "Roswell",
-      "state": "GA",
-      "zip": "30076",
-      "address": "980 Mansell Rd",
-      "url": "https://www.cars.com/vehicledetail/ad29e0af-9bc0-4910-94bc-8871b014b24c/",
-      "checkedAt": "2026-12-27T01:43:27Z",
-      "sourceAgeDays": 0,
-      "priceStatus": "advertised",
-      "availability": "Confirm availability",
-      "fuel": "Electric",
-      "drive": "AWD",
-      "color": "Iridium",
-      "interior": "Dapple Gray/Black",
-      "audio": "Mark Levinson",
-      "audioEvidence": "Mark Levinson is named in the equipment list for this VIN. Confirm on the original window sticker.",
-      "features": [
-        "Mark Levinson",
-        "Panoramic roof",
-        "Surround-view camera",
-        "20-inch wheels",
-        "Adaptive Cruise Control",
-        "Heated Seats",
-        "Heated Steering Wheel",
-        "Power Liftgate",
-        "Android Auto®",
-        "Apple CarPlay®",
-        "Blind Spot Monitor",
-        "Brake Assist",
-        "Lane Departure Warning",
-        "Ventilated seats"
       ],
-      "notes": "Dealer equipment and CARFAX identify 20s. Generic dealer spec also lists 18s. Verify in person.",
-      "photos": [
-        "https://platform.cstatic-images.com/large/in/v2/7b2d2813-c3c2-5201-8c09-461090bdc7c9/74809830-6e13-4c33-b9ce-aa154f481e82/xzHuCXyq2tgZcOsdUsFqNFAdzD4.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/7b2d2813-c3c2-5201-8c09-461090bdc7c9/74809830-6e13-4c33-b9ce-aa154f481e82/6UfFBmzxOlrmQrQ70FVlbrhe4Bs.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/7b2d2813-c3c2-5201-8c09-461090bdc7c9/74809830-6e13-4c33-b9ce-aa154f481e82/5e6gymUi7gZ-m4CrwhW2XhoW3gs.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/7b2d2813-c3c2-5201-8c09-461090bdc7c9/74809830-6e13-4c33-b9ce-aa154f481e82/FViIx44N-JbNQn44rgQeLi1WajA.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/7b2d2813-c3c2-5201-8c09-461090bdc7c9/74809830-6e13-4c33-b9ce-aa154f481e82/pQq3tWlZwfeE7AKYcI3x_YKcQZo.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/7b2d2813-c3c2-5201-8c09-461090bdc7c9/74809830-6e13-4c33-b9ce-aa154f481e82/72COgELUjT8UZvDoRg5Z3Kb7gXc.jpg"
-      ],
-      "risk": false,
-      "historyStatus": "unknown",
-      "accidents": "No Accident or Damage Reported",
-      "owners": "2",
-      "wheelSize": 20,
-      "wheelEvidence": "20-inch wheels listed for this VIN.",
-      "wheelSource": "https://www.carfax.com/vehicle/JTJAAAAB2PA014930",
-      "priceHistory": [
-        {
-          "price": 36217,
-          "date": "2026-12-08T12:00:00-05:00"
-        },
-        {
-          "price": 35996,
-          "date": "2026-12-15T12:00:00-05:00"
-        }
-      ],
-      "listed": "2026-12-08",
-      "lat": 34.027783,
-      "lng": -84.320162,
-      "distance": 14.5,
-      "geo": "ZIP center",
-      "recalls": "No open recalls reported",
-      "title": "Clean title",
-      "range": 196
+      "trackerStatus": "unconfirmed",
+      "notes": "Dealer price includes the $769 South Carolina closing fee. Government charges are extra."
     },
     {
       "vin": "JTJAAAAB7PA018875",
@@ -1434,7 +1415,7 @@
       "zip": "30096",
       "address": "3383 Satellite Blvd",
       "url": "https://www.lexusgwinnett.com/certified/LEXUS/2023-LEXUS-RZ-450e-36cfe1d0ac1818ab06a348dba3135f9f.htm",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -1503,7 +1484,8 @@
           "price": 36018
         }
       ],
-      "range": 220
+      "range": 220,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJABABB9SA008059",
@@ -1525,7 +1507,7 @@
       "interior": "Palomino leatherette",
       "color": "Eminent White Pearl",
       "fuel": "Electric",
-      "checkedAt": "2026-12-27T01:38:41+00:00",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "listed": "2026-12-04",
       "priceStatus": "advertised",
@@ -1547,7 +1529,8 @@
           "date": "2026-12-27T01:38:41+00:00",
           "price": 36673
         }
-      ]
+      ],
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB6RA024525",
@@ -1568,7 +1551,7 @@
       "zip": "30096",
       "address": "3383 Satellite Blvd",
       "url": "https://www.cars.com/vehicledetail/3170cee0-4b29-442f-8357-fc5c3f0196fc/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -1622,7 +1605,8 @@
       "wheelSize": 18,
       "wheelEvidence": "18\" Wheels",
       "wheelSource": "https://www.edmunds.com/lexus/rz/2024/vin/JTJAAAAB6RA024525/?radius=100",
-      "range": 220
+      "range": 220,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJAAAAB6SA029469",
@@ -1641,9 +1625,9 @@
       "zip": "30291",
       "address": "4025 Jonesboro Rd",
       "url": "https://www.cars.com/vehicledetail/4ec2802e-f049-4d82-8ece-39a26c6558ef/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
-      "priceStatus": "advertised",
+      "priceStatus": "conditional",
       "availability": "Confirm availability",
       "fuel": "Electric",
       "drive": "AWD",
@@ -1663,7 +1647,7 @@
         "Lane Departure Warning",
         "Ventilated seats"
       ],
-      "notes": "New listing. Cars.com $37,194 including fees vs CARFAX $37,993. No VIN photo yet. Seller description mentions L/Certified, but no certification badge. Request documents.",
+      "notes": "Cars.com shows $37,194. The dealer lists $38,135 including $799 documentation, $99 filing, $23 tag and $20 title. Confirm which total applies.",
       "risk": true,
       "riskReason": "Accident/Minor Damage",
       "historyStatus": "unknown",
@@ -1688,10 +1672,16 @@
           "url": "https://www.edmunds.com/lexus/rz/2025/vin/JTJAAAAB6SA029469/?radius=25",
           "label": "Edmunds",
           "price": 37194
+        },
+        {
+          "url": "https://butlerlexussouthatlanta.com/inventory/used-2025-lexus-rz-450e-premium-awd-suv-jtjaaaab6sa029469/",
+          "label": "Dealer total",
+          "price": 38135
         }
       ],
       "photos": [],
-      "range": 220
+      "range": 220,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB1TA001295",
@@ -1724,7 +1714,7 @@
           "price": 43996
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
@@ -1745,12 +1735,10 @@
         "Brake Assist",
         "Lane Departure Warning"
       ],
-      "notes": "Dealer describes as Lexus certified used. Verify mileage (2 miles), title and warranty. Confirm location, cross-listed at Nalley INFINITI Marietta. Photo URLs supplied by Capital One, fetch not verified. Other sites show a higher total. Check dealer fees.",
+      "notes": "Capital One lists $42,898 and 2 miles. Confirm certification, title, physical location and dealer fees. Also advertised in Marietta.",
       "photos": [
         "https://autoimage.capitalone.com/dealer/2026-Lexus-RZ-350e-JTJBDADB1TA001295-vauto_JTJBDADB1TA001295_MP8752-6dbb8aed5112c5da189bac92a10a5ca5ffc9e2591bc9004fa65dc472a2b51cb3.jpg",
-        "https://autoimage.capitalone.com/dealer/2026-Lexus-RZ-350e-JTJBDADB1TA001295-vauto_JTJBDADB1TA001295_MP8752-430603f01f3f62b59838b9c8636491dfa3445659876ea65b281ab75fabb51f8f.jpg",
-        "https://autoimage.capitalone.com/dealer/2026-Lexus-RZ-350e-JTJBDADB1TA001295-vauto_JTJBDADB1TA001295_MP8752-a94f099b3b160d689dece10221378fac297bce821ee6fc589e986ad2c7f15a91.jpg",
-        "https://autoimage.capitalone.com/stock-media/evox/2026-Lexus-RZ-RZ_350e-090-56853_cc2400_032_090.png"
+        "https://autoimage.capitalone.com/dealer/2026-Lexus-RZ-350e-JTJBDADB1TA001295-vauto_JTJBDADB1TA001295_MP8752-430603f01f3f62b59838b9c8636491dfa3445659876ea65b281ab75fabb51f8f.jpg"
       ],
       "risk": true,
       "historyStatus": "unknown",
@@ -1775,7 +1763,8 @@
       "recalls": "Open recalls reported",
       "title": "Clean title",
       "accidents": "No accidents or damage reported",
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB7TA000345",
@@ -1797,7 +1786,7 @@
       "interior": "Thunderstorm and Black",
       "color": "Iridium",
       "fuel": "Electric",
-      "checkedAt": "2026-12-27T01:33:31+00:00",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "listed": "2026-11-30",
       "priceStatus": "advertised",
@@ -1857,7 +1846,8 @@
           "price": 46644
         }
       ],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB4TA013926",
@@ -1889,7 +1879,7 @@
           "price": 50033
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
@@ -1931,7 +1921,8 @@
       "distance": 20.2,
       "geo": "ZIP center",
       "photos": [],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADBXTA014305",
@@ -1952,7 +1943,7 @@
       "interior": "Dapple Gray leatherette",
       "color": "Oxygen White",
       "fuel": "Electric",
-      "checkedAt": "2026-12-27T01:38:41+00:00",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "listed": "2026-12-26",
       "priceStatus": "conditional",
@@ -1968,7 +1959,8 @@
           "date": "2026-12-27T01:38:41+00:00",
           "price": 48933
         }
-      ]
+      ],
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB7TA014097",
@@ -1988,7 +1980,7 @@
       "zip": "30291",
       "address": "4025 Jonesboro Rd",
       "url": "https://www.cars.com/vehicledetail/ef1ab558-712b-4cbb-9567-b0e94dc4d1b1/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
@@ -2005,9 +1997,10 @@
         "Apple CarPlay®",
         "Blind Spot Monitor",
         "Brake Assist",
-        "Lane Departure Warning"
+        "Lane Departure Warning",
+        "18-inch wheels"
       ],
-      "notes": "Cars.com listing. Confirm dealer fees and incentive eligibility.",
+      "notes": "Dealer and Cars.com prices include $3,000 Lexus Cash and $944 in fees. Residency and financing restrictions apply.",
       "risk": false,
       "historyStatus": "unknown",
       "priceHistory": [
@@ -2020,7 +2013,19 @@
       "lng": -84.551011,
       "distance": 20.2,
       "geo": "ZIP center",
-      "photos": []
+      "photos": [],
+      "trackerStatus": "unconfirmed",
+      "wheelSize": 18,
+      "wheelSource": "https://butlerlexussouthatlanta.com/inventory/window-sticker/4991262",
+      "wheelEvidence": "The original sticker for JTJBDADB7TA014097 lists 18-inch alloy wheels.",
+      "windowStickerLink": "https://butlerlexussouthatlanta.com/inventory/window-sticker/4991262",
+      "links": [
+        {
+          "url": "https://butlerlexussouthatlanta.com/inventory/new-2026-lexus-rz-350e-premium-fwd-suv-jtjbdadb7ta014097/",
+          "label": "Dealer after Lexus Cash",
+          "price": 50238
+        }
+      ]
     },
     {
       "vin": "JTJBDADB7TA014133",
@@ -2047,8 +2052,8 @@
           "price": 53299
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
-      "sourceAgeDays": 1,
+      "checkedAt": "2026-12-27T13:03:53Z",
+      "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Advertised in stock",
       "fuel": "Electric",
@@ -2090,7 +2095,8 @@
       "distance": 147.5,
       "geo": "ZIP center",
       "photos": [],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB9TA013307",
@@ -2110,7 +2116,7 @@
       "zip": "30291",
       "address": "4025 Jonesboro Rd",
       "url": "https://www.cars.com/vehicledetail/25516b66-b2ee-44da-bc9c-22d617630f29/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
@@ -2118,7 +2124,7 @@
       "drive": "FWD",
       "color": "Iridium",
       "interior": "Dapple Gray",
-      "notes": "Cars.com listing. Confirm dealer fees and incentive eligibility.",
+      "notes": "Dealer and Cars.com prices include $3,000 Lexus Cash and $944 in fees. Residency and financing restrictions apply.",
       "risk": false,
       "historyStatus": "unknown",
       "priceHistory": [
@@ -2140,16 +2146,27 @@
         "Apple CarPlay®",
         "Blind Spot Monitor",
         "Brake Assist",
-        "Lane Departure Warning"
+        "Lane Departure Warning",
+        "18-inch wheels"
       ],
       "links": [
         {
           "url": "https://www.edmunds.com/lexus/rz/2026/vin/JTJBDADB9TA013307/?radius=6000",
           "label": "Edmunds",
           "price": 53138
+        },
+        {
+          "url": "https://butlerlexussouthatlanta.com/inventory/new-2026-lexus-rz-350e-premium-fwd-suv-jtjbdadb9ta013307/",
+          "label": "Dealer after Lexus Cash",
+          "price": 51082
         }
       ],
-      "photos": []
+      "photos": [],
+      "trackerStatus": "unconfirmed",
+      "wheelSize": 18,
+      "wheelSource": "https://butlerlexussouthatlanta.com/inventory/window-sticker/4995586",
+      "wheelEvidence": "The original sticker for JTJBDADB9TA013307 lists 18-inch alloy wheels.",
+      "windowStickerLink": "https://butlerlexussouthatlanta.com/inventory/window-sticker/4995586"
     },
     {
       "vin": "JTJBDADB8TA013721",
@@ -2169,7 +2186,7 @@
       "zip": "30291",
       "address": "4025 Jonesboro Rd",
       "url": "https://www.cars.com/vehicledetail/e92f8bb1-8ddb-444b-ab91-7cddb027671a/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
@@ -2186,9 +2203,10 @@
         "Apple CarPlay®",
         "Blind Spot Monitor",
         "Brake Assist",
-        "Lane Departure Warning"
+        "Lane Departure Warning",
+        "18-inch wheels"
       ],
-      "notes": "Cars.com listing. Confirm dealer fees and incentive eligibility.",
+      "notes": "Dealer and Cars.com prices include $3,000 Lexus Cash and $944 in fees. Residency and financing restrictions apply.",
       "risk": false,
       "historyStatus": "unknown",
       "priceHistory": [
@@ -2201,7 +2219,19 @@
       "lng": -84.551011,
       "distance": 20.2,
       "geo": "ZIP center",
-      "photos": []
+      "photos": [],
+      "trackerStatus": "unconfirmed",
+      "wheelSize": 18,
+      "wheelSource": "https://butlerlexussouthatlanta.com/inventory/window-sticker/4899003",
+      "wheelEvidence": "The original sticker for JTJBDADB8TA013721 lists 18-inch alloy wheels.",
+      "windowStickerLink": "https://butlerlexussouthatlanta.com/inventory/window-sticker/4899003",
+      "links": [
+        {
+          "url": "https://butlerlexussouthatlanta.com/inventory/new-2026-lexus-rz-350e-premium-fwd-suv-jtjbdadb8ta013721/",
+          "label": "Dealer after Lexus Cash",
+          "price": 51197
+        }
+      ]
     },
     {
       "vin": "JTJBDADB7TA013144",
@@ -2227,8 +2257,8 @@
           "price": 54287
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
-      "sourceAgeDays": 1,
+      "checkedAt": "2026-12-27T13:03:53Z",
+      "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
       "fuel": "Electric",
@@ -2264,7 +2294,8 @@
       "lng": -85.153781,
       "distance": 95.4,
       "geo": "ZIP center",
-      "photos": []
+      "photos": [],
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB6TA013247",
@@ -2291,7 +2322,7 @@
           "price": 52134
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -2316,7 +2347,6 @@
       ],
       "notes": "Dealer total including their disclosed fees.",
       "photos": [
-        "https://pictures.dealer.com/l/lexusofgwinnett/1138/47ecc36feb6a967cf1ac8b187b6185b0x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
         "https://pictures.dealer.com/l/lexusofgwinnett/1093/f001130ae7489114fbdab99c38112e9ax.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
         "https://pictures.dealer.com/l/lexusofgwinnett/1793/74bcf9906df42513b2516cbe17793a69x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
         "https://pictures.dealer.com/l/lexusofgwinnett/0928/228b1a856e76cf4de3a079c56f13c327x.jpg?imdensity=1&impolicy=downsize_bkpt&w=1024",
@@ -2345,7 +2375,8 @@
       "lng": -84.152915,
       "distance": 16.7,
       "geo": "ZIP center",
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB6TA013779",
@@ -2365,9 +2396,9 @@
       "zip": "30080",
       "address": "2750 Cobb Pkwy SE",
       "url": "https://www.cars.com/vehicledetail/dfbd965d-a844-42d6-98ed-c88392478514/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
-      "priceStatus": "advertised",
+      "priceStatus": "conditional",
       "availability": "Confirm availability",
       "fuel": "Electric",
       "drive": "FWD",
@@ -2385,9 +2416,7 @@
         "Lane Departure Warning"
       ],
       "notes": "Cars.com and Capital One both list this vehicle at Nalley in Smyrna. A prior listing mentioned Durham, NC. Confirm location.",
-      "photos": [
-        "https://platform.cstatic-images.com/in/v2/156f9bb7-3c44-549c-b16b-0c3af73fdb1f/1afc1c74-0b40-4388-b327-85460df86a5e/uTB0Zc6agxL8N8CrbpHxTV0l_iY.jpg"
-      ],
+      "photos": [],
       "risk": false,
       "historyStatus": "unknown",
       "priceHistory": [
@@ -2406,7 +2435,8 @@
           "label": "Edmunds",
           "price": 54394
         }
-      ]
+      ],
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB1TA014497",
@@ -2424,7 +2454,7 @@
       "zip": "30076",
       "address": "980 Mansell Rd",
       "url": "https://www.nalleylexusroswell.com/new/LEXUS/2026-LEXUS-RZ-350e-3cd129a3ac185ef00c19f31b2243b81e.htm",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "In transit",
@@ -2462,7 +2492,8 @@
       "distance": 14.5,
       "geo": "ZIP center",
       "photos": [],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB7TA014472",
@@ -2488,7 +2519,7 @@
           "price": 53611
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "In transit",
@@ -2534,10 +2565,11 @@
       ],
       "lat": 33.890102,
       "lng": -84.278222,
-      "distance": 7.0,
+      "distance": 7,
       "geo": "ZIP center",
       "photos": [],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBCACBXTA010601",
@@ -2563,7 +2595,7 @@
           "price": 57214
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
@@ -2600,7 +2632,8 @@
       "lng": -85.153781,
       "distance": 95.4,
       "geo": "ZIP center",
-      "photos": []
+      "photos": [],
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB7TA014360",
@@ -2620,7 +2653,7 @@
       "zip": "30076",
       "address": "980 Mansell Rd",
       "url": "https://www.cars.com/vehicledetail/a1beb6aa-4a3b-481a-ab57-a237f47ebba1/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
@@ -2661,7 +2694,8 @@
       "lng": -84.320162,
       "distance": 14.5,
       "geo": "ZIP center",
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB0TA009114",
@@ -2688,7 +2722,7 @@
           "price": 54220
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -2716,7 +2750,6 @@
       "notes": "Dealer includes $2,601 in extras and fees. Headline mixes 450e and 350e. Dealer details and Cars.com both indicate 350e Premium FWD.",
       "photos": [
         "https://vehicle-images.carscommerce.inc/60b0-110004513/JTJBDADB0TA009114/dd8c1aa3fe1f0d5900334fa94998b4be.jpg",
-        "https://vehicle-images.carscommerce.inc/8af0-110004513/JTJBDADB0TA009114/3aa8f2f5df597bc3822ed8f0833f9e25.jpg",
         "https://vehicle-images.carscommerce.inc/b4d2-110004513/JTJBDADB0TA009114/bf8505fd3e475376e4255f5b115cba7b.jpg",
         "https://vehicle-images.carscommerce.inc/becc-110004513/JTJBDADB0TA009114/3cf76b966e572390443cc6b0676365ff.jpg"
       ],
@@ -2735,7 +2768,8 @@
       "lng": -82.068935,
       "distance": 134.6,
       "geo": "ZIP center",
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB5TA013224",
@@ -2762,7 +2796,7 @@
           "price": 54220
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -2809,7 +2843,8 @@
       "lng": -82.068935,
       "distance": 134.6,
       "geo": "ZIP center",
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB8TA013931",
@@ -2835,7 +2870,7 @@
           "price": 54989
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "In transit",
@@ -2884,7 +2919,8 @@
       "distance": 16.7,
       "geo": "ZIP center",
       "photos": [],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB3TA013805",
@@ -2911,7 +2947,7 @@
           "price": 53961
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -2957,10 +2993,11 @@
       ],
       "lat": 33.890102,
       "lng": -84.278222,
-      "distance": 7.0,
+      "distance": 7,
       "geo": "ZIP center",
       "photos": [],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB9TA013226",
@@ -2987,7 +3024,7 @@
           "price": 54111
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -3029,10 +3066,11 @@
       ],
       "lat": 33.890102,
       "lng": -84.278222,
-      "distance": 7.0,
+      "distance": 7,
       "geo": "ZIP center",
       "photos": [],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB2TA013844",
@@ -3059,7 +3097,7 @@
           "price": 54526
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -3111,7 +3149,8 @@
       "lng": -84.320162,
       "distance": 14.5,
       "geo": "ZIP center",
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB7TA014083",
@@ -3138,7 +3177,7 @@
           "price": 54461
         }
       ],
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Confirm availability",
@@ -3180,10 +3219,11 @@
       ],
       "lat": 33.890102,
       "lng": -84.278222,
-      "distance": 7.0,
+      "distance": 7,
       "geo": "ZIP center",
       "photos": [],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBDADB7TA013936",
@@ -3202,7 +3242,7 @@
       "zip": "30096",
       "address": "3383 Satellite Blvd NW",
       "url": "https://www.cars.com/vehicledetail/0708c886-2c72-4719-8d69-6504e781763c/",
-      "checkedAt": "2026-12-27T01:43:27Z",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Confirm availability",
@@ -3249,7 +3289,8 @@
       "distance": 16.7,
       "geo": "ZIP center",
       "photos": [],
-      "range": 301
+      "range": 301,
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJBCACB9TA010153",
@@ -3322,7 +3363,7 @@
       "interior": "Black sueded microfiber",
       "color": "Wind/Black Onyx",
       "fuel": "Electric",
-      "checkedAt": "2026-12-27T01:38:41+00:00",
+      "checkedAt": "2026-12-27T13:03:53Z",
       "sourceAgeDays": 0,
       "listed": "2026-12-14",
       "priceStatus": "advertised",
@@ -3337,7 +3378,94 @@
           "date": "2026-12-27T01:38:41+00:00",
           "price": 65516
         }
-      ]
+      ],
+      "trackerStatus": "unconfirmed",
+      "notes": "Edmunds lists $64,618 plus $898 in dealer fees. Government charges are extra."
+    },
+    {
+      "manufacturer": "Lexus",
+      "model": "RZ",
+      "trim": "350e Premium",
+      "drive": "FWD",
+      "fuel": "Electric",
+      "city": "Greenville",
+      "state": "SC",
+      "zip": "29607",
+      "lat": 34.909132,
+      "lng": -82.384232,
+      "geo": "ZIP center",
+      "distance": 135.8,
+      "checkedAt": "2026-12-27T13:03:53Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "features": [],
+      "priceStatus": "conditional",
+      "photos": [
+        "https://img2.carmax.com/assets/70325981/hero.jpg?width=800"
+      ],
+      "year": 2026,
+      "condition": "Used",
+      "vin": "JTJBDADB9TA003974",
+      "seller": "CarMax Greenville",
+      "stock": "70325981",
+      "source": "CarMax",
+      "url": "https://www.carmax.com/car/70325981",
+      "color": "White",
+      "miles": 2055,
+      "price": 47998,
+      "priceHistory": [
+        {
+          "date": "2026-12-27T13:03:53Z",
+          "price": 47998
+        }
+      ],
+      "availability": "Advertised in stock",
+      "notes": "CarMax identifies store 7177 in Greenville and lists the vehicle in stock. Confirm fees and availability at that location."
+    },
+    {
+      "manufacturer": "Lexus",
+      "model": "RZ",
+      "trim": "350e Premium",
+      "drive": "FWD",
+      "fuel": "Electric",
+      "city": "Greenville",
+      "state": "SC",
+      "zip": "29607",
+      "lat": 34.909132,
+      "lng": -82.384232,
+      "geo": "ZIP center",
+      "distance": 135.8,
+      "checkedAt": "2026-12-27T13:03:53Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "features": [],
+      "priceStatus": "conditional",
+      "photos": [],
+      "year": 2027,
+      "condition": "New",
+      "vin": "JTJBDADB9VA015285",
+      "seller": "Lexus of Greenville",
+      "stock": "V148EX32",
+      "source": "Dealer",
+      "url": "https://lexusofgreenville.com/inventory/new-2027-lexus-rz-350e-premium-fwd-other-jtjbdadb9va015285/",
+      "color": "Cloudburst Gray",
+      "miles": null,
+      "price": 54861,
+      "priceHistory": [
+        {
+          "date": "2026-12-27T13:03:53Z",
+          "price": 54861
+        }
+      ],
+      "availability": "In transit",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/92b1e95e-4774-4f3c-a116-a882f550e450/",
+          "price": 54092
+        }
+      ],
+      "notes": "Dealer inventory marks this VIN in transit at $54,861 including the $769 closing fee. Cars.com shows $54,092. Confirm arrival, odometer and total."
     }
   ]
 }
