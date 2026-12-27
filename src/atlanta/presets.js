@@ -1,3 +1,4 @@
+import {exactRZ} from '../live-feed.js'
 // Stable IDs let an existing browser keep its own names, limits and deletions.
 function watch(id,year,model,trim,plug=false) {
  const audio=model==='RAV4'?'JBL':'Mark Levinson'
@@ -50,6 +51,7 @@ export function watchList(previous,installed,fragment=''){
  })
 }
 export function watchEligible(c,f){
+ if(f.exactRZ&&!exactRZ(c))return false
  if(f.current&&(c.stale||c.priceStatus==='conditional'||/sold|reserved|unavailable|on hold|off market|removed|pending sale|not available/i.test(c.availability||'')))return false
  if(f.needsOptions&&!needsNxOptions(c))return false
  return !(f.needsAudio&&c.audio)

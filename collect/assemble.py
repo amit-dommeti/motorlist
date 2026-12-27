@@ -1,5 +1,6 @@
 import re,json,sys,math,statistics,collections,os,datetime
 from cars import locate,dist,cities,here
+import rz
 from pathlib import Path
 TODAY=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
 def rows(key):
@@ -14,7 +15,13 @@ def norm(a):
  s=re.sub(r'\b(LEXUS|Toyota|NX|RX|RAV4|AWD|FWD|4WD|Base|Sport Utility 4D|Edition)\b',' ',s,flags=re.I)
  s=' '.join(s.split()).title().replace('H+','h+').replace('H ','h ').replace('Xle','XLE').replace('Xse','XSE').replace('Gr Sport','GR Sport').replace('F Sport','F SPORT').replace('Premium Plus','Premium+')
  s=re.sub(r'(\d)H\b',r'\1h',s)
- if m=='RAV4':
+ if m=='RZ':
+  s=rz.trim_for(a['year'],a.get('trim'))
+  if not s:return
+  fuel='Electric'
+  a.update(drive=rz.DRIVE[s.split()[0]],phev=False)
+  a.pop('mpg',None)
+ elif m=='RAV4':
   fuel='Plug-in hybrid' if a.get('phev') or 'plug' in str(a.get('trim','')).lower() else 'Hybrid'
   s=s.upper() if s.upper() in ('LE','SE','XSE','XLE') else s
   tier=s
@@ -34,11 +41,14 @@ def norm(a):
   else:a['pickupOnly']=True
   if a.get('pickupOnly') and not a.get('origin'):return
  if m!='RAV4' and not re.search(r'\d{3}',s):a.update(fuel='Unlisted',trim='Trim unlisted')
+ if m=='RZ' and a.get('pickupOnly'):return
  if not locate(a):return
  fs=a.get('features',[])
  seen=set();features=[]
  for f in fs:
   if not isinstance(f,str) or not f or len(f)>115:continue
+  # Aggregators often supply the 18-inch EPA rating on a 20-inch RZ.
+  if m=='RZ' and re.search(r'\brange\b',f,re.I):continue
   key=re.sub('[^a-z0-9]','',f.lower())
   if key not in seen:features.append(f);seen.add(key)
  a['features']=features
@@ -58,15 +68,24 @@ def assemble(batches):
   for a in batch:
    if not a.get('price') or not a.get('seller') or not a.get('url','').startswith('https://'):continue
    if a.get('condition') not in ['CPO','Used','New'] or not re.fullmatch('[A-HJ-NPR-Z0-9]{17}',a.get('vin','')):continue
-   if not isinstance(a.get('year'),int) or a['model'] not in ('RX','NX','RAV4') or (a['model']=='RAV4' and a['year']!=2026) or a['year']<2023:continue
+   if not isinstance(a.get('year'),int) or a['model'] not in ('RX','NX','RAV4','RZ') or (a['model']=='RAV4' and a['year']!=2026) or a['year']<2023:continue
+   if a['model']=='RZ' and (rz.VIN_YEAR.get(a['year'])!=a['vin'][9] or not rz.trim_for(a['year'], a.get('trim'))):continue
    grouped[a['vin']].append(truth(a))
  inventory=[]
  for vin,items in grouped.items():
+  # Prefer the RZ's individual vehicle page over aggregator search snippets.
+  if items[0]['model']=='RZ':
+   items.sort(key=lambda d:not (d['source']=='Cars.com' and d.get('features')))
   # Do not apply another seller's fees, mileage or certification to this price.
   items=[d for d in items if dname(d['seller']).casefold()==dname(items[0]['seller']).casefold()]
   a={}
   for candidate in reversed(items):a.update(candidate)
   a['features']=[f for d in items for f in d.get('features',[])]
+  if a['model']=='RZ':
+   audio_source=rz.audio_source(items)
+   if audio_source:a['audioEvidence']=f'{audio_source} listing for this VIN names Mark Levinson.'
+   if len({d['wheelSize'] for d in items if d.get('wheelSize')})>1:
+    for key in ('wheelSize','wheelSource','wheelEvidence'):a.pop(key,None)
   a['links']=list({d['url']:dict(label=d['source'],url=d['url'],price=d['price']) for d in reversed(items)}.values())[::-1]
   imgs=[s for d in items for s in d.get('images',[]) if isinstance(s,str) and s.startswith('https://')]
   a['images']=list(dict.fromkeys(sorted(imgs,key=lambda u:('stock_photo' in u.lower(), 'cstatic-images' not in u and 'pictures.dealer' not in u))))[:9]
@@ -75,8 +94,9 @@ def assemble(batches):
 
   try:x=norm(a)
   except (ValueError,KeyError,TypeError,AttributeError):continue
-  # Older inventory is restricted to the full hybrids on the watch list.
-  if x and (x['year'] >= 2024 or re.search(r'\b350h\b',x['trim'],re.I)):
+  if x and x['model']=='RZ' and not x.get('audioEvidence'):x.pop('audio',None)
+  # 2023 includes the original electric RZ alongside the watched hybrids.
+  if x and (x['year'] >= 2024 or x['model']=='RZ' or re.search(r'\b350h\b',x['trim'],re.I)):
    inventory.append(x)
  return inventory
 

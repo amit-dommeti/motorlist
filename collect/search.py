@@ -1,12 +1,14 @@
 import subprocess,urllib.parse,concurrent.futures,os,json,sys,re
+import rz
 models=['toyota-rav4','toyota-rav4_plug_in_hybrid','lexus-nx_250','lexus-nx_350','lexus-nx_350h','lexus-nx_450h_plus','lexus-rx_350','lexus-rx_350h','lexus-rx_450h_plus','lexus-rx_500h']
+models.extend('lexus-rz_'+badge for badge in rz.YEARS)
 def get(url,fn):
  if not os.path.exists(fn) or os.stat(fn).st_size<1000:
   subprocess.run(['curl','-sSL','--max-time','30','--retry','1',url,'-o',fn])
  try:return open(fn).read()
  except:return ''
 def page_url(model,page):
- year='2026' if 'toyota' in model else '2023' if model in ('lexus-rx_350h','lexus-nx_350h') else '2024'
+ year='2026' if 'toyota' in model else '2023' if model.startswith('lexus-rz_') or model in ('lexus-rx_350h','lexus-nx_350h') else '2024'
  return 'https://www.cars.com/shopping/results/?'+urllib.parse.urlencode({'stock_type':'all','makes[]':model.split('-')[0],'models[]':model,'year_min':year,**({'year_max':year} if year=='2026' else {}),'zip':'30324','maximum_distance':150,'page_size':100,'page':page})
 def grab(args):
  model,page=args

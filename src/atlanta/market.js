@@ -10,10 +10,11 @@ export function distance(a,b){
  const r=Math.PI/180
  return 7917.6*Math.asin(Math.sqrt(Math.sin((a[0]-b[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((a[1]-b[1])*r/2)**2))
 }
+export const cityRange=c=>c.range?Math.round(c.range*.6)+' mi':null
 export function grade(rows){
  const groups=new Map()
  for(let c of rows){
-  let k=[c.year,c.model,c.trim,c.fuel,c.condition,c.drive,c.condition==='CPO'?(c.certification||'unknown'):''].join('|')
+  let k=[c.year,c.model,c.trim,c.model==='RZ'?c.wheelSize||c.vin:'',c.fuel,c.condition,c.drive,c.condition==='CPO'?(c.certification||'unknown'):''].join('|')
   if(!groups.has(k))groups.set(k,[])
   if(!c.stale&&c.priceStatus!=="conditional"&&!c.risk&&!c.pickupOnly&&c.drive&&c.fuel!=='Unlisted'&&c.trim!=='Trim unlisted'&&c.trim!=='Base'&&(c.condition!=='CPO'||!!c.certification))groups.get(k).push(c)
   c.family=k

@@ -4,18 +4,19 @@ A Carvana city and distance refer to the verified pickup point, never a car's wa
 """
 import os, re, json, sys, math, concurrent.futures, subprocess, pathlib
 from collections import Counter
+import rz
 MAX_PAGE=12
 SEARCHES=['lexus','lexus/nx-350','lexus/nx-250','lexus/nx-350h','lexus/rx-350','lexus/rx-350h','lexus/rx-500h','lexus/plug-in-hybrid','toyota/rav4/2026','toyota/rav4/plug-in-hybrid']
 CITIES=['chattanooga+tn','macon+ga','columbus+ga','greenville+sc','augusta+ga','athens+ga','kennesaw+ga','birmingham+al','huntsville+al']
 GEO={'Atlanta GA':(33.749,-84.388),'Athens GA':(33.9519,-83.3576),'Kennesaw GA':(34.0234,-84.6155),'Norcross GA':(33.9412,-84.2135),'Lithia Springs GA':(33.794,-84.6605),'Buford GA':(34.1207,-84.0044),'Stockbridge GA':(33.5443,-84.2338),'Roswell GA':(34.0232,-84.3616),'Gainesville GA':(34.2979,-83.8241),'Savannah GA':(32.08,-81.09),'Augusta GA':(33.4735,-82.0105),'Greenville SC':(34.8526,-82.3940),'Warner Robins GA':(32.6130,-83.6242),'Macon GA':(32.8407,-83.6324),'Columbus GA':(32.461,-84.988),'Chattanooga TN':(35.0456,-85.3097),'Montgomery AL':(32.3668,-86.3),'Birmingham AL':(33.5186,-86.8104),'Hoover AL':(33.4054,-86.8114),'Huntsville AL':(34.73,-86.586),'Marietta GA':(33.953,-84.549),'Fayetteville GA':(33.4487,-84.4549)}
 def eligible(v):
     year,make,m=v.get('year'),v.get('make'),v.get('model','').split(' ')[0]
-    correct=(make=='Lexus' and m in ('NX','RX') and year>=2023) or (make=='Toyota' and m=='RAV4' and year==2026)
+    correct=(make=='Lexus' and m in ('NX','RX','RZ') and year>=2023) or (make=='Toyota' and m=='RAV4' and year==2026)
     return correct and re.fullmatch(r'[A-HJ-NPR-Z0-9]{17}',v.get('vin','')) and v.get('mileage') is not None
 def base(v):
     model=v['model'].split(' ')[0]
     trim=(v.get('model','')[len(model):]+' '+(v.get('trim') or '')).strip()
-    trim=re.sub(r'^(NX|RX|RAV4) ','',trim)
+    trim=re.sub(r'^(NX|RX|RAV4|RZ) ','',trim)
     trim=re.sub(r'(\d+h\+)(\w)',r'\1 \2',trim)
     return dict(year=v['year'],model=model,trim=trim,vin=v['vin'],stock=str(v['stockNumber']),miles=v['mileage'],condition='Used',interior=v.get('interiorColor'),color=v.get('exteriorColor')or v.get('color'))
 def carmax(html,url):
@@ -49,6 +50,9 @@ def carvana(html,url):
         tags=[item.get('tagName')for item in v.get('vehicleTags',[])if item.get('tagName')and item.get('tagCategoryId')!=1]
         yield dict(**base(v),price=int(v['price']['total']),seller='Carvana · Atlanta pickup',city='Atlanta',state='GA',lat=33.7899,lng=-84.3923,pickupOnly=True,shipping=v.get('transportCost'),address='166 16th Street NW, Atlanta, GA 30363',url='https://www.carvana.com/vehicle/'+str(v['vehicleId']),source='Carvana',features=tags,images=images,evidenceURL=url)
 def urls():
+    for badge in rz.YEARS:
+        yield 'max-lexus-rz-'+badge,'https://www.carmax.com/cars/lexus/rz-'+badge+'?location=atlanta+ga'
+    yield 'van-lexus-rz','https://www.carvana.com/cars/lexus-rz-in-atlanta-ga'
     yield 'max-atlanta','https://www.carmax.com/cars/lexus?location=atlanta+ga'
     for c in SEARCHES[1:]: yield 'max-'+c.replace('/','-'),'https://www.carmax.com/cars/'+c+'?location=atlanta+ga'
     for city in CITIES:

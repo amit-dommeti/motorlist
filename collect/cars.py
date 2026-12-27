@@ -1,6 +1,7 @@
 from pathlib import Path
 import re,glob,math,os,html,sys,json,collections,concurrent.futures,subprocess,datetime,random
 from search import get,models
+import rz
 here=Path(__file__).parent
 zipcodes,cities=json.loads((here/'centers.json').read_text())
 ATLANTA=(33.821995,-84.367447)  # Public Lindbergh Center station
@@ -45,7 +46,7 @@ def getrows(allowed=None):
     x={'vin':vin,'model':'RAV4' if rav else model[:2],'trim':trim,'phev':'plug' in model.lower() or '+' in model,'year':n(a.get('year')),'price':n(a['price']),'msrp':n(a.get('msrp')) or None,'color':(a.get('exteriorColor') or '').title(),'drive':a.get('drivetrain'),'city':s.get('city'),'state':s.get('state'),'zip':s.get('zip'),'seller':s['dealerName'],'condition':'CPO' if a.get('cpoIndicator') else a.get('stockType'),'miles':n(a.get('mileage')),'images':imgs[:7],'url':'https://www.cars.com/vehicledetail/'+a['listingId']+'/','source':'Cars.com'}
     if not x.get('year'):continue
     x['observedAt']=datetime.datetime.fromtimestamp(os.stat(fn).st_mtime,datetime.timezone.utc).isoformat(timespec='seconds')
-    if x['model'] not in ['RX','NX','RAV4'] or not locate(x):continue
+    if x['model'] not in ['RX','NX','RAV4','RZ'] or not locate(x):continue
     if vin not in out or len(imgs)>len(out[vin]['images']):out[vin]=x
  return list(out.values())
 def enrich(a,offline=False,fp=None):
@@ -73,6 +74,11 @@ def enrich(a,offline=False,fp=None):
  f=[clean(z) for z in re.findall('data-qa="spec-value">(.*?)</li>',t,re.S)]
  notes=clean(t.split('data-linkname="vdp-view-all-notes"')[-1].split('</cars-line-clamp>')[0].split('>',1)[-1]) if 'data-linkname="vdp-view-all-notes"' in t else ''
  if not notes and 'Seller&#39;s notes' in t:notes=clean(t.split('Seller&#39;s notes',1)[1].split('</section>',1)[0])[:3300]
+ if a['model']=='RZ':
+  a.update(rz.wheels(notes,a['url']))
+  # Do not turn a negated or conditional audio mention into a positive tag.
+  if re.search(r'\b(?:no|without|optional)\s+(?:the\s+)?mark\s*levinson\b',notes,re.I):
+   notes=re.sub(r'mark\s*levinson','',notes,flags=re.I)
  notes=' '.join(f+[notes])
  for pattern,name in [(r'\bJBL\b','JBL Premium Audio'),('mark levinson','Mark Levinson'),('head[ -]?up display','Head-up display'),('advanced park','Advanced Park'),('panoramic (glass|roof|sun|moon)','Panoramic roof'),('360.degree|panoramic view monitor|surround view|all around view','360° camera'),('weather package','Weather Package'),('driver assist package','Driver Assist Package'),('digital rearview mirror','Digital rearview mirror'),('ventilated front','Ventilated seats')]:
   if re.search(pattern,notes,re.I):f.append(name)

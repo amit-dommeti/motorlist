@@ -13,7 +13,7 @@ def listings(item,html=None):
    try:
     v=w['vehicleIdentificationNumber'];offer=w['offers'];a=offer['seller'];ad=a['address'];name=w['name'];year=w['vehicleModelDate']
     if not offer['availability'].endswith('InStock'):continue
-    model='RAV4' if 'RAV4' in name.upper() else 'NX' if ' NX' in name else 'RX' if ' RX' in name else ''
+    model='RAV4' if 'RAV4' in name.upper() else 'NX' if ' NX' in name else 'RX' if ' RX' in name else 'RZ' if 'Lexus RZ' in name else ''
     if not model or not v or not int(year)==int(y):continue
     price=int(float(offer['price']));mi=w.get('mileageFromOdometer',{}).get('value')
     trim=name.split(model,1)[-1].strip();f=trim.split(' w/ ')

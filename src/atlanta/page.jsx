@@ -6,9 +6,9 @@ import {categories} from '../opportunities.js'
 import CostLab from './CostLab'
 import {WatchHome,WatchEditor,AudioProof,PriceTrail,proof,examples} from './watch'
 import {Activity,BookmarkPlus,ChartNoAxesColumn,TrendingDown,BadgeCheck,Search,MapPin,SlidersHorizontal,Heart,Columns2,LayoutGrid,List,Map as MapIcon,ArrowUpDown,ChevronDown,ChevronRight,ChevronLeft,RefreshCw,Info,Flame,PlugZap,AudioLines,X,Check,Car,CarFront,TriangleAlert,Navigation,Clock3,CheckCircle2,Camera,RotateCcw,Copy,Download,Scale,Store,Filter,LocateFixed,Music2,Star,Plus,Compass,GitCompareArrows} from 'lucide-react'
-import {money,count,cost,name,spot,grade,rates,point,distance} from './market'
-const models={NX:'Lexus NX',RX:'Lexus RX',RAV4:'Toyota RAV4',RZ:'Lexus RZ 350e · 18″'}
-const defaults={models:[],status:[],years:[],power:[],audio:[],rating:[],drive:[],features:[],paint:[],sources:[],opportunity:'',q:'',radius:'150',odometer:'',max:'',min:'',trim:'',seller:'',online:false,safe:false,photo:false,arrivals:false,drops:false,proof:false,current:false,needsAudio:false,needsOptions:false}
+import {money,count,cost,name,spot,grade,rates,point,distance,cityRange} from './market'
+const models={NX:'Lexus NX',RX:'Lexus RX',RAV4:'Toyota RAV4',RZ:'Lexus RZ'}
+const defaults={exactRZ:false,models:[],status:[],years:[],power:[],audio:[],rating:[],drive:[],features:[],paint:[],sources:[],opportunity:'',q:'',radius:'150',odometer:'',max:'',min:'',trim:'',seller:'',online:false,safe:false,photo:false,arrivals:false,drops:false,proof:false,current:false,needsAudio:false,needsOptions:false}
 const sorts=['Recommended','Best deals','Lowest price','Highest price','Nearest first','Lowest mileage','Newest year','Largest price drop']
 const cats=[['360° camera',nxOptions['360° camera']],['Ventilated seats',/ventilat|cooled seats|a\/c seat/i],['Panoramic roof',nxOptions['Panoramic roof']],['Head-up display',/head[ -]?up/i],['Blind spot monitor',/blind.spot/i],['Adaptive cruise',/adaptive cruise|automated cruise|radar cruise/i],['Heated seats',/heated (front )?seats|front seat heaters/i],['Advanced Park',nxOptions['Advanced Park']],['Lane assistance',/lane (keep|assist|departure|trac)/i]]
 const opt=(c,x)=>Object.hasOwn(nxOptions,x)?hasOption(c,x):c.features?.some(f=>cats.find(([n])=>n===x)?.[1].test(f))
@@ -90,7 +90,7 @@ function Review({c,close,save,saved,choose,compared,open,updated}){
  {c.risk&&<p className="caution"><TriangleAlert/>{c.risk}. Review the vehicle history before considering this offer.</p>}
  {c.recalls==='Open recalls reported'&&<a href={'https://www.nhtsa.gov/recalls?vin='+c.vin} className="link" rel="noreferrer" target="_blank">Check current recall status at NHTSA</a>}
  <section className="valuation"><div className="valuationHead"><h3>Local price comparison</h3>{c.median?<b className={c.diff>0?'gain':''}>{delta(c)} · {Math.abs(100*c.pct).toFixed(1)}%</b>:null}</div>
- {c.median?<><p>{money(c.median)} median across {c.peers.length} other {c.condition.toLowerCase()} listings with the same year, trim, powertrain and drivetrain{c.condition!=='New'?' and within 15,000 odometer miles':''}. Options, history and fees can differ.</p>
+ {c.median?<><p>{money(c.median)} median across {c.peers.length} other {c.condition.toLowerCase()} listings with the same year, trim, powertrain and drivetrain{c.model==='RZ'?' and matching wheels':''}{c.condition!=='New'?' and within 15,000 odometer miles':''}. Options, history and fees can differ.</p>
  {c.stickerCheck&&c.pct>=.08&&c.diff>=3000&&<p className="caution">{c.msrp?'The asking price is at or above the listed MSRP of '+money(c.msrp)+'.':'MSRP is missing.'} A new vehicle needs a documented discount from MSRP to qualify as a STEAL.</p>}
  <details><summary>View comparable cars <ChevronDown/></summary><div className="peerlist">{[...c.peers].sort((a,b)=>a.distance-b.distance).map(p=><button key={p.vin} onClick={()=>open(p)}><span>{p.seller} · {mileage(p)}</span><b>{money(cost(p))}</b><ChevronRight/></button>)}</div></details></>:<p>{c.stale||c.priceStatus==='conditional'?'This quote needs fresh, unconditional pricing before we grade it.':c.risk?'History flags make this an unreliable price comparison.':c.pickupOnly?'Off-site vehicles for local pickup are outside the local benchmark.':'We need at least four comparable vehicles from two sellers and matching vehicle details to assign a price badge.'}</p>}
  </section>
@@ -109,7 +109,7 @@ function Review({c,close,save,saved,choose,compared,open,updated}){
  <p>Offer observed {stamp(c.observedAt||updated)}. Sources can disagree or change. Confirm availability, vehicle history and the final written price with the seller.</p></div></Modal>
 }
 function Comparison({list,choose,open}){
- const lines=[['Asking price',x=>money(x.price)],['Deal rating',x=><Badge c={x}/>],['Compared with median',x=>delta(x)],['Condition',x=>x.condition],['Mileage',mileage],['Powertrain',x=>x.fuel],['Drivetrain',x=>x.drive],['Audio',x=>x.model==='RZ'?'Lexus 10-speaker':x.audio||'Unconfirmed'],['Wheels',x=>x.wheelSize?x.wheelSize+' inches':null],['EPA range',x=>x.range?x.range+' mi':null],['Exterior',x=>x.color],['Interior',x=>x.interior],...cats.map(([k])=>[k,c=>opt(c,k)?'Listed':'Unconfirmed']),['History flags',x=>x.risk||'See seller report'],['Distance',x=>x.distance.toFixed(1)+' mi'],['Seller',c=>c.seller],['Location',spot],['VIN',c=>c.vin]]
+ const lines=[['Asking price',x=>money(x.price)],['Deal rating',x=><Badge c={x}/>],['Compared with median',x=>delta(x)],['Condition',x=>x.condition],['Mileage',mileage],['Powertrain',x=>x.fuel],['Drivetrain',x=>x.drive],['Audio',x=>x.audio||(x.model==='RZ'&&x.year===2026&&x.trim.startsWith('350e')?'Lexus 10-speaker':'Unconfirmed')],['Wheels',x=>x.wheelSize?x.wheelSize+' inches':null],['80% to 20% when new',cityRange],['Exterior',x=>x.color],['Interior',x=>x.interior],...cats.map(([k])=>[k,c=>opt(c,k)?'Listed':'Unconfirmed']),['History flags',x=>x.risk||'See seller report'],['Distance',x=>x.distance.toFixed(1)+' mi'],['Seller',c=>c.seller],['Location',spot],['VIN',c=>c.vin]]
  return <div className="tableWrap"><table><thead><tr><th>Compare</th>{list.map(c=><th key={c.vin}><button className="link" onClick={()=>choose(c.vin)}>Remove</button><Picture c={c}/><button onClick={()=>open(c)}>{name(c)}</button></th>)}</tr></thead><tbody>{lines.map(([label,fn])=><tr key={label}><th>{label}</th>{list.map(c=><td key={c.vin}>{fn(c)??'—'}</td>)}</tr>)}<tr><th>Original offer</th>{list.map(c=><td key={c.vin}><a href={c.url} target="_blank" rel="noreferrer" className="link">View listing</a></td>)}</tr></tbody></table></div>
 }
 function prepare(cars){
@@ -167,7 +167,7 @@ export default function Market(){
  window.addEventListener('focus',checkLatest)
  return ()=>{clearInterval(checkTimer);document.removeEventListener('visibilitychange',checkLatest);window.removeEventListener('focus',checkLatest)}
  },[])
- effect(()=>{const prior=storage('watches',examples)
+ effect(()=>{const prior=storage('watches',examples).map(w=>w.id==='rz'?{...w,filters:{...w.filters,exactRZ:true}}:w)
  const existing=storage('range-added',false)||prior.some(w=>w.id==='rz')?prior:[...prior,examples[0]]
  const importing=location.hash.startsWith('#targets=')
  const migrated=installNxLuxury(watchList(existing,storage('six-added',false),storage('limits-added',false)?'':location.hash),storage('nx-luxury-added',false))
@@ -180,7 +180,12 @@ export default function Market(){
  const u=new URLSearchParams(location.search)
  if(u.get('fuel')==='phev'||u.get('audio')||u.get('deal')==='steal')setF({...defaults,power:u.get('fuel')==='phev'?['Plug-in hybrid']:[],audio:u.get('audio')==='jbl'?['JBL']:u.get('audio')==='ml'?['Mark Levinson']:[],rating:u.get('deal')==='steal'?[0]:[]})
  if(u.get('watch')===nxLuxury.id){setF({...defaults,...nxLuxury.filters});setSort('Lowest price')}
- if(u.get('model')==='rz'){setF({...defaults,models:['RZ']});setSort('Lowest price')}
+ if(u.get('model')==='rz'){
+  const year=Number(u.get('year'))
+  setF(f=>({...f,models:['RZ'],years:Number.isInteger(year)&&year>=2023?[year]:[]}))
+  setSort('Lowest price')
+ }
+ if(u.get('watch')==='rz'){setF({...defaults,...examples[0].filters});setSort('Lowest price')}
  if(categories.some(c=>c[0]===u.get('opportunity')))setF(f=>({...f,opportunity:u.get('opportunity')}))
  if(u.get('tab')==='watch')setTab('Watch')
  if(u.get('proof')==='sticker')setF(f=>({...f,proof:true}))
@@ -217,6 +222,7 @@ export default function Market(){
  if(key==='target')filters.max=String(Math.min(+filters.max||Infinity,+w.target))
  if(key==='steals')filters.rating=[0]
  if(['drops','proof','arrivals'].includes(key))filters[key]=true
+ if(key==='watch'&&w?.id==='rz')history.replaceState(null,'',location.pathname+'?watch=rz')
  if(key==='watch'&&w?.id===nxLuxury.id)history.replaceState(null,'',location.pathname+'?watch='+nxLuxury.id)
  setF(filters);setSort(key==='drops'?'Largest price drop':key==='target'||key==='watch'?'Lowest price':'Recommended')
  }
@@ -227,6 +233,7 @@ export default function Market(){
  const counts=(arr,k)=>arr.map(([id,l])=>[id,l,base.filter(c=>c[k]===id).length])
  const sidebar=<aside><header><h3><SlidersHorizontal/> Filters</h3><button className="link" onClick={reset}>Reset all</button></header>
  <FilterGroup label="Model">{checkGroup('models',counts(Object.entries(models),'model'))}</FilterGroup>
+ {f.models.includes('RZ')&&<label className="tick"><input type="checkbox" checked={f.exactRZ} onChange={()=>field('exactRZ',!f.exactRZ)}/>2026 RZ 350e · verified 18″ only</label>}
  <FilterGroup label="Price"><div className="money"><label>$<input type="number" min={0} placeholder="Min" value={f.min} aria-label="Minimum price" onChange={e=>field('min',e.target.value)}/></label><span>–</span><label>$<input type="number" placeholder="Max" min={0} aria-label="Maximum price" value={f.max} onChange={e=>field('max',e.target.value)}/></label></div><div className="rangebox"><input type="range" step="500" min="15000" max="100000" aria-label="Maximum price slider" value={f.max||100000} style={{'--pos':Math.min(100,Math.max(0,((f.max||100000)-15000)*100/85000))+'%'}} onChange={e=>field('max',e.target.value==='100000'?'':e.target.value)}/></div></FilterGroup>
  <FilterGroup label="Condition">{checkGroup('status',counts([['New','New'],['Used','Used'],['CPO','Certified pre-owned']],'condition'))}</FilterGroup>
  <FilterGroup label="Distance">{select('radius',[10,25,50,75,100,125,150].map(i=>[String(i),'Within '+i+' miles']),null,'Radius')}<label className="tick"><input type="checkbox" checked={f.online} onChange={()=>field('online',!f.online)}/>Include out-of-area cars for Atlanta pickup</label></FilterGroup>
@@ -250,7 +257,7 @@ export default function Market(){
  return <article key={c.vin} className={'card'+(picked?' picked':'')} onClick={()=>open(c)}>
  <div className="media"><Picture c={c}/><Badge c={c}/><button aria-label={heartTxt(heart)} className={'circle heart'+(heart?' liked':'')} onClick={e=>{e.stopPropagation();save(c.vin)}}><Heart fill={heart?'currentColor':'none'}/></button></div>
  <div className="carText">
- <div className="eyebrow"><span>{c.condition==='CPO'?'Certified':c.condition}</span><i/>{mileage(c)}{c.model==='RZ'&&<span className="hasAudio">18″ · 301 mi</span>}{c.audio&&<span className="hasAudio" title="Premium audio listed">{proof(c)?<BadgeCheck/>:<AudioLines/>}{c.audio}</span>}</div>
+ <div className="eyebrow"><span>{c.availability==='In transit'?'In transit':c.condition==='CPO'?'Certified':c.condition}</span><i/>{mileage(c)}{c.model==='RZ'&&c.wheelSize&&<span className="hasAudio">{c.wheelSize}″ wheels</span>}{c.audio&&<span className="hasAudio" title="Premium audio listed">{proof(c)?<BadgeCheck/>:<AudioLines/>}{c.audio}</span>}</div>
  <h3><button onClick={e=>{e.stopPropagation();open(c)}}>{name(c)}</button></h3>
  <div className="basic">{c.fuel}<i/>{txt(c)}{c.color&&<><i/><span>{c.color}</span></>}</div>
  <div className="price"><strong>{money(c.price)}</strong>{c.rate===6?<span className="flag">{c.risk}</span>:c.median?<span className={c.rate<=1?'gain':c.rate>=3?'loss':''}>{delta(c)}</span>:c.shipping>0?<span>+ {money(c.shipping)} shipping</span>:c.priceChange<0?<span className="gain">Down {money(-c.priceChange)}</span>:null}</div>
@@ -276,7 +283,7 @@ export default function Market(){
  <div className="modes">{modes.map(([label,I])=><Seg key={label} title={label+' view'} active={view===label} onClick={()=>setView(label)}><I/></Seg>)}</div>
  </div>
  <div className="quick"><Seg active={!filters.length} onClick={reset}>All vehicles</Seg>{quick('rating',0,'Steals',<Flame/>)}{quick('power','Plug-in hybrid','Plug-in hybrid',<PlugZap/>)}{quick('audio','JBL','JBL',<AudioLines/>)}{quick('audio','Mark Levinson','Mark Levinson',<Music2/>)}<button onClick={()=>location.assign('./value.html')}><TrendingDown/>Price by year</button><button className="luxuryChart" onClick={()=>location.assign('./luxury.html')}><ChartNoAxesColumn/>Luxury %</button><button className="export" title="Download filtered listings" aria-label="Download filtered listings" onClick={()=>csvExport(cars)}><Download/>CSV</button></div>
- {filters.some(([k])=>!['q','audio','power','rating'].includes(k)||k==='power'&&f.power.some(x=>x!=='Plug-in hybrid')||k==='rating'&&f.rating.some(x=>x!==0))&&<div className="chips">{filters.flatMap(([key,val])=>(Array.isArray(val)?val:[val]).map(x=>[key,x])).filter(([k,x])=>!['q','audio'].includes(k)&&!(k==='rating'&&x===0)&&!(k==='power'&&x==='Plug-in hybrid')).map(([k,x])=><button key={k+x} onClick={()=>field(k,Array.isArray(f[k])?check(f[k],x):defaults[k])}>{k==='rating'?rates[x]:k==='min'?'From '+money(x):k==='max'?'To '+money(x):k==='radius'?x+' mi':k==='odometer'?'Up to '+count(+x)+' mi':k==='online'?'Atlanta pickup':k==='current'?'Recent ads':k==='needsAudio'?'Audio unconfirmed':k==='needsOptions'?'Options to verify':k==='safe'?'No warnings':k==='photo'?'Has photos':k==='proof'?'Sticker verified':k==='arrivals'?'Just added':k==='drops'?'Price drops':String(x)}<X/></button>)}</div>}
+ {filters.some(([k])=>!['q','audio','power','rating'].includes(k)||k==='power'&&f.power.some(x=>x!=='Plug-in hybrid')||k==='rating'&&f.rating.some(x=>x!==0))&&<div className="chips">{filters.flatMap(([key,val])=>(Array.isArray(val)?val:[val]).map(x=>[key,x])).filter(([k,x])=>!['q','audio'].includes(k)&&!(k==='rating'&&x===0)&&!(k==='power'&&x==='Plug-in hybrid')).map(([k,x])=><button key={k+x} onClick={()=>field(k,Array.isArray(f[k])?check(f[k],x):defaults[k])}>{k==='rating'?rates[x]:k==='min'?'From '+money(x):k==='max'?'To '+money(x):k==='radius'?x+' mi':k==='odometer'?'Up to '+count(+x)+' mi':k==='online'?'Atlanta pickup':k==='exactRZ'?'350e · 18″ verified':k==='current'?'Recent ads':k==='needsAudio'?'Audio unconfirmed':k==='needsOptions'?'Options to verify':k==='safe'?'No warnings':k==='photo'?'Has photos':k==='proof'?'Sticker verified':k==='arrivals'?'Just added':k==='drops'?'Price drops':String(x)}<X/></button>)}</div>}
  {view==='Map'&&cars.length>0&&<StockMap data={cars} open={open} origin={origin}/>}
  {busy&&!data.length?<div className="cards">{[1,2,3,4,5,6].map(i=><div className="skel" key={i}/>)}</div>:cars.length?<><div className={'cards '+(view==='List'?'rows':'')}>{cars.slice(0,limit).map(card)}</div>
  <div className="more">Showing {count(Math.min(limit,cars.length))} of {count(cars.length)}{cars.length>limit&&<button onClick={()=>setLimit(limit+24)}>Show more vehicles</button>}</div></>:<Empty title="No vehicles match" explain="Try a wider price range, a different model or fewer filters." go={reset}/>}

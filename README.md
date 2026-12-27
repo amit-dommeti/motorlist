@@ -1,6 +1,6 @@
 # Motorlist
 
-[Browse Atlanta inventory](https://amit-dommeti.github.io/motorlist/) · [RZ 350e on 18-inch wheels](https://amit-dommeti.github.io/motorlist/?model=rz) · [Price by year](https://amit-dommeti.github.io/motorlist/value.html) · [Luxury %](https://amit-dommeti.github.io/motorlist/luxury.html)
+[Browse Atlanta inventory](https://amit-dommeti.github.io/motorlist/) · [All Lexus RZ](https://amit-dommeti.github.io/motorlist/?model=rz) · [2023 RZ](https://amit-dommeti.github.io/motorlist/?model=rz&year=2023) · [2026 RZ 350e on 18-inch wheels](https://amit-dommeti.github.io/motorlist/?watch=rz) · [Price by year](https://amit-dommeti.github.io/motorlist/value.html) · [Luxury %](https://amit-dommeti.github.io/motorlist/luxury.html)
 
 ## Atlanta inventory
 

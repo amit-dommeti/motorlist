@@ -1,4 +1,4 @@
-import {age,loadFeeds,mergeSnapshots,validHttps} from '../live-feed.js'
+import {age,loadFeeds,mergeSnapshots,marketRZ,rzEquipment,validHttps} from '../live-feed.js'
 import {point,distance} from './market.js'
 import evidence from './evidence.json' with {type:'json'}
 
@@ -22,10 +22,10 @@ async function market(url) {
  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12500)})
  return decodeInventory(r)
 }
-const localModel=c=>c.model==='RAV4'?c.year===2026:['NX','RX'].includes(c.model)&&(c.year>=2024||c.year===2023&&/\b350h\b/i.test(c.trim))
+const localModel=c=>c.model==='RZ'?marketRZ(c):c.model==='RAV4'?c.year===2026:['NX','RX'].includes(c.model)&&(c.year>=2024||c.year===2023&&/\b350h\b/i.test(c.trim))
 const photos=(imgs=[])=>imgs.filter(s=>validHttps(s)&&!/(stock[_-]?photo|generic-|place[_-]?holder|no[_-]?image|coming[_-]?soon|stock-photos)/i.test(s))
 function tracker(c) {
- if(!localModel(c)&&c.model!=='RZ')return
+ if(!localModel(c))return
  let loc=Number.isFinite(c.lat)&&Number.isFinite(c.lng)?[c.lat,c.lng]:c.state==='GA'&&(dealers[c.seller]||cities[c.city])
  if(!loc||distance(point,loc)>150)return
  const source=c.source||'Dealer'
@@ -41,14 +41,17 @@ function tracker(c) {
   wheelSource:validHttps(c.wheelSource)?c.wheelSource:null,
   priceHistory:changed,firstSeen:h[0][0],observedAt:c.checkedAt,
   changedAt:changed.length>1?changed.at(-1)[0]:null,priceChange:changed.length>1?c.price-changed.at(-2)[1]:null,
-  stale:age(c)>7,links:[{url:c.url,label:source,price:c.price}]}
+  stale:age(c)>7,links:[{url:c.url,label:source,price:c.price},
+   ...(c.links||[]).filter(l=>l.url!==c.url&&validHttps(l.url)&&Number.isFinite(l.price)&&l.price>0&&typeof l.label==='string')]}
 }
 export function combine(d,feeds) {
  const all=new Map()
  for(const c of d.cars){
   if(!localModel(c)||!validHttps(c.url)||!Number.isFinite(c.lat)||!Number.isFinite(c.lng)||!c.price||!Array.isArray(c.links))continue
+  const miles=c.model==='RZ'?distance(point,[c.lat,c.lng]):c.distance
+  if(miles>150)continue
   const observedAt=c.observedAt||c.checkedAt||d.updated
-  const x={...c,observedAt,images:photos(c.images),stale:c.stale||Date.now()-Date.parse(observedAt)>7*864e5,
+  const x={...c,distance:Math.round(miles*10)/10,observedAt,images:photos(c.images),stale:c.stale||Date.now()-Date.parse(observedAt)>7*864e5,
    links:c.links.filter(l=>validHttps(l.url)),opportunities:[]}
   if(x.certification==='Manufacturer'&&x.condition==='CPO')x.opportunities.push({id:'cpo',detail:'Manufacturer certification listed. Check the warranty start and end dates.'})
   if(x.priceChange<0)x.opportunities.push({id:'drop',detail:'Asking price fell since an earlier observation.'})
@@ -60,15 +63,26 @@ export function combine(d,feeds) {
   if(!x)continue
   const y=all.get(c.vin)
   if(!y){all.set(c.vin,x);continue}
-  const [a,b]=Date.parse(x.observedAt)>Date.parse(y.observedAt)&&!x.stale?[x,y]:[y,x]
+  const gap=Date.parse(x.observedAt)-Date.parse(y.observedAt)
+  // A same-day VIN detail page includes equipment and seller fee disclosures.
+  const detailed=x.model==='RZ'&&x.source==='Dealer'&&gap>=-864e5
+  const [a,b]=(gap>0||detailed)&&!x.stale?[x,y]:[y,x]
   const same=a.seller===b.seller&&a.condition===b.condition
-  all.set(c.vin,{...a,images:a.images.length?a.images:(same?b.images:[]),audio:a.audio||b.audio,
+  all.set(c.vin,{...a,...rzEquipment(a,b),images:a.images.length?a.images:(same?b.images:[]),audio:a.audio||b.audio,
    audioEvidence:a.audioEvidence||b.audioEvidence,audioSource:a.audio?a.url:b.url,
    notes:a.notes||null,risk:a.risk||b.risk,features:[...new Set([...(a.features||[]),...(b.features||[])])],
    opportunities:same?[...new Map([...b.opportunities,...a.opportunities].map(o=>[o.id,o])).values()]:a.opportunities,
    links:[...a.links,...b.links.filter(l=>!a.links.some(p=>p.url===l.url))]})
  }
  for(const c of all.values()){
+  if(c.model==='RZ'){
+   // Use the EPA rating for this generation and wheel size only.
+   const variant=c.trim.split(' ')[0]
+   const ratings=c.year<=2025?{'450e':{18:220,20:196},'300e':{18:266,20:224}}:
+    c.year===2026?{'350e':{18:301},'450e':{18:264},'550e':{20:229}}:{}
+   c.range=c.wheelEvidence?ratings[variant]?.[c.wheelSize]||null:null
+   if(variant==='350e'){c.audio=null;c.audioEvidence=null}
+  }
   // Lexus sold the US 2024 RX plug-in in Luxury grade only.
   if(c.year===2024&&c.model==='RX'&&c.trim==='450h+'&&c.fuel==='Plug-in hybrid')c.trim='450h+ Luxury'
   if(c.year===2026&&c.model==='RAV4'&&c.trim==='Limited'&&c.fuel==='Hybrid'&&!c.audio){

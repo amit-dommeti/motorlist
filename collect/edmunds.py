@@ -4,8 +4,16 @@ from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urljoin
 import argparse,collections,html,json,os,re,subprocess,sys,tempfile,time
+import rz
 BASE='https://www.edmunds.com/'
 def paths():
+    # Edmunds lists the first model year separately from the later RZ family.
+    yield 'used-2023-lexus-rz-450e-atlanta-ga/', 3
+    yield 'used-lexus-rz-450e-atlanta-ga/', 3
+    yield 'used-lexus-rz-atlanta-ga/', 6
+    yield 'new-lexus-rz-for-sale-atlanta-ga/', 6
+    for year in rz.YEARS['450e'][1:]:
+        yield f'used-{year}-lexus-rz-atlanta-ga/', 3
     for model in ['lexus-rx','lexus-nx','toyota-rav4-plug-in-hybrid','toyota-rav4']:
         yield f'new-{model}-for-sale-atlanta-ga/', 6 if model.startswith('lexus') else 4
         for year in ([2026,2025,2024,2023] if model.startswith('lexus') else [2026]):
@@ -13,6 +21,9 @@ def paths():
     for model in ['lexus-rx','lexus-nx']:
         yield f'used-{model}-atlanta-ga/', 6
     for city in ['athens-ga','macon-ga','roswell-ga','chattanooga-tn','lawrenceville-ga']:
+        yield f'new-lexus-rz-for-sale-{city}/', 2
+        yield f'used-lexus-rz-{city}/', 2
+        yield f'used-lexus-rz-450e-{city}/', 2
         for model in ['lexus-rx','lexus-nx','toyota-rav4-plug-in-hybrid','toyota-rav4']:
             yield f'new-{model}-for-sale-{city}/', 2
             if city in ['athens-ga','chattanooga-tn','macon-ga']:
@@ -88,14 +99,24 @@ def parse(s):
         if not path:continue
         vin=path.split('/vin/')[1].split('/')[0]
         cards[vin]=(path,plain(c[c.find('>')+1:]))
-    for x in graph(s):
+    nodes=list(graph(s))
+    by_id={x['@id']:x for x in nodes if x.get('@id')}
+    for x in nodes:
         if x.get('@type')!='Vehicle': continue
         vin=x.get('vehicleIdentificationNumber');y=int(x.get('vehicleModelDate') or 0);model=x.get('model','')
         if not vin or vin not in cards:continue
-        if not ((model in ('RX','NX') and y>=2023 and x['manufacturer']=='Lexus') or (model in ('RAV4','RAV4 Plug-In Hybrid') and y==2026 and x['manufacturer']=='Toyota')):continue
+        # Both inline and linked JSON-LD can use "RZ 450e" or just "RZ".
+        if x.get('manufacturer')=='Lexus' and re.match(r'^\d{4} Lexus RZ\b',x.get('name',''),re.I):
+            model='RZ'
+        if not ((model in ('RX','NX','RZ') and y>=2023 and x['manufacturer']=='Lexus') or (model in ('RAV4','RAV4 Plug-In Hybrid') and y==2026 and x['manufacturer']=='Toyota')):continue
         path,card=cards[vin]
         trim=x.get('name','').split(model,1)[-1].strip()
-        off=x.get('offers') or {};seller=off.get('seller') or {};add=seller.get('address') or {}
+        off=x.get('offers') or {}
+        if isinstance(off,list):
+            off=by_id.get(off[0].get('@id'),off[0])
+        seller=off.get('seller') or {}
+        seller=by_id.get(seller.get('@id'),seller)
+        add=seller.get('address') or {}
         price=dollars(off.get('price'))
         if not price or price<10000 or 'InStock' not in off.get('availability',''): continue
         city=add.get('addressLocality') or get(r'Located in (.+?)\s*,\s*[A-Z]{2}\s*/',card)
@@ -111,11 +132,17 @@ def parse(s):
         date=get(r'Listed since:\s*(\d\d-\d\d-\d{4})',card)
         if date:date=date[6:]+'-'+date[:5]
         if not trim and not eng.get('engineType'):fuel='Unknown'
+        if model=='RZ':
+            trim=rz.trim_for(y,trim)
+            if not trim:continue
+            fuel,drive,phev='Electric',rz.DRIVE[trim.split()[0]],False
         if model.startswith('RAV4'):model='RAV4';trim=trim + (' Plug-in Hybrid' if phev else '')
         row=dict(vin=vin,year=y,model=model,trim=trim,condition=condition,price=price,miles=(x.get('mileageFromOdometer') or {}).get('value'),seller=seller.get('name'),city=city,state=state,
            zip=add.get('postalCode'),address=add.get('streetAddress'),phone=seller.get('telephone'),url=urljoin(BASE,html.unescape(path)),source='Edmunds',color=x.get('color'),interior=x.get('vehicleInteriorColor'),
            drive=drive,stock=x.get('sku'),features=features(card),images=[image] if vin in image else [],fuel=fuel,phev=phev,hp=(eng.get('enginePower') or {}).get('value'),
            mpg=(x.get('fuelEfficiency') or {}).get('value'),listed=date,msrp=dollars(get(r'MSRP\s*\$([\d,]+)',card)),fees=get(r'(Inc\. dealer fees|Fees not disclosed|No additional fees)',card))
+        if model=='RZ':
+            row.update(rz.wheels(x.get('vehicleConfiguration') or '',row['url']))
         yield {k:v for k,v in row.items() if v is not None}
 def collect(cache,allowed=None):
     rows={}

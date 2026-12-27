@@ -1,6 +1,6 @@
 import {categories} from './opportunities.js'
-export const feeds = ['rx','new','used','other','rz','shortlist']
-export const feedLabels = {rx:'Lexus RX',new:'New RAV4',used:'Used RAV4',other:'Other SUVs',rz:'RZ 350e · 18″',shortlist:'Hybrid shortlist'}
+export const feeds = ['rx','new','used','other','rz','rz-market','shortlist']
+export const feedLabels = {rx:'Lexus RX',new:'New RAV4',used:'Used RAV4',other:'Other SUVs','rz-market':'Lexus RZ',rz:'RZ 350e · 18″',shortlist:'Hybrid shortlist'}
 export const validHttps = url => {try {return new URL(url).protocol==='https:'}catch{return false}}
 const ids = new Set(categories.map(x=>x[0]))
 const DAY=86400000
@@ -13,8 +13,24 @@ export function exactRZ(c) {
   c.drive==='FWD' && c.fuel==='Electric' && c.wheelSize===18 && typeof c.wheelEvidence==='string' &&
   /(?:18[ -]?(?:in|″|")|R18)/i.test(c.wheelEvidence) && !c.audio
 }
+export function marketRZ(c) {
+ if(c?.model!=='RZ'||c.fuel!=='Electric'||!Number.isInteger(c.year)||c.year<2023||c.pickupOnly||typeof c.trim!=='string'||/sold|reserved|unavailable|off market|removed|pending sale|not available|in build/i.test(c.availability||''))return false
+ const variant=c.trim.split(' ')[0]
+ const available=c.year===2023?['450e']:c.year<2026?['300e','450e']:['350e','450e','550e']
+ return available.includes(variant)&&(!c.drive||c.drive===(variant.startsWith('3')?'FWD':'AWD'))
+}
+// Keep documented factory equipment attached when a different feed sees the same VIN.
+// Leave a conflict unresolved until the seller can confirm the wheels.
+export function rzEquipment(a,b) {
+ if(a.model!=='RZ'||b.model!=='RZ'||a.year!==b.year||a.trim.split(' ')[0]!==b.trim.split(' ')[0])return {}
+ const conflict=a.wheelSize&&b.wheelSize&&a.wheelSize!==b.wheelSize
+ const proof=conflict?{}:a.wheelSize&&a.wheelEvidence?a:b
+ return {wheelSize:proof.wheelSize,wheelEvidence:conflict?'Conflicting wheel sizes. Confirm with seller.':proof.wheelEvidence,
+  wheelSource:proof.wheelSource||proof.url,range:proof.range}
+}
 export function normalize(c,feed) {
- if ((c?.model==='RZ'||feed==='rz')&&!exactRZ(c)) return null
+ if(feed==='rz'&&!exactRZ(c))return null
+ if((feed==='rz-market'||c?.model==='RZ')&&!marketRZ(c))return null
  if(!c || !/^[A-HJ-NPR-Z0-9]{17}$/.test(c.vin)||!['RX','NX','RAV4','RZ'].includes(c.model)||!['New','Used','CPO'].includes(c.condition)||!Number.isFinite(c.price)||c.price<=0||!validHttps(c.url)||!Number.isFinite(Date.parse(c.checkedAt))||!Number.isInteger(c.year)) return null
  const opportunities=(Array.isArray(c.opportunities)?c.opportunities:[]).filter(x=>ids.has(x?.id)&&typeof x.detail==='string'&&x.detail.trim()&&!['cpo','aged','drop'].includes(x.id))
  if(c.condition==='CPO'&&['L/Certified','Toyota Gold Certified','Toyota Silver Certified'].includes(c.certification)) opportunities.push({id:'cpo',detail:'Manufacturer certification advertised by seller: '+c.certification})
@@ -43,7 +59,7 @@ export function mergeSnapshots(snapshots) {
    latest.trackerStatus = ['lead','qualified'].includes(other.trackerStatus) ? 'lead' : 'unconfirmed'
   }
   if (sameOffer && latest.url === other.url && !latest.photos.length) latest.photos = other.photos
-  vehicles.set(row.vin, latest)
+  vehicles.set(row.vin, {...latest,...rzEquipment(latest,other)})
  }
  return [...vehicles.values()]
 }
@@ -56,7 +72,7 @@ export function priceRating(c,rows,now=Date.now()) {
  if(c.priceStatus!=='verified')return {label:c.priceStatus==='conditional'?'Price unconfirmed':'Advertised price'}
  const eligible=x=>x.priceStatus==='verified'&&age(x,now)<=2&&!x.risk&&x.historyStatus==='clean'&&x.availability==='Advertised in stock'
  if(!eligible(c))return {label:'Limited evidence'}
- const peers=rows.filter(x=>x.vin!==c.vin&&eligible(x)&&x.model===c.model&&x.year===c.year&&x.trim===c.trim&&x.condition===c.condition&&x.certification===c.certification&&x.fuel===c.fuel&&x.drive===c.drive&&x.audio===c.audio&&(c.condition==='New'||Number.isFinite(c.miles)&&Number.isFinite(x.miles)&&Math.abs(c.miles-x.miles)<=15000))
+ const peers=rows.filter(x=>x.vin!==c.vin&&eligible(x)&&x.model===c.model&&x.year===c.year&&x.trim===c.trim&&x.condition===c.condition&&x.certification===c.certification&&x.fuel===c.fuel&&x.drive===c.drive&&x.audio===c.audio&&(c.model!=='RZ'||c.wheelSize&&c.wheelSize===x.wheelSize)&&(c.condition==='New'||Number.isFinite(c.miles)&&Number.isFinite(x.miles)&&Math.abs(c.miles-x.miles)<=15000))
  if(peers.length<4||new Set(peers.map(x=>x.seller)).size<2)return {label:'Limited comparables'}
  const p=peers.map(x=>x.price).sort((a,b)=>a-b),m=(p[Math.floor(p.length/2)]+p[Math.ceil(p.length/2)-1])/2,d=m-c.price
  return {label:d>=3000&&d/m>=.08?'STEAL':d/m>=.03?'Good deal':d/m<=-.08?'Bad deal':d/m<=-.03?'High price':'Fair price',median:m,savings:d}

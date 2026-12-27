@@ -24,6 +24,7 @@ import cars
 import edmunds
 import history
 import refresh_resellers as resellers
+import rz
 import search
 
 OUTPUT = Path(__file__).resolve().parents[1] / 'data/atlanta.json.gz'
@@ -119,8 +120,10 @@ def reseller_task(name, url):
 
 
 def trader_search():
-    for model in ('toyota/rav4','lexus/nx','lexus/rx'):
-        for year in (['2026'] if 'toyota' in model else ['2026','2025','2024','2023']):
+    models = {'toyota/rav4': (2026,), 'lexus/nx': (2026,2025,2024,2023), 'lexus/rx': (2026,2025,2024,2023)}
+    models.update({'lexus/rz-'+badge: years for badge, years in rz.YEARS.items()})
+    for model, years in models.items():
+        for year in map(str, years):
             yield (model, year, 0), Path('public-'+model.replace('/','')+year+'-0'), (
                 f'https://www.autotrader.com/cars-for-sale/{year}/{model}/atlanta-ga')
 
@@ -169,11 +172,13 @@ def download(workers, detail_count):
         if detail_count:
             # Hold a few slots per model for equipment, certification and history.
             _, _, listings = cars_pages()
-            targets = []
-            for model in ['RAV4','RX','NX']:
+            groups = []
+            for model in ['RAV4','RX','NX','RZ']:
                 group = [c for c in listings if c['model']==model]
                 group.sort(key=lambda c: (not c['phev'], c['price']))
-                targets.extend(group[:(detail_count+2)//3])
+                if group:
+                    groups.append(group)
+            targets = [g[i] for i in range(detail_count) for g in groups if i < len(g)]
             batch('Cars.com VIN pages', [(Path('vin-pages')/r['vin'],r['url'],
                   lambda s,v=r['vin']: v in s and 'basics-entry' in s) for r in targets[:detail_count]])
 
@@ -252,7 +257,7 @@ def read_inventory():
     for row in live:
         row.update(checkedAt=row['observedAt'], sourceAgeDays=0, priceStatus='advertised',
                    availability='Check availability', trackerStatus='unconfirmed')
-        if row.get('audio'):
+        if row.get('audio') and not row.get('audioEvidence'):
             row['audioEvidence'] = f"{row['source']} listing for this VIN names {row['audio']}."
     missing_queries = {
         'Cars.com': len(missing),
@@ -294,7 +299,7 @@ def package(previous, live, coverage):
     count = collections.Counter(r['source'] for r in live)
     old = previous.get('cars', [])
     before = collections.Counter(r['source'] for r in old)
-    if len(live) < max(50, len(old) * .5) or len({r['model'] for r in live}) < 3:
+    if len(live) < max(50, len(old) * .5) or not {'RAV4','NX','RX'}.issubset(r['model'] for r in live):
         raise SystemExit('Coverage too small. Retaining previous snapshot.')
     stamp_now = max(r['observedAt'] for r in live)
     now = history._time(stamp_now)

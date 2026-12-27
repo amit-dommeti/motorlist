@@ -47,7 +47,7 @@ function request(c,x) {
   const best=Math.min(x.price,c.price,other?.price ?? Infinity)
   const ask=x.target && x.target<best ? x.target : best
   const proof=c.model==='RZ'
-    ? 'Please send the VIN window sticker confirming the factory 18-inch wheels, a current odometer photo and the warranty start date.'
+    ? 'Please send the factory wheel size, a current odometer photo, an EV battery health report, charging campaign records and the warranty start date.'
     : c.vin==='JTM7ERAV0TJ051933'
     ? 'Please confirm the factory EJ nine-speaker JBL system with subwoofer shown on the window sticker.'
     : 'Could you send the original window sticker or build sheet for this VIN so I can check for factory '+brand+' audio?'

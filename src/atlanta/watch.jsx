@@ -1,22 +1,27 @@
 "use client"
 import React,{useState} from 'react'
 import {BookmarkPlus, ChevronRight, CircleCheck, TrendingDown, History, ArrowUpRight, Pencil, BadgeCheck, AudioLines, ArrowRight, Car, FileCheck, ShieldCheck, TriangleAlert, Gauge, BatteryCharging, BellRing} from 'lucide-react'
-import {money,name,count,spot,cost} from './market'
+import {money,name,count,spot,cost,cityRange} from './market'
 import evidence from './evidence.json'
 import {nxLuxury} from './presets.js'
 import './watch.css'
 
 const dt=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'})
 export const examples=[
- {id:'rz',label:'RZ 350e · 18-inch wheels',filters:{models:['RZ'],power:['Electric']}},
+ {id:'rz',label:'RZ 350e · 18-inch wheels',filters:{models:['RZ'],power:['Electric'],exactRZ:true}},
  {id:'jbl',label:'RAV4 plug-in with JBL',filters:{models:['RAV4'],audio:['JBL'],power:['Plug-in hybrid']}},
  {id:'ml',label:'Lexus plug-in with Mark Levinson',filters:{models:['NX','RX'],audio:['Mark Levinson'],power:['Plug-in hybrid']}},
 ]
 export const proof=c=>evidence[c.vin]?.level==='sticker'
 export function AudioProof({c}){
- if(c.model==='RZ')return <div className="audProof"><div><BatteryCharging/><b>18-inch wheels · 301 miles EPA</b></div>
- <div>{c.wheelEvidence}</div><div>Both U.S. 350e grades have Lexus 10-speaker audio. Factory Mark Levinson is unavailable.</div>
- <a className="link" target="_blank" rel="noreferrer" href={c.windowStickerLink||c.wheelSource||c.url}>Check equipment <ArrowUpRight size={14}/></a></div>
+ return <>{c.model==='RZ'&&<div className="audProof"><div><BatteryCharging/><b>{c.wheelSize?c.wheelSize+'-inch wheels':'Wheel size unconfirmed'}</b></div>
+ {c.wheelEvidence&&<div>{c.wheelEvidence}</div>}
+ {c.range&&<div><strong>80% to 20% · about {cityRange(c)}</strong> when new, based on the EPA rating for these wheels. Battery condition, speed and weather affect actual range.</div>}
+ <a className="link" target="_blank" rel="noreferrer" href={c.sticker||c.wheelSource||c.url}>Check equipment <ArrowUpRight size={14}/></a></div>}
+ <AudioDetails c={c}/></>
+}
+function AudioDetails({c}){
+ if(c.model==='RZ'&&c.year===2026&&c.trim.startsWith('350e'))return <p>Lexus 10-speaker audio. Factory Mark Levinson is unavailable on this grade.</p>
  const p=evidence[c.vin]
  if(!c.audio)return <p>Premium audio is unconfirmed. Ask for the original window sticker or build sheet before making an offer.</p>
  const title=proof(c)?'Window sticker verified':p?.level==='record'?'VIN option record':c.model==='RAV4'&&c.trim==='Limited'?'Standard equipment':'Listing evidence'
