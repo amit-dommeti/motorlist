@@ -22,7 +22,7 @@ async function market(url) {
  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12500)})
  return decodeInventory(r)
 }
-const localModel=c=>c.model==='RZ'?marketRZ(c):c.model==='RAV4'?c.year===2026:['NX','RX'].includes(c.model)&&(c.year>=2024||c.year===2023&&/\b350h\b/i.test(c.trim))
+const localModel=c=>c.model==='RZ'?marketRZ(c):c.model==='RAV4'?Number.isInteger(c.year)&&c.year>=2026:['NX','RX'].includes(c.model)&&(c.year>=2024||c.year===2023&&/\b350h\b/i.test(c.trim))
 const photos=(imgs=[])=>imgs.filter(s=>validHttps(s)&&!/(stock[_-]?photo|generic-|place[_-]?holder|no[_-]?image|coming[_-]?soon|stock-photos)/i.test(s))
 function tracker(c) {
  if(!localModel(c))return

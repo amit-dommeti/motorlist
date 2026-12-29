@@ -120,7 +120,7 @@ def reseller_task(name, url):
 
 
 def trader_search():
-    models = {'toyota/rav4': (2026,), 'lexus/nx': (2026,2025,2024,2023), 'lexus/rx': (2026,2025,2024,2023)}
+    models = {'toyota/rav4': search.RAV4_YEARS, 'lexus/nx': (2026,2025,2024,2023), 'lexus/rx': (2026,2025,2024,2023)}
     models.update({'lexus/rz-'+badge: years for badge, years in rz.YEARS.items()})
     for model, years in models.items():
         for year in map(str, years):

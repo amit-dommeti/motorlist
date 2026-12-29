@@ -1,5 +1,8 @@
 import subprocess,urllib.parse,concurrent.futures,os,json,sys,re
 import rz
+from datetime import date
+# Include the upcoming model year as dealers list incoming vehicles.
+RAV4_YEARS=range(2026,max(2027,date.today().year+1)+1)
 models=['toyota-rav4','toyota-rav4_plug_in_hybrid','lexus-nx_250','lexus-nx_350','lexus-nx_350h','lexus-nx_450h_plus','lexus-rx_350','lexus-rx_350h','lexus-rx_450h_plus','lexus-rx_500h']
 models.extend('lexus-rz_'+badge for badge in rz.YEARS)
 def get(url,fn):
@@ -9,7 +12,7 @@ def get(url,fn):
  except:return ''
 def page_url(model,page):
  year='2026' if 'toyota' in model else '2023' if model.startswith('lexus-rz_') or model in ('lexus-rx_350h','lexus-nx_350h') else '2024'
- return 'https://www.cars.com/shopping/results/?'+urllib.parse.urlencode({'stock_type':'all','makes[]':model.split('-')[0],'models[]':model,'year_min':year,**({'year_max':year} if year=='2026' else {}),'zip':'30324','maximum_distance':150,'page_size':100,'page':page})
+ return 'https://www.cars.com/shopping/results/?'+urllib.parse.urlencode({'stock_type':'all','makes[]':model.split('-')[0],'models[]':model,'year_min':year,'zip':'30324','maximum_distance':150,'page_size':100,'page':page})
 def grab(args):
  model,page=args
  url=page_url(model,page)

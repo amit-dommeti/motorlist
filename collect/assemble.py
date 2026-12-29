@@ -22,7 +22,9 @@ def norm(a):
   a.update(drive=rz.DRIVE[s.split()[0]],phev=False)
   a.pop('mpg',None)
  elif m=='RAV4':
-  fuel='Plug-in hybrid' if a.get('phev') or 'plug' in str(a.get('trim','')).lower() else 'Hybrid'
+  plug=r'\b(?:plug[ -]?in(?: hybrid)?|phev|prime)\b'
+  fuel='Plug-in hybrid' if a.get('phev') or re.search(plug,str(a.get('trim','')),re.I) else 'Hybrid'
+  s=' '.join(re.sub(plug+r'|\bhybrid\b',' ',s,flags=re.I).split())
   s=s.upper() if s.upper() in ('LE','SE','XSE','XLE') else s
   tier=s
  else:
@@ -68,7 +70,7 @@ def assemble(batches):
   for a in batch:
    if not a.get('price') or not a.get('seller') or not a.get('url','').startswith('https://'):continue
    if a.get('condition') not in ['CPO','Used','New'] or not re.fullmatch('[A-HJ-NPR-Z0-9]{17}',a.get('vin','')):continue
-   if not isinstance(a.get('year'),int) or a['model'] not in ('RX','NX','RAV4','RZ') or (a['model']=='RAV4' and a['year']!=2026) or a['year']<2023:continue
+   if not isinstance(a.get('year'),int) or a['model'] not in ('RX','NX','RAV4','RZ') or (a['model']=='RAV4' and a['year']<2026) or a['year']<2023:continue
    if a['model']=='RZ' and (rz.VIN_YEAR.get(a['year'])!=a['vin'][9] or not rz.trim_for(a['year'], a.get('trim'))):continue
    grouped[a['vin']].append(truth(a))
  inventory=[]

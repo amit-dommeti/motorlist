@@ -1,5 +1,5 @@
 import re,json,sys,os,concurrent.futures
-from search import get
+from search import get,RAV4_YEARS
 from cars import locate
 def listings(item,html=None):
  m,y,page=item
@@ -22,7 +22,7 @@ def listings(item,html=None):
    except Exception:continue
  return results
 if __name__=='__main__':
- work=[('toyota/rav4','2026',0)]
+ work=[('toyota/rav4',str(y),0) for y in RAV4_YEARS]
  with concurrent.futures.ThreadPoolExecutor(4) as pool:r={x['vin']:x for batch in pool.map(listings,work) for x in batch}
  print('Autotrader',len(r))
  json.dump(list(r.values()),open('autotrader.json','w'))

@@ -14,7 +14,7 @@ test('local VINs, real sources and geographic scope survive the inventory merge'
  assert.equal(new Set(rows.map(x=>x.vin)).size,rows.length)
  assert.ok(rows.length>=250)
  assert.ok(rows.every(x=>/^[A-HJ-NPR-Z0-9]{17}$/.test(x.vin)&&x.distance<=150&&x.price>0&&x.links.length&&x.links.every(l=>l.url.startsWith('https://'))))
- assert.ok(rows.every(x=>x.model==='RZ'?marketRZ(x):x.model==='RAV4'?x.year===2026:['RX','NX'].includes(x.model)&&(x.year>=2024||x.year===2023&&/\b350h\b/i.test(x.trim))))
+ assert.ok(rows.every(x=>x.model==='RZ'?marketRZ(x):x.model==='RAV4'?x.year>=2026:['RX','NX'].includes(x.model)&&(x.year>=2024||x.year===2023&&/\b350h\b/i.test(x.trim))))
  assert.ok(rows.every(x=>x.images.every(y=>y.startsWith('https://')&&!/placeholder|stock_photo/i.test(y))))
  assert.ok(grade(rows).filter(x=>x.stale||x.priceStatus==='conditional').every(x=>x.rate>=5))
 })

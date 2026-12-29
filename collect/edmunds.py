@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from urllib.parse import urljoin
 import argparse,collections,html,json,os,re,subprocess,sys,tempfile,time
 import rz
+from search import RAV4_YEARS
 BASE='https://www.edmunds.com/'
 def paths():
     # Edmunds lists the first model year separately from the later RZ family.
@@ -16,7 +17,7 @@ def paths():
         yield f'used-{year}-lexus-rz-atlanta-ga/', 3
     for model in ['lexus-rx','lexus-nx','toyota-rav4-plug-in-hybrid','toyota-rav4']:
         yield f'new-{model}-for-sale-atlanta-ga/', 6 if model.startswith('lexus') else 4
-        for year in ([2026,2025,2024,2023] if model.startswith('lexus') else [2026]):
+        for year in ([2026,2025,2024,2023] if model.startswith('lexus') else RAV4_YEARS):
             yield f'used-{year}-{model}-atlanta-ga/', 2 if year!=2026 else 3
     for model in ['lexus-rx','lexus-nx']:
         yield f'used-{model}-atlanta-ga/', 6
@@ -108,7 +109,7 @@ def parse(s):
         # Both inline and linked JSON-LD can use "RZ 450e" or just "RZ".
         if x.get('manufacturer')=='Lexus' and re.match(r'^\d{4} Lexus RZ\b',x.get('name',''),re.I):
             model='RZ'
-        if not ((model in ('RX','NX','RZ') and y>=2023 and x['manufacturer']=='Lexus') or (model in ('RAV4','RAV4 Plug-In Hybrid') and y==2026 and x['manufacturer']=='Toyota')):continue
+        if not ((model in ('RX','NX','RZ') and y>=2023 and x['manufacturer']=='Lexus') or (model in ('RAV4','RAV4 Plug-In Hybrid') and y>=2026 and x['manufacturer']=='Toyota')):continue
         path,card=cards[vin]
         trim=x.get('name','').split(model,1)[-1].strip()
         off=x.get('offers') or {}

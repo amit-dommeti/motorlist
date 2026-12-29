@@ -1,6 +1,6 @@
 "use client"
 import React,{useState as state,useEffect as effect,useMemo as memo,useRef as ref} from 'react'
-import {watchList,watchEligible,nxLuxury,installNxLuxury,nxOptions,hasOption} from './presets.js'
+import {watchList,watchEligible,ravPlug,nxLuxury,installNxLuxury,nxOptions,hasOption} from './presets.js'
 import {getInventory} from './inventory.js'
 import {categories} from '../opportunities.js'
 import CostLab from './CostLab'
@@ -179,7 +179,12 @@ export default function Market(){
  setWatches(migrated);persist('watches',migrated);persist('range-added',true);mark(storage('baseline',null));setSaved(storage('saved',legacy('saved')));setComp(storage('compare',legacy('compare')));loadStock()
  const u=new URLSearchParams(location.search)
  if(u.get('fuel')==='phev'||u.get('audio')||u.get('deal')==='steal')setF({...defaults,power:u.get('fuel')==='phev'?['Plug-in hybrid']:[],audio:u.get('audio')==='jbl'?['JBL']:u.get('audio')==='ml'?['Mark Levinson']:[],rating:u.get('deal')==='steal'?[0]:[]})
- if(u.get('watch')===nxLuxury.id){setF({...defaults,...nxLuxury.filters});setSort('Lowest price')}
+ const preset=[nxLuxury,ravPlug].find(w=>w.id===u.get('watch'))
+ if(preset){
+  const filters={...defaults,...preset.filters}
+  if(preset===ravPlug&&u.get('audio')==='all')filters.audio=[]
+  setF(filters);setSort('Lowest price')
+ }
  if(u.get('model')==='rz'){
   const year=Number(u.get('year'))
   setF(f=>({...f,models:['RZ'],years:Number.isInteger(year)&&year>=2023?[year]:[]}))
@@ -223,7 +228,7 @@ export default function Market(){
  if(key==='steals')filters.rating=[0]
  if(['drops','proof','arrivals'].includes(key))filters[key]=true
  if(key==='watch'&&w?.id==='rz')history.replaceState(null,'',location.pathname+'?watch=rz')
- if(key==='watch'&&w?.id===nxLuxury.id)history.replaceState(null,'',location.pathname+'?watch='+nxLuxury.id)
+ if(key==='watch'&&[nxLuxury.id,ravPlug.id].includes(w?.id))history.replaceState(null,'',location.pathname+'?watch='+w.id)
  setF(filters);setSort(key==='drops'?'Largest price drop':key==='target'||key==='watch'?'Lowest price':'Recommended')
  }
  const filters=Object.entries(f).filter(([k,v])=>Array.isArray(v)?v.length:v!==defaults[k])

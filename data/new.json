@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T05:15:39+00:00",
+  "updatedAt": "2026-12-29T15:56:06+00:00",
   "listings": [
     {
       "vin": "JTM7ERAV7TJ015379",
@@ -131,6 +131,90 @@
         }
       ],
       "notes": "In transit on indexed dealer page. Dealer disclosure includes $699 documentation fee and excludes dealer accessories. Recheck availability and pricing."
+    },
+    {
+      "vin": "JTM7ERAV0TJ056940",
+      "stock": "J056940",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XSE",
+      "condition": "New",
+      "price": 53724,
+      "miles": null,
+      "color": "Storm Cloud with Midnight Black Metallic roof",
+      "url": "https://www.atlantatoyota.com/new/Toyota/2026-Toyota-RAV4-Plug-in-Hybrid-near-atlanta-ga-807b1101ac1824185b86c0fdbba6e38f.htm",
+      "fuel": "Plug-in hybrid",
+      "drive": "AWD",
+      "checkedAt": "2026-12-29T15:56:06+00:00",
+      "sourceAgeDays": 0,
+      "geo": "ZIP centroid",
+      "state": "GA",
+      "photos": [],
+      "opportunities": [],
+      "priceHistory": [
+        {
+          "date": "2026-12-29T15:56:06+00:00",
+          "price": 53724
+        }
+      ],
+      "seller": "Atlanta Toyota",
+      "address": "2345 Pleasant Hill Rd",
+      "city": "Duluth",
+      "zip": "30096",
+      "lat": 33.984534,
+      "lng": -84.152915,
+      "priceStatus": "advertised",
+      "availability": "Advertised · confirm arrival",
+      "audio": "JBL",
+      "audioEvidence": "Atlanta Toyota lists the $620 JBL Premium Audio option with nine speakers and a subwoofer for this VIN.",
+      "features": [
+        "JBL Premium Audio",
+        "Front and rear parking assist with automatic braking"
+      ],
+      "trackerStatus": "lead",
+      "notes": "Includes $595 for Xpel ceramic tint and $1,094 in dealer fees. Tax and government fees are extra. Confirm arrival and availability with the dealer."
+    },
+    {
+      "vin": "JTM7ERAV1TJ057126",
+      "stock": "J057126",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XSE",
+      "condition": "New",
+      "price": 55094,
+      "miles": null,
+      "color": "Midnight Black Metallic",
+      "url": "https://www.atlantatoyota.com/new/Toyota/2026-Toyota-RAV4-Plug-in-Hybrid-near-atlanta-ga-807b0b2aac1813728f5eb88ac54fa6e5.htm",
+      "fuel": "Plug-in hybrid",
+      "drive": "AWD",
+      "checkedAt": "2026-12-29T15:56:06+00:00",
+      "sourceAgeDays": 0,
+      "geo": "ZIP centroid",
+      "state": "GA",
+      "photos": [],
+      "opportunities": [],
+      "priceHistory": [
+        {
+          "date": "2026-12-29T15:56:06+00:00",
+          "price": 55094
+        }
+      ],
+      "seller": "Atlanta Toyota",
+      "address": "2345 Pleasant Hill Rd",
+      "city": "Duluth",
+      "zip": "30096",
+      "lat": 33.984534,
+      "lng": -84.152915,
+      "priceStatus": "advertised",
+      "availability": "Advertised · confirm arrival",
+      "audio": "JBL",
+      "audioEvidence": "Atlanta Toyota lists the $620 JBL Premium Audio option with nine speakers and a subwoofer for this VIN.",
+      "features": [
+        "JBL Premium Audio",
+        "Front and rear parking assist with automatic braking"
+      ],
+      "trackerStatus": "lead",
+      "notes": "Includes $595 for Xpel ceramic tint and $1,094 in dealer fees. Tax and government fees are extra. Confirm arrival and availability with the dealer."
     }
   ]
 }

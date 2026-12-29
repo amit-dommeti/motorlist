@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {shortlist,watchEligible,watchList} from '../src/atlanta/presets.js'
+import {shortlist,watchEligible,watchList,ravPlug} from '../src/atlanta/presets.js'
 import {combine} from '../src/atlanta/inventory.js'
 test('six distinct exact searches, one-time migration and private target import',()=>{
  const old={id:'rz',target:20000}
@@ -10,8 +10,7 @@ test('six distinct exact searches, one-time migration and private target import'
  assert.equal(watchList(rows,false).length,7)
  assert.deepEqual(watchList(rows.slice(1),true,'#targets=12345-12345-12345-12345-12345-12345'),rows.slice(1))
  assert.deepEqual(watchList([],false,'#targets=10000-999'),shortlist)
- assert.deepEqual(shortlist[0].filters.years,[2024,2025])
- assert.deepEqual(shortlist.map(w=>w.filters.years[0]),[2024,2023,2023,2026,2024,2026])
+ assert.deepEqual(shortlist.map(w=>w.filters.years),[[2024,2025],[2023],[2023],[2026],[2024],[]])
  assert.ok(shortlist.every(w=>w.filters.safe&&w.filters.audio.length===1&&w.filters.trim))
 })
 test('separate uncertain audio and reject stale, sold and conditional offers',()=>{
@@ -55,4 +54,27 @@ test('the NX needs four distinct options and ignores generic sensors or moonroof
  assert.ok(!hasOption({features:['Panoramic View Monitor']},'Panoramic roof'))
  assert.ok(!passes({...c,availability:'Off market'}))
  assert.ok(!passes({...c,stale:true}))
+})
+
+test('RAV4 plug-in XSE admits later years without changing saved limits or other watches',()=>{
+ const {filters}=ravPlug
+ assert.deepEqual(filters.models,['RAV4'])
+ assert.deepEqual(filters.power,['Plug-in hybrid'])
+ assert.deepEqual(filters.drive,['AWD'])
+ assert.deepEqual(filters.audio,['JBL'])
+ assert.equal(filters.trim,'XSE')
+ assert.equal(filters.radius,'150')
+ const old={id:'rav-plug',label:'2026 RAV4 XSE plug-in · JBL',filters:{...filters,years:[2026]}}
+ const custom={...old,label:'Weekend',target:35000,filters:{...old.filters,radius:'95'}}
+ assert.deepEqual(watchList([old],true),[ravPlug])
+ const saved=watchList([custom,shortlist[3]],true)
+ assert.deepEqual(saved,[{...custom,filters:{...custom.filters,years:[]}},shortlist[3]])
+ assert.deepEqual(watchList(saved,true),saved)
+ assert.equal(watchList([old],false).filter(w=>w.id===old.id).length,1)
+ assert.deepEqual(watchList([],true),[])
+})
+test('regional RAV4 inventory starts at the redesign and has no fixed upper bound',()=>{
+ const car={model:'RAV4',trim:'XSE',fuel:'Plug-in hybrid',links:[],url:'https://example.org',lat:33.9,lng:-84.4,price:1}
+ const cars=[2025,2026,2027,2028,null].map((year,vin)=>({...car,vin,year}))
+ assert.deepEqual(combine({cars},[]).cars.map(c=>c.year),[2026,2027,2028])
 })
