@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-21T14:00:00Z",
+  "updatedAt": "2026-12-29T15:56:06+00:00",
   "listings": [
     {
       "vin": "JTM7ERAV7TJ009470",
@@ -102,6 +102,48 @@
       "certification": "Toyota Gold Certified",
       "notes": "Dated price and optional package; JBL not documented.",
       "trackerStatus": "unconfirmed"
+    },
+    {
+      "vin": "JTM7ERAV9TJ037268",
+      "stock": "262850A",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XSE",
+      "condition": "Used",
+      "price": 49385,
+      "miles": 8156,
+      "color": "Meteor",
+      "url": "https://www.cherokeecountytoyota.com/used-Canton-2026-Toyota-RAV4%2BPlug%2BIn%2BHybrid-XSE-JTM7ERAV9TJ037268",
+      "fuel": "Plug-in hybrid",
+      "drive": "AWD",
+      "checkedAt": "2026-12-29T15:56:06+00:00",
+      "sourceAgeDays": 0,
+      "geo": "ZIP centroid",
+      "state": "GA",
+      "photos": [],
+      "opportunities": [],
+      "priceHistory": [
+        {
+          "date": "2026-12-29T15:56:06+00:00",
+          "price": 49385
+        }
+      ],
+      "seller": "Cherokee County Toyota",
+      "address": "301 Liberty Blvd",
+      "city": "Canton",
+      "zip": "30114",
+      "lat": 34.250547,
+      "lng": -84.49093,
+      "priceStatus": "conditional",
+      "availability": "Advertised · confirm availability",
+      "audio": null,
+      "features": [
+        "Weather Package",
+        "Heated steering wheel",
+        "Power moonroof"
+      ],
+      "trackerStatus": "unconfirmed",
+      "notes": "Internet price depends on manufacturer financing and rebates. The dealer states no dealer fees and lists six speakers. Factory JBL is unconfirmed."
     }
   ]
 }
