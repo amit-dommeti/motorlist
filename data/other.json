@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T11:42:46Z",
+  "updatedAt": "2026-12-30T12:36:28Z",
   "listings": [
     {
       "vin": "2T2AGCEZ9TC105358",
@@ -16,7 +16,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-NX-350-5e4ecb5dac185292810002d9e26c06ec.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -92,7 +92,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2026-LEXUS-NX-350-7ef74b63ac180f71a84243dfffd28ac0.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -154,7 +154,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-NX-350-5e4ec2baac18027767d8c2630b1da79b.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -247,7 +247,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-NX-350-5e4eca32ac182632e7c2077b29e1d4a4.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -324,9 +324,9 @@
       "fuel": "Plug-in hybrid",
       "drive": "AWD",
       "checkedAt": "2026-12-21T16:05:44Z",
-      "sourceAgeDays": 7,
+      "sourceAgeDays": 9,
       "priceStatus": "advertised",
-      "availability": "Check with seller",
+      "availability": "Availability unconfirmed",
       "audio": null,
       "audioEvidence": "",
       "photos": [
@@ -363,7 +363,8 @@
       "lat": 33.890102,
       "lng": -84.278222,
       "zip": "30341",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2KGCEZ6TC137320",
@@ -380,9 +381,9 @@
       "fuel": "Gas",
       "drive": "AWD",
       "checkedAt": "2026-11-22T12:00:00Z",
-      "sourceAgeDays": 30,
+      "sourceAgeDays": 38,
       "priceStatus": "advertised",
-      "availability": "Check with seller",
+      "availability": "Availability unconfirmed",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
@@ -404,7 +405,8 @@
       "lat": 33.984534,
       "lng": -84.152915,
       "zip": "30096",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2GDCAZ5SC025515",
@@ -420,7 +422,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-NX-250-652995f1ac180d667356789dcb9d3d44.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -467,7 +469,7 @@
       "trackerStatus": "unconfirmed",
       "historyStatus": "flagged",
       "risk": true,
-      "riskReason": "CARFAX reports minor damage on 07/05/2025.",
+      "riskReason": "Damage reported by CARFAX",
       "historySource": "https://www.carfax.com/vehiclehistory/ar20/l8G1ML7wfcMerXWTi30LawEcNssW0RQJ9mo_07tSFVyhoyuSCgosu9tnlCCtK-B4MCkzsVglAv2X3HL4TpAlO6znjpxzST1SA_A"
     },
     {
@@ -485,9 +487,9 @@
       "fuel": "Gas",
       "drive": "AWD",
       "checkedAt": "2026-12-08T12:00:00Z",
-      "sourceAgeDays": 14,
+      "sourceAgeDays": 22,
       "priceStatus": "advertised",
-      "availability": "Check with seller",
+      "availability": "Availability unconfirmed",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
@@ -509,7 +511,8 @@
       "lat": 33.984534,
       "lng": -84.152915,
       "zip": "30096",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T2GGCEZ9SC061175",
@@ -525,7 +528,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-NX-350-6529942aac18127d8549846deb74cb14.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -597,9 +600,9 @@
       "fuel": "Plug-in hybrid",
       "drive": "AWD",
       "checkedAt": "2026-12-23T04:05:28Z",
-      "sourceAgeDays": 0,
+      "sourceAgeDays": 7,
       "priceStatus": "advertised",
-      "availability": "Check with seller",
+      "availability": "Availability unconfirmed",
       "audio": "Mark Levinson",
       "audioEvidence": "Lexus Gwinnett lists the 17-speaker Mark Levinson Premium Surround Sound option in this VIN’s equipment description.",
       "photos": [],
@@ -633,7 +636,8 @@
       "geo": "ZIP center",
       "stock": "S2070773",
       "color": "Cloudburst Gray",
-      "interior": "Palomino"
+      "interior": "Palomino",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "2T36DRBV5TC036473",
@@ -650,7 +654,7 @@
       "lng": -83.680078,
       "geo": "ZIP center",
       "url": "https://www.butlertoyota.com/inventory/new-2026-toyota-rav4-le-fwd-hybrid-fwd-2t36drbv5tc036473/",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -690,7 +694,7 @@
       "lng": -83.680078,
       "geo": "ZIP center",
       "url": "https://www.butlertoyota.com/inventory/new-2026-toyota-rav4-le-all-wheel-drive-sport-utility-4t36crav0tu030440/",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -726,7 +730,7 @@
       "url": "https://www.worldtoyota.com/inventory/used-2025-toyota-rav4-xle-fwd-fwd-2t3w1rfv4sc325894/",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -787,7 +791,7 @@
       "url": "https://www.worldtoyota.com/inventory/certified-used-2025-toyota-rav4-xle-awd-awd-2t3p1rfv5sc515014/",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -843,59 +847,6 @@
       }
     },
     {
-      "vin": "2T3P1RFV9SW548449",
-      "year": 2025,
-      "model": "RAV4",
-      "trim": "XLE",
-      "condition": "Used",
-      "price": 30497,
-      "miles": 43994,
-      "seller": "World Toyota",
-      "city": "Atlanta",
-      "state": "GA",
-      "url": "https://www.worldtoyota.com/inventory/certified-used-2025-toyota-rav4-xle-awd-awd-2t3p1rfv9sw548449/",
-      "fuel": "Gas",
-      "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
-      "sourceAgeDays": 0,
-      "priceStatus": "advertised",
-      "availability": "Check with seller",
-      "audio": null,
-      "audioEvidence": "",
-      "photos": [
-        "https://vehicle-images.carscommerce.inc/365e-110007412/2T3P1RFV9SW548449/eb535af79e5031ccaaeca3e09ca78a5c.jpg",
-        "https://vehicle-images.carscommerce.inc/ee5c-110007412/2T3P1RFV9SW548449/4baf30108fcfdca75e20785b709205f6.jpg",
-        "https://vehicle-images.carscommerce.inc/c19e-110007412/2T3P1RFV9SW548449/c7b3ec102387d2c3e74e5e93059e0a72.jpg"
-      ],
-      "features": [
-        "Adaptive cruise control",
-        "Blind spot monitoring"
-      ],
-      "opportunities": [
-        {
-          "id": "drop",
-          "detail": "The dealer lowered the advertised total from $30,500 on December 26 to $30,497 on December 27."
-        }
-      ],
-      "priceHistory": [
-        {
-          "date": "2026-12-21T12:00:00Z",
-          "price": 30500
-        },
-        {
-          "date": "2026-12-27T13:03:53Z",
-          "price": 30497
-        }
-      ],
-      "notes": "Advertised sale price includes the dealer's $999 documentation fee and $198 electronic filing fee. Taxes, title and registration are extra; offers expire daily.",
-      "lat": 33.890102,
-      "lng": -84.278222,
-      "zip": "30341",
-      "geo": "ZIP center",
-      "trackerStatus": "unconfirmed",
-      "color": "Midnight Black Metallic"
-    },
-    {
       "vin": "JTMRWRFV6SJ070497",
       "year": 2025,
       "model": "RAV4",
@@ -909,7 +860,7 @@
       "url": "https://www.worldtoyota.com/inventory/certified-used-2025-toyota-rav4-hybrid-xle-awd-awd-jtmrwrfv6sj070497/",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -978,7 +929,7 @@
       "url": "https://www.worldtoyota.com/inventory/certified-used-2024-toyota-rav4-xle-awd-awd-2t3p1rfv5rc431754/",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1047,7 +998,7 @@
       "url": "https://www.worldtoyota.com/inventory/used-2024-toyota-rav4-prime-se-awd-sport-utility-jtmab3fv0rd179178/",
       "fuel": "Plug-in hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1121,7 +1072,7 @@
       "url": "https://www.worldtoyota.com/inventory/used-2022-toyota-rav4-xle-fwd-fwd-2t3w1rfv6nw201905/",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1182,7 +1133,7 @@
       "lng": -84.278222,
       "geo": "ZIP center",
       "url": "https://www.hennessyauto.com/new/Lexus/2027-Lexus-RX-450h-Plus-38db5912ac183410e003442aec71c8a9.htm",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "In transit",
@@ -1226,9 +1177,9 @@
       "fuel": "Gas",
       "drive": "FWD",
       "checkedAt": "2026-12-15T12:00:00Z",
-      "sourceAgeDays": 7,
+      "sourceAgeDays": 15,
       "priceStatus": "advertised",
-      "availability": "Check with seller",
+      "availability": "Availability unconfirmed",
       "audio": null,
       "audioEvidence": "",
       "photos": [],
@@ -1250,7 +1201,8 @@
       "lat": 33.890102,
       "lng": -84.278222,
       "zip": "30341",
-      "geo": "ZIP center"
+      "geo": "ZIP center",
+      "trackerStatus": "unconfirmed"
     },
     {
       "vin": "JTJCHMAA3T2037487",
@@ -1270,7 +1222,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-RX-350-5e4e684aac1810eecf57f4d352c328e0.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1342,7 +1294,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-RX-350h-288a9f69ac1845c87a6d655260edde3b.htm",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1417,7 +1369,7 @@
       "url": "https://www.lexusatlanta.com/certified/Lexus/2026-Lexus-RX-500h-12c30edfac18071e7af4b67b3d71935c.htm",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1491,7 +1443,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-RX-350-f5da1693ac184e9cc585269cb2ca713e.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1537,7 +1489,7 @@
       "zip": "30096",
       "geo": "ZIP center",
       "trackerStatus": "unconfirmed",
-      "historyStatus": "unknown",
+      "historyStatus": "flagged",
       "risk": true,
       "historySource": "https://www.carfax.com/vehiclehistory/ar20/K7kT3YxyUbnTSfdeteAXrLk5ZS5bejs_X4iNWMBVCssW-paPSai44cLunJ0_z-0ZAfe1QGegwXTcSNKK2obozoU3W57pI6NC0cM",
       "riskReason": "CARFAX reports an open recall. Confirm the repair with Lexus.",
@@ -1557,7 +1509,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-RX-350-6f8391afac18127d8549846d8f25b667.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1628,7 +1580,7 @@
       "color": "White",
       "source": "Dealer",
       "url": "https://www.driveadream.com/inventory/used-2024-lexus-rx-rx-350h-premium-w-convenience-package-2t2bbmca0rc040382-in-marietta-ga",
-      "checkedAt": "2026-12-29T12:59:01Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "availability": "Check availability",
       "price": 44898,
@@ -1692,7 +1644,7 @@
       "url": "https://www.lexusgwinnett.com/used/Lexus/2024-Lexus-RX-350-613e4aa2ac185ed4d52f455ceb250afd.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1757,7 +1709,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350-7ef740edac185053f293a01e18c1d6cd.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1788,17 +1740,11 @@
       "geo": "ZIP center",
       "trackerStatus": "unconfirmed",
       "color": "Caviar",
-      "historyStatus": "clean",
-      "historySource": "https://www.carfax.com/vehiclehistory/ar20/C3Hh_5njTf0auf4eUu-6vy-NauJVPYZLS63o_McrLJw1gatXRJeZvhpWq2eZ23sVn87rkpQcg59uraTly-1FxnjJcgk8diP7EfM",
-      "historyEvidence": {
-        "vin": "2T2BAMBA4RC051275",
-        "provider": "CARFAX",
-        "url": "https://www.carfax.com/vehiclehistory/ar20/C3Hh_5njTf0auf4eUu-6vy-NauJVPYZLS63o_McrLJw1gatXRJeZvhpWq2eZ23sVn87rkpQcg59uraTly-1FxnjJcgk8diP7EfM",
-        "checkedAt": "2026-12-30T11:33:42Z",
-        "cleanTitle": true,
-        "noAccidents": true,
-        "noDamage": true
-      }
+      "historyStatus": "flagged",
+      "historySource": "https://www.cars.com/vehicledetail/5fce8dc8-1012-4407-a4ff-c4051ef246a3/",
+      "recalls": "Open recalls reported",
+      "risk": true,
+      "riskReason": "AutoCheck reports an open recall. Confirm repair status."
     },
     {
       "vin": "2T2BAMBA0RC044940",
@@ -1814,7 +1760,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2024-LEXUS-RX-350-0f9a97bcac183dfbac663ed26d976014.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1879,9 +1825,9 @@
       "fuel": "Gas",
       "drive": "FWD",
       "checkedAt": "2026-12-29T12:59:01Z",
-      "sourceAgeDays": 0,
+      "sourceAgeDays": 1,
       "priceStatus": "advertised",
-      "availability": "Check with seller",
+      "availability": "Availability unconfirmed",
       "audio": null,
       "audioEvidence": "",
       "photos": [
@@ -1934,7 +1880,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350-6f838eddac185ed4d52f455c32f183bb.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1990,7 +1936,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350h-eeb74be1ac185e6998a548711729abf9.htm",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2065,7 +2011,7 @@
       "fuel": "Gas",
       "drive": "FWD",
       "notes": "Cars.com itemizes $39,500 plus $799 documentation and $99 filing before government charges. The dealer shows $40,500 retail value excluding documentation fees. Confirm total and optional GPS. Edmunds reports prior lease use and a lemon flag. Cars.com reports a clean title. Buyback status and repairs remain unverified.",
-      "checkedAt": "2026-12-29T12:59:01Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "availability": "Check with seller",
       "trackerStatus": "unconfirmed",
@@ -2086,7 +2032,7 @@
       "miles": 15364,
       "color": "Caviar",
       "risk": true,
-      "riskReason": "Edmunds reports a lemon history. Title records conflict",
+      "riskReason": "Lemon reported",
       "historyStatus": "flagged",
       "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/2T2BAMBA8RC051151/?radius=25",
       "features": [
@@ -2126,7 +2072,7 @@
       "fuel": "Gas",
       "drive": "FWD",
       "notes": "Advertised total includes dealer charges above MSRP with delivery. State charges and any financing fees are separate. Offers expire daily.",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "availability": "Check with seller",
       "trackerStatus": "unconfirmed",
@@ -2172,7 +2118,7 @@
       "fuel": "Hybrid",
       "drive": "AWD",
       "notes": "Dealer shows $1,716 savings from $47,601 TSRP. Dealer's final price includes $799 documentation, $99 electronic filing and installed accessories. Tax, title, registration and government fees are extra. Dealer states that financing or a trade-in is optional.",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "availability": "Check with seller",
       "trackerStatus": "unconfirmed",
@@ -2210,7 +2156,7 @@
       "url": "https://www.worldtoyota.com/inventory/used-2025-toyota-rav4-hybrid-xle-premium-awd-awd-jtmb6rfv1sj077990/",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2276,7 +2222,7 @@
       "fuel": "Plug-in hybrid",
       "trim": "XSE",
       "miles": null,
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "priceStatus": "conditional",
       "sourceAgeDays": 0,
       "availability": "In transit",
@@ -2321,7 +2267,7 @@
       "fuel": "Plug-in hybrid",
       "trim": "XSE",
       "miles": null,
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "priceStatus": "conditional",
       "sourceAgeDays": 0,
       "availability": "In transit",
@@ -2360,11 +2306,15 @@
       "condition": "CPO",
       "certification": "L/Certified",
       "miles": 21295,
-      "price": 43402,
+      "price": 43097,
       "priceHistory": [
         {
           "date": "2026-12-27T13:03:53Z",
           "price": 43402
+        },
+        {
+          "date": "2026-12-30T12:36:28Z",
+          "price": 43097
         }
       ],
       "color": "Redline",
@@ -2375,7 +2325,7 @@
       "lat": 33.864604,
       "lng": -84.556181,
       "geo": "ZIP center",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2395,9 +2345,13 @@
         {
           "id": "cpo",
           "detail": "Nalley identifies this VIN as Lexus certified. Confirm coverage dates."
+        },
+        {
+          "id": "drop",
+          "detail": "Advertised total fell from $43,402 on 2026-12-27 to $43,097 on 2026-12-30."
         }
       ],
-      "notes": "Dealer specifies base grade with ten speakers. The $42,304 internet price plus $1,098 for dealer and title services totals $43,402 before government charges. Cars.com shows $43,097 and reports non-personal use. Confirm the current price with the dealer.",
+      "notes": "Base grade with ten speakers. The dealer and Cars.com both show $43,097, including $1,098 for dealer and title services on top of $41,999. Government charges are extra. Cars.com reports non-personal use.",
       "url": "https://www.nalleylexussmyrna.com/certified/Lexus/2024-Lexus-NX-350h-ad5f91e0ac180a2076b815d12ee22fa6.htm",
       "historyStatus": "clean",
       "historySource": "https://www.cars.com/vehicledetail/260280bf-18d7-4cd2-9134-847457bcb12a/",
@@ -2439,12 +2393,12 @@
       "fuel": "Plug-in hybrid",
       "source": "Dealer",
       "url": "https://www.hyundaimontgomery.com/inventory/used-2026-toyota-rav4-plug-in-hybrid-xse-awd-4d-sport-utility-jtm7eravxtj010452/",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
       "trackerStatus": "unconfirmed",
-      "historyStatus": "unknown",
+      "historyStatus": "flagged",
       "photos": [
         "https://vehicle-images.carscommerce.inc/5fb9-110010270/JTM7ERAVXTJ010452/4c00425c76607f09fc9caadc38ecb287.jpg",
         "https://vehicle-images.carscommerce.inc/55dc-110010270/JTM7ERAVXTJ010452/794471bdcd67ef57a15249b96b0e2bfb.jpg",
@@ -2532,7 +2486,7 @@
       "fuel": "Plug-in hybrid",
       "source": "Dealer",
       "url": "https://www.toyotaknoxville.com/auto/new-2026-toyota-rav4plug-inhybrid/127342642/",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "In transit",
@@ -2554,7 +2508,7 @@
       "audio": "JBL",
       "audioEvidence": "The dealer lists JBL Premium Audio with nine speakers including a subwoofer.",
       "msrp": 50734,
-      "notes": "Toyota Knoxville flags possible transit with estimated arrival January 8, 2027. Confirm arrival and availability. The advertised price includes an $898 processing fee above $50,734 TSRP. Government charges are extra. Discounts may require in-stock inventory.",
+      "notes": "Toyota Knoxville flags possible transit with estimated arrival January 6, 2027. Confirm arrival and availability. The advertised price includes an $898 processing fee above $50,734 TSRP. Government charges are extra. Discounts may require in-stock inventory.",
       "priceHistory": [
         {
           "date": "2026-12-28T12:23:15Z",
@@ -2583,7 +2537,7 @@
       "fuel": "Plug-in hybrid",
       "source": "Dealer",
       "url": "https://www.toyotaknoxville.com/auto/new-2026-toyota-rav4plug-inhybrid/127170303/",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "In transit",
@@ -2634,7 +2588,7 @@
       "fuel": "Hybrid",
       "source": "Dealer",
       "url": "https://www.lexusatlanta.com/new/LEXUS/2026-LEXUS-NX-350h-19e6ebf5ac1826dfae6692d98042260f.htm",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
@@ -2658,17 +2612,10 @@
           "detail": "The dealer advertises 4.99% APR for 60 months on select Lexus models. Confirm eligibility, expiration and VIN applicability."
         }
       ],
-      "links": [
-        {
-          "url": "https://www.cars.com/vehicledetail/2a88c6ff-24b3-45a8-8031-1d04d3d9590b/",
-          "price": 61286,
-          "label": "Cars.com"
-        }
-      ],
       "audio": "Mark Levinson",
       "audioEvidence": "The VIN listing names Mark Levinson 17-speaker PurePlay Surround Sound.",
       "msrp": 60258,
-      "notes": "Lexus of Atlanta lists a $61,681 total, $1,423 above MSRP with delivery. Cars.com shows $61,286 and 5 miles. Confirm the $395 difference and incentive terms. Government charges and any financing fees are separate. Dealer options include Panorama Glass Roof, Panoramic View Monitor and Advanced Park with Remote Park.",
+      "notes": "Lexus of Atlanta still advertises $61,681, including $1,423 above the $60,258 MSRP with delivery. Government and financing charges are extra. Cars.com withdrew its listing. Confirm availability and the previously listed 5 miles. Dealer options include Panorama Glass Roof, Panoramic View Monitor and Advanced Park with Remote Park.",
       "priceHistory": [
         {
           "date": "2026-12-28T12:23:15Z",
@@ -2695,9 +2642,9 @@
       "distance": 11.2,
       "drive": "AWD",
       "fuel": "Hybrid",
-      "source": "Cars.com",
-      "url": "https://www.cars.com/vehicledetail/b0ff7988-25a1-4c21-b299-0163deb899d9/",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2HKCEZ0TC073302",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2741,7 +2688,14 @@
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
-      }
+      },
+      "links": [
+        {
+          "url": "https://www.cars.com/vehicledetail/b0ff7988-25a1-4c21-b299-0163deb899d9/",
+          "price": 55746,
+          "label": "Cars.com"
+        }
+      ]
     },
     {
       "year": 2027,
@@ -2756,7 +2710,7 @@
       "geo": "ZIP center",
       "distance": 7,
       "msrp": 69943,
-      "checkedAt": "2026-12-29T12:59:01Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "trackerStatus": "unconfirmed",
@@ -2772,7 +2726,7 @@
       "price": 71366,
       "drive": "AWD",
       "fuel": "Plug-in hybrid",
-      "url": "https://www.lexusatlanta.com/new/Lexus/2027-Lexus-RX-450h-Plus-3d321488ac1818ab06a348dbdde11c5e.htm",
+      "url": "https://www.lexusatlanta.com/new/LEXUS/2027-LEXUS-RX-450h-Plus-3d321488ac1818ab06a348dbdde11c5e.htm",
       "source": "Dealer",
       "color": "Cloudburst Gray",
       "photos": [],
@@ -2811,7 +2765,7 @@
       "lat": 34.753078,
       "lng": -86.628643,
       "distance": 144.2,
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2867,7 +2821,7 @@
       "geo": "ZIP center",
       "url": "https://www.axautosga.com/inventory/2024-lexus-rx-350-premium-2T2BAMCA9RC079846",
       "source": "Dealer",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2906,7 +2860,7 @@
         }
       ],
       "risk": true,
-      "riskReason": "CARFAX reports theft recovery, rear damage, a total loss, salvage and a Georgia rebuilt title.",
+      "riskReason": "Rebuilt title · theft recovery and total loss",
       "historySource": "https://www.carfax.com/VehicleHistory/p/Report.cfx?partner=DVW_1&vin=2T2BAMCA9RC079846"
     },
     {
@@ -2929,7 +2883,7 @@
       "geo": "ZIP center",
       "url": "https://www.cars.com/vehicledetail/7b93a5a7-5375-4e33-8ca2-d311bc6e3f60/",
       "source": "Cars.com",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
@@ -2966,7 +2920,7 @@
         }
       ],
       "risk": true,
-      "riskReason": "AutoCheck reports one accident and frame damage.",
+      "riskReason": "Accident and frame damage reported",
       "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/JTJCHMAA5R2014916/?radius=100"
     },
     {
@@ -2989,7 +2943,7 @@
       "geo": "ZIP center",
       "url": "https://www.cars.com/vehicledetail/d915e977-0041-4c75-8056-a269cf266e7e/",
       "source": "Cars.com",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
@@ -3026,7 +2980,7 @@
         }
       ],
       "risk": true,
-      "riskReason": "AutoCheck reports a lemon.",
+      "riskReason": "Lemon reported",
       "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/JTJCHMAA1R2012225/?radius=100"
     },
     {
@@ -3049,7 +3003,7 @@
       "geo": "ZIP center",
       "url": "https://www.cars.com/vehicledetail/8bf1bb83-e9cc-486c-82f0-c00c9fe98168/",
       "source": "Cars.com",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
@@ -3085,7 +3039,7 @@
         }
       ],
       "risk": true,
-      "riskReason": "AutoCheck reports a lemon.",
+      "riskReason": "Lemon reported",
       "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/2T2BAMBA3RC022706/?radius=25"
     },
     {
@@ -3108,7 +3062,7 @@
       "geo": "ZIP center",
       "url": "https://www.almcars.com/inventory/2024-lexus-rx-350-premium-JTJCHMAA6R2015587",
       "source": "Dealer",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -3143,7 +3097,7 @@
       ],
       "notes": "ALM lists Premium with $995 documentation and $249 electronic filing included. CARFAX shows a California buyback title despite no reported accidents.",
       "risk": true,
-      "riskReason": "CARFAX reports a manufacturer buyback or lemon title dated July 17, 2026.",
+      "riskReason": "Manufacturer buyback or lemon",
       "historySource": "https://www.carfax.com/vehiclehistory/ar20/G8CtlGeSaj24xqYYWdIoVfKud72picR3k5W0Py3iFdOqE7K9AxNlJuZpKSHlzlZzkVJ5NTDeVVW4-ZGA4FpohVLvgVMlz8rLOmI"
     },
     {
@@ -3166,7 +3120,7 @@
       "geo": "ZIP center",
       "url": "https://www.grandkennesaw.com/details-2024-lexus-rx-350_fwd-used-2t2bamba6rc051200.html",
       "source": "Dealer",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -3199,7 +3153,7 @@
         }
       ],
       "risk": true,
-      "riskReason": "AutoCheck reports an accident or damage with a clean title.",
+      "riskReason": "Accident reported",
       "historySource": "https://www.cars.com/vehicledetail/71aa7f2a-4180-476a-a599-00f4262de492/"
     },
     {
@@ -3222,7 +3176,7 @@
       "geo": "ZIP center",
       "url": "https://lexusofgreenville.com/inventory/Used-2025-Lexus-RX-350_Premium_FWD-JTJCHMAA5S2021581",
       "source": "Dealer",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -3324,7 +3278,7 @@
       "geo": "ZIP center",
       "url": "https://www.cars.com/vehicledetail/9728dff0-c0fd-4690-aada-83be599a4678/",
       "source": "Cars.com",
-      "checkedAt": "2026-12-30T11:33:42Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -3416,7 +3370,7 @@
       "url": "https://www.taylorhyundai.com/auto/used-2024-lexus-nx-250-premium/126425616/",
       "notes": "Seller includes $699 documentation and $65 electronic fees. Confirm any protection package.",
       "source": "Dealer",
-      "checkedAt": "2026-12-30T11:42:46Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "availability": "Check with seller",
       "priceStatus": "advertised",
       "sourceAgeDays": 0,
@@ -3498,7 +3452,7 @@
       "url": "https://www.sutherlinsubaru.com/used-Kingston-2026-Toyota-RAV4-LE-2T36DRBV1TW010757",
       "notes": "Includes the $995 document fee. Prior rental use reported. Confirm rebates and final price.",
       "source": "Dealer",
-      "checkedAt": "2026-12-30T11:42:46Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "availability": "Check with seller",
       "priceStatus": "advertised",
       "sourceAgeDays": 0,
@@ -3580,11 +3534,11 @@
         "Stability Control"
       ],
       "address": "531 Gallaher Road",
-      "price": 32795,
+      "price": 32495,
       "url": "https://www.sutherlinsubaru.com/used-Kingston-2026-Toyota-RAV4-LE-2T36DRBV7TC010490",
-      "notes": "Includes the $995 document fee. Prior rental use reported. Confirm rebates and final price.",
+      "notes": "Sutherlin Subaru includes its $995 document fee. Cars.com lists $32,695. Prior rental use reported. Confirm rebates and government charges.",
       "source": "Dealer",
-      "checkedAt": "2026-12-30T11:42:46Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "availability": "Check with seller",
       "priceStatus": "advertised",
       "sourceAgeDays": 0,
@@ -3597,7 +3551,12 @@
         "https://platform.cstatic-images.com/large/in/v2/cc1d49ea-4ba8-446b-a61d-6ff61bb92d46/a305bc81-df76-4206-9717-cc019287c6ba/pGoxgPKoTyYhW0iZpcaB2ure6Cg.jpg"
       ],
       "trackerStatus": "unconfirmed",
-      "opportunities": [],
+      "opportunities": [
+        {
+          "id": "drop",
+          "detail": "Advertised total fell from $32,795 on 2026-12-30 to $32,495 on 2026-12-30."
+        }
+      ],
       "priceHistory": [
         {
           "date": "2026-12-22T04:50:37+00:00",
@@ -3610,6 +3569,17 @@
         {
           "date": "2026-12-30T11:42:46Z",
           "price": 32795
+        },
+        {
+          "date": "2026-12-30T12:36:28Z",
+          "price": 32495
+        }
+      ],
+      "links": [
+        {
+          "url": "https://www.cars.com/vehicledetail/4d8dde1f-5353-4538-b302-93bf36f280cb/",
+          "price": 32695,
+          "label": "Cars.com"
         }
       ]
     },
@@ -3646,11 +3616,11 @@
         "Heated seats",
         "Navigation"
       ],
-      "price": 48664,
+      "price": 48164,
       "url": "https://www.almcars.com/inventory/2025-lexus-rx-350-premium-JTJCHMAA2S2021781",
       "notes": "Price includes $995 documentation and $249 electronic filing fees.",
       "source": "Dealer",
-      "checkedAt": "2026-12-30T11:42:46Z",
+      "checkedAt": "2026-12-30T12:36:28Z",
       "availability": "Check with seller",
       "priceStatus": "advertised",
       "sourceAgeDays": 0,
@@ -3658,7 +3628,12 @@
         "https://www.edmunds.com/assets/m2/for-sale/9e-JTJCHMAA2S2021781/img-1-600x400.jpg"
       ],
       "trackerStatus": "unconfirmed",
-      "opportunities": [],
+      "opportunities": [
+        {
+          "id": "drop",
+          "detail": "Advertised total fell from $48,664 on 2026-12-30 to $48,164 on 2026-12-30."
+        }
+      ],
       "priceHistory": [
         {
           "date": "2026-12-30T11:35:14+00:00",
@@ -3667,6 +3642,93 @@
         {
           "date": "2026-12-30T11:42:46Z",
           "price": 48664
+        },
+        {
+          "date": "2026-12-30T12:36:28Z",
+          "price": 48164
+        }
+      ],
+      "zip": "30518"
+    },
+    {
+      "condition": "New",
+      "checkedAt": "2026-12-30T12:36:28Z",
+      "sourceAgeDays": 0,
+      "priceStatus": "conditional",
+      "trackerStatus": "unconfirmed",
+      "availability": "Confirm availability",
+      "miles": null,
+      "source": "Dealer",
+      "historyStatus": "unknown",
+      "audio": "JBL",
+      "audioEvidence": "Atlanta Toyota lists the $620 JBL Premium Audio option with nine speakers and a subwoofer for this VIN.",
+      "features": [],
+      "photos": [],
+      "opportunities": [],
+      "geo": "ZIP center",
+      "vin": "JTM7ERAVXTJ061272",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XSE",
+      "drive": "AWD",
+      "fuel": "Plug-in hybrid",
+      "seller": "Atlanta Toyota",
+      "city": "Duluth",
+      "state": "GA",
+      "zip": "30096",
+      "lat": 33.984534,
+      "lng": -84.152915,
+      "color": "Storm Cloud with Midnight Black Metallic roof",
+      "price": 55594,
+      "msrp": 53905,
+      "url": "https://www.atlantatoyota.com/new/Toyota/2026-Toyota-RAV4-Plug-in-Hybrid-near-atlanta-ga-807b111dac182cc477c25d1b8233e3bd.htm",
+      "notes": "Total SRP of $53,905 plus $595 XPEL tint and $1,094 in dealer and registration fees. No optional rebate deducted. Taxes, title and finance charges are extra. Confirm physical arrival and odometer.",
+      "distance": 16.7,
+      "priceHistory": [
+        {
+          "date": "2026-12-30T12:36:28Z",
+          "price": 55594
+        }
+      ]
+    },
+    {
+      "condition": "New",
+      "checkedAt": "2026-12-30T12:36:28Z",
+      "sourceAgeDays": 0,
+      "priceStatus": "conditional",
+      "trackerStatus": "unconfirmed",
+      "availability": "Confirm availability",
+      "miles": null,
+      "source": "Dealer",
+      "historyStatus": "unknown",
+      "audio": "JBL",
+      "audioEvidence": "Atlanta Toyota lists the $620 JBL Premium Audio option with nine speakers and a subwoofer for this VIN.",
+      "features": [],
+      "photos": [],
+      "opportunities": [],
+      "geo": "ZIP center",
+      "vin": "JTM7ERAV5TJ055461",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XSE",
+      "drive": "AWD",
+      "fuel": "Plug-in hybrid",
+      "seller": "Atlanta Toyota",
+      "city": "Duluth",
+      "state": "GA",
+      "zip": "30096",
+      "lat": 33.984534,
+      "lng": -84.152915,
+      "color": "Midnight Black Metallic",
+      "price": 56042,
+      "msrp": 54353,
+      "url": "https://www.atlantatoyota.com/new/Toyota/2026-Toyota-RAV4-Plug-in-Hybrid-near-atlanta-ga-34b298f9ac183e02992f4da659db86a9.htm",
+      "notes": "Total SRP of $54,353 plus $595 XPEL tint and $1,094 in dealer and registration fees. No optional rebate deducted. Taxes, title and finance charges are extra. Confirm physical arrival and odometer.",
+      "distance": 16.7,
+      "priceHistory": [
+        {
+          "date": "2026-12-30T12:36:28Z",
+          "price": 56042
         }
       ]
     }
