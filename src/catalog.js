@@ -83,7 +83,7 @@ function liveCar(row, now, observed) {
 export function catalog(snapshots, now = Date.now(), observed = {}) {
   const cars = mergeSnapshots(snapshots).map(row => liveCar(row, now, observed[row.vin]))
   const updated = snapshots.map(x=>x.data.updatedAt).sort((a,b)=>Date.parse(b)-Date.parse(a))[0]
-  return {inventory:prepare(cars, updated), updated}
+  return {inventory:prepare(cars, updated, now), updated}
 }
 
 // Never let a failed fetch or an older packaged copy roll back a successful scan.

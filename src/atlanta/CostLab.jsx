@@ -1,7 +1,7 @@
 "use client"
 import React, {useEffect, useRef, useState} from 'react'
 import {Calculator, Check, ChevronDown, Copy, RotateCcw} from 'lucide-react'
-import {money, name} from './market'
+import {money, name, stealCeiling} from './market'
 import './costlab.css'
 
 const key = 'ml3-costs-v1'
@@ -18,15 +18,6 @@ const amt = (v, fallback=0) => has(v) && Number.isFinite(+v) && +v>=0 ? +v : fal
 const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
 const cents = n => Math.round((n+Number.EPSILON)*100)/100
 
-// This mirrors grade() in market.js, with any delivery charge included in the benchmark.
-function threshold(c, shipping) {
-  if (!c.median || c.risk || c.pickupOnly || (c.condition==='New' && !c.msrp)) return null
-  const msrpCap=c.condition==='New' ? c.msrp : Infinity
-  const target=Math.min(Math.floor(Math.min(c.median*92/100, c.median-3000)-shipping),
-                        Math.ceil(msrpCap-shipping)-1)
-  return target>0 ? target : null
-}
-
 function estimate(c, f) {
   const price=amt(f.price) || c.price
   const shipping=amt(f.shipping,+c.shipping||0)
@@ -38,7 +29,7 @@ function estimate(c, f) {
   const monthly=!principal ? 0 : !financed ? null : r===0 ? principal/n :
     principal*r/(-Math.expm1(-n*Math.log1p(r)))
   const interest=monthly==null ? null : Math.max(0,cents(monthly*n-principal))
-  return {price,shipping,tax,total,principal,monthly,interest,target:threshold(c,shipping)}
+  return {price,shipping,tax,total,principal,monthly,interest,target:stealCeiling(c,shipping)}
 }
 
 function request(c,x) {
@@ -57,7 +48,7 @@ function request(c,x) {
       (other?' I also saw '+money(other.price)+' on '+other.label+' for the same VIN.':'')+
       ' Could you do '+money(ask)+' before taxes and fees, without a trade or required financing?',
     'Please send your written out-the-door total for Atlanta, GA, showing the selling price, taxes, title, registration, dealer fees, delivery and any required add-ons separately. Please flag any conditional rebates and the quote expiration date.',
-    proof+(c.condition==='New'?'':' Please also share the vehicle history report and any certification details.')+' Thank you!'
+    proof+' Please also share the VIN history report and any certification details.'+' Thank you!'
   ].join('\n\n')
 }
 
@@ -127,7 +118,7 @@ function CarBudget({c,x,f,edit,apply,compare,lowest}) {
     {x.target!=null?<div className="cl-target">
       <span>STEAL price ceiling</span><strong>{money(x.target)}</strong>
       <small>{x.price>x.target?money(x.price-x.target)+' off the selling price to reach this target.':'This price meets the discount threshold.'} Before tax and fees, with delivery factored in.</small>
-    </div>:<small className="cl-na">A STEAL target needs a reliable local benchmark{c.condition==='New'?' and a listed MSRP':''}.</small>}
+    </div>:<small className="cl-na">{c.historyStatus!=='clean'?'A STEAL target requires verified clean history.':'A STEAL target requires a local benchmark and, for new cars, a documented MSRP.'}</small>}
     <Quote text={request(c,x)}/>
   </section>
 }

@@ -29,3 +29,9 @@ The collector checks the RZ badge, listed model year and tenth VIN character bef
 Trim alone does not establish wheel size or premium audio. Wheel evidence comes from seller notes or vehicle configuration. Conflicting wheel sizes remain unknown. Generic range estimates and battery range scores are excluded from equipment because the source may assume a different wheel size.
 
 Run offline collector checks from the repository root with `python3 -B -m unittest discover -s collect`.
+
+## Vehicle history
+
+Up to half of the VIN detail requests prioritize unusually low used and certified asking prices. This lookup order has no effect on the price thresholds for a STEAL. For each matching VIN the collector checks for an Experian AutoCheck panel with both a clean title and an explicit statement of no reported accidents or damage. The report link and check time stay attached to that VIN, even if a different marketplace supplies the price. Partial reports, a zero accident count alone and dealer certification cannot verify a clean history.
+
+History warnings take precedence across duplicate listings. Keep `data/history-flags.json` with the inventory when running the collector so documented VIN warnings persist through later scans. A sold offer is removed only for its named seller. The history warning applies even if a new seller lists the vehicle.

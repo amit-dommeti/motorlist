@@ -24,3 +24,9 @@ dialog{padding:0;background:white;border:none;color:var(--ink);border-radius:21p
 @media(max-width:740px){
   .quick button:nth-child(-n+2), .quick .luxuryChart{order:-1}
 }
+
+.badge.r7{background:#fff3d8;color:#815000}
+.historyClean,.historyPending{display:flex;align-items:center;gap:8px;border-radius:9px;padding:12px 14px;line-height:1.5}
+.reviewBody .historyClean{background:#e8f7f0;color:#075f46}
+.reviewBody .historyPending{background:#fff6e3;color:#805215}
+.historyClean svg,.historyPending svg{flex-shrink:0}

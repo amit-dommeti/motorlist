@@ -1,3 +1,4 @@
+import {proof} from './history-fixture.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {catalog, reconcile, trackerSearches} from '../src/catalog.js'
@@ -9,7 +10,7 @@ const car = {
   vin:'JTJCJMGA8R2019393', seller:'Example', city:'Atlanta', state:'GA', model:'RX',
   trim:'450h+ Luxury', year:2024, price:57500, condition:'CPO', certification:'L/Certified',
   fuel:'Plug-in hybrid', drive:'AWD', miles:20000, checkedAt, sourceAgeDays:0,
-  priceStatus:'verified', trackerStatus:'qualified', historyStatus:'clean',
+  priceStatus:'verified', trackerStatus:'qualified', historyStatus:'clean',historyEvidence:proof('JTJCJMGA8R2019393',checkedAt),
   availability:'Advertised in stock', audio:'Mark Levinson', audioEvidence:'Build sheet',
   url:'https://example.org/vehicle', photos:['https://example.org/stock-photo.jpg','https://example.org/actual.jpg'],
 }
@@ -54,7 +55,10 @@ test('refresh preserves previous data on partial failures but honors empty newer
 })
 
 test('unverified offers and aging sources never set a live price grade', () => {
-  const market = Array.from({length:4}, (_,i)=>({...car, vin:car.vin.slice(0,15)+'2'+i, price:65000, seller:'Seller '+i}))
+  const market = Array.from({length:4}, (_,i)=>{
+    const vin=car.vin.slice(0,15)+'2'+i
+    return {...car,vin,historyEvidence:proof(vin,checkedAt),price:65000,seller:'Seller '+i}
+  })
   assert.equal(build([car,...market])[0].rate,0)
   for (const patch of [{sourceAgeDays:8},{distance:210},{historyStatus:null},{priceStatus:'conditional'},{audio:null}]) {
     assert.equal(build([car,...market.map(c=>({...c,...patch}))])[0].rate,5)

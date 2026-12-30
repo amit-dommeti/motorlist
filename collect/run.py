@@ -11,6 +11,7 @@ import gzip
 import json
 import os
 import re
+import statistics
 import subprocess
 import tempfile
 import time
@@ -26,6 +27,7 @@ import history
 import refresh_resellers as resellers
 import rz
 import search
+import vehicle_history
 
 OUTPUT = Path(__file__).resolve().parents[1] / 'data/atlanta.json.gz'
 PUBLIC = 'https://raw.githubusercontent.com/amit-dommeti/motorlist/main/data/atlanta.json.gz'
@@ -128,6 +130,29 @@ def trader_search():
                 f'https://www.autotrader.com/cars-for-sale/{year}/{model}/atlanta-ga')
 
 
+def known_flags():
+    path = OUTPUT.parent / 'history-flags.json'
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def history_targets(listings):
+    """Prioritize checking unusually low used asks. This is not a deal rating."""
+    groups = collections.defaultdict(list)
+    for row in vehicle_history.apply_flags(assemble.assemble([listings]), known_flags()):
+        if row['condition'] != 'New' and row.get('miles') is not None and not row.get('risk'):
+            groups[tuple(row.get(k) for k in ('year','model','trim','fuel','drive','condition'))].append(row)
+    candidates = []
+    for group in groups.values():
+        for row in group:
+            prices = [other['price'] for other in group if other['vin'] != row['vin']
+                      and abs(other['miles'] - row['miles']) <= 15000]
+            if len(prices) >= 3:
+                discount = 1 - row['price'] / statistics.median(prices)
+                if discount >= .05:
+                    candidates.append((discount, row))
+    return [row for _, row in sorted(candidates, key=lambda x: -x[0])]
+
+
 def download(workers, detail_count):
     with ThreadPoolExecutor(workers) as pool:
         def batch(label, tasks, retry=False):
@@ -178,7 +203,11 @@ def download(workers, detail_count):
                 group.sort(key=lambda c: (not c['phev'], c['price']))
                 if group:
                     groups.append(group)
-            targets = [g[i] for i in range(detail_count) for g in groups if i < len(g)]
+            # Keep at least half of the VIN lookups for existing equipment checks.
+            targets = history_targets(listings)[:detail_count // 2]
+            seen = {r['vin'] for r in targets}
+            targets.extend(g[i] for i in range(detail_count) for g in groups
+                           if i < len(g) and g[i]['vin'] not in seen)
             batch('Cars.com VIN pages', [(Path('vin-pages')/r['vin'],r['url'],
                   lambda s,v=r['vin']: v in s and 'basics-entry' in s) for r in targets[:detail_count]])
 
@@ -319,9 +348,17 @@ def package(previous, live, coverage):
             continue
         retained.append(dict(row, observedAt=observed, checkedAt=observed, stale=True,
             availability='Older listing · recheck seller', trackerStatus='unconfirmed'))
-    rows = sorted(live + retained, key=lambda r: r['vin'])
+    # Do not erase an earlier damage/title warning when the next scan only
+    # retrieves price data. Open recall status can change after service.
+    prior = {r['vin']: r for r in old}
+    for row in live:
+        previous_risk = vehicle_history.warning(prior.get(row['vin'], {}))
+        if previous_risk and previous_risk != 'Open recall' and not row.get('risk'):
+            vehicle_history.flag(row, previous_risk)
+    rows = sorted(vehicle_history.apply_flags(live + retained, known_flags()), key=lambda r: r['vin'])
     clean_images(rows)
-    coverage.update(fresh=dict(count), partial=sorted(partial), carried=len(retained))
+    fresh = collections.Counter(r['source'] for r in rows if not r.get('stale'))
+    coverage.update(fresh=dict(fresh), partial=sorted(partial), carried=len(rows)-sum(fresh.values()))
     result = history.enrich(previous, {'updated':stamp_now, 'cars':rows, 'coverage':coverage})
     for row in rows:
         if (not re.fullmatch('[A-HJ-NPR-Z0-9]{17}', row['vin']) or

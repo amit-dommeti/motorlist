@@ -2,6 +2,7 @@ from pathlib import Path
 import re,glob,math,os,html,sys,json,collections,concurrent.futures,subprocess,datetime,random
 from search import get,models
 import rz
+import vehicle_history
 here=Path(__file__).parent
 zipcodes,cities=json.loads((here/'centers.json').read_text())
 ATLANTA=(33.821995,-84.367447)  # Public Lindbergh Center station
@@ -24,6 +25,31 @@ def n(s):
  except:return None
 def clean(t):
  return ' '.join(html.unescape(re.sub('<[^>]*>',' ',t)).split())
+def autocheck(row,section,checked_at):
+ # Only accept the provider's own rendered history panel for this vehicle.
+ # "No accidents" alone does not cover non-collision damage.
+ reports=re.split(r'reported by Experian AutoCheck\b',section,flags=re.I)
+ if len(reports)!=2:return
+ panel=reports[1].strip()
+ report={}
+ for key,reg in [
+  ('title',r'^Title (.{1,80}?) Accidents\b'),
+  ('accidents',r'\bAccidents (No accidents or damage reported|Accidents or damage reported)(?= Owners | Prior use | Recalls |$)'),
+  ('recalls',r'\bRecalls (No open recalls reported|Open recalls reported)\b'),
+  ('owners',r'\bOwners (.{1,80}?) Prior use'),
+  ('priorUse',r'\bPrior use (.{1,80}?) Recalls')]:
+  match=re.search(reg,panel,re.I)
+  if match:report[key]=match[1]
+ if (report.get('title','').casefold()=='clean title' and
+     report.get('accidents','').casefold()=='no accidents or damage reported' and
+     not vehicle_history.warning(report)):
+  report['historyStatus']='clean'
+  report['historyEvidence']=dict(vin=row['vin'],provider='AutoCheck',url=row['url'],
+                                 checkedAt=checked_at,cleanTitle=True,noAccidents=True,noDamage=True)
+ vehicle_history.merge(row,[row,report])
+ for key in ('title','accidents','owners','priorUse','recalls'):
+  if key in report:row[key]=report[key]
+
 def getrows(allowed=None):
  out={}
  for mod in models:
@@ -33,7 +59,7 @@ def getrows(allowed=None):
    for card in t.split('data-vehicle-details="')[1:]:
     try:a=json.loads(html.unescape(card.split('"')[0]))
     except:continue
-    card=card.split('</fuse-card>')[0]
+    card,closed,_=card.partition('</fuse-card>')
     if not a.get('vin') or not a.get('listingId') or (n(a.get('price')) or 0)<10000:continue
     s=a.get('seller') or {};vin=a['vin'];model=a.get('model') or '';rav=model.startswith('RAV4')
     if not s.get('dealerName') or not re.fullmatch('[A-HJ-NPR-Z0-9]{17}',vin):continue
@@ -47,7 +73,13 @@ def getrows(allowed=None):
     if not x.get('year'):continue
     x['observedAt']=datetime.datetime.fromtimestamp(os.stat(fn).st_mtime,datetime.timezone.utc).isoformat(timespec='seconds')
     if x['model'] not in ['RX','NX','RAV4','RZ'] or not locate(x):continue
-    if vin not in out or len(imgs)>len(out[vin]['images']):out[vin]=x
+    if closed and 'autocheck' in card.lower():
+     visible=clean(card.split('>',1)[-1])
+     if set(re.findall(r'\bVIN:? ([A-HJ-NPR-Z0-9]{17})\b',visible))=={vin}:
+      autocheck(x,visible,x['observedAt'])
+    best=x if vin not in out or len(imgs)>len(out[vin]['images']) else out[vin]
+    if vin in out:vehicle_history.merge(best,[x,out[vin]])
+    out[vin]=best
  return list(out.values())
 def enrich(a,offline=False,fp=None):
  fp=fp or 'details/'+a['vin']
@@ -55,14 +87,17 @@ def enrich(a,offline=False,fp=None):
   old=prior[a['vin']]
   refresh_now=(sum(ord(l) for l in a['vin'])+datetime.date.today().toordinal())%7==0 or old.get('recalls')=='Open recalls reported' or a.get('phev')
   if old.get('features') and '--offline' not in sys.argv:
-   for k in ['features','interior','engine','address','stock','transmission','accidents','title','historyFlags','certifier','certification','recalls','owners','priorUse','phone']:
+   for k in ['features','interior','engine','address','stock','transmission','certifier','certification','phone']:
     if old.get(k)!=None and (k not in ('address','phone','stock') or old.get('seller')==a.get('seller')):a[k]=old[k]
    if not refresh_now:return
  if offline and not os.path.exists(fp):return
  if not os.path.exists(fp) and '--offline' in sys.argv:return
  if not os.path.exists(fp) and '--limited' in sys.argv and not a['phev']:return
  t=Path(fp).read_text(errors='replace') if offline else get(a['url'],fp)
- if not t or a['vin'] not in t or 'basics-entry' not in t:return
+ if not t or 'basics-entry' not in t:return
+ # Recommended vehicles and tracking payloads may also contain VINs.
+ vin_labels=re.findall(r'\bVIN:\s*([A-HJ-NPR-Z0-9]{17})\b',t.split('data-qa="basics-entry"',1)[0])
+ if set(vin_labels)!={a['vin']}:return
  for item in re.findall('data-qa="basics-entry">(.*?)</li>',t,re.S):
   v=clean(item)
   for suffix,key in [(' exterior color','color'),(' interior color','interior'),(' transmission','transmission'),(' engine','engine'),(' drivetrain','drive')]:
@@ -74,6 +109,8 @@ def enrich(a,offline=False,fp=None):
  f=[clean(z) for z in re.findall('data-qa="spec-value">(.*?)</li>',t,re.S)]
  notes=clean(t.split('data-linkname="vdp-view-all-notes"')[-1].split('</cars-line-clamp>')[0].split('>',1)[-1]) if 'data-linkname="vdp-view-all-notes"' in t else ''
  if not notes and 'Seller&#39;s notes' in t:notes=clean(t.split('Seller&#39;s notes',1)[1].split('</section>',1)[0])[:3300]
+ if re.search(r'\bthis (?:vehicle|car) (?:is being sold with|has|carries) a (?:branded|salvage|rebuilt|buyback|lemon) title\b',notes,re.I):
+  vehicle_history.flag(a,'Dealer disclosed title issue')
  if a['model']=='RZ':
   a.update(rz.wheels(notes,a['url']))
   # Do not turn a negated or conditional audio mention into a positive tag.
@@ -88,10 +125,8 @@ def enrich(a,offline=False,fp=None):
  elif 'Certified by the manufacturer' in sec:a['certification']='Manufacturer'
  cert=re.search('Vehicle reports Certified (.{1,72}?) Certified by (the manufacturer|a Third-Party)',sec)
  if cert:a['certifier']=cert[1]
- if 'Reported by Experian AutoCheck' in sec:sec=sec.split('Reported by Experian AutoCheck',1)[-1]
- for key,reg in [('title','Title (.*?) Accidents'),('accidents','Accidents (No accidents or damage reported|Accidents or damage reported)'),('recalls','Recalls (No open recalls reported|Open recalls reported)'),('owners','Owners (.*?) Prior use'),('priorUse','Prior use (.*?) Recalls')]:
-  match=re.search(reg,sec)
-  if match and len(match[1])<100:a[key]=match[1]
+ checked_at=datetime.datetime.fromtimestamp(os.stat(fp).st_mtime,datetime.timezone.utc).isoformat(timespec='seconds')
+ autocheck(a,sec,checked_at)
 prior={}
 if __name__=='__main__':
  if Path('previous.json').exists():prior={x['vin']:x for x in json.loads(Path('previous.json').read_text())['cars']}

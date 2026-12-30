@@ -1,3 +1,4 @@
+import {proof} from './history-fixture.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -22,7 +23,7 @@ test('350e matches need explicit wheels. Other RZ grades and audio claims are re
  const c={vin:'JTJBDADB1TA001295',year:2026,model:'RZ',trim:'350e',fuel:'Electric',drive:'FWD',wheelSize:18,wheelEvidence:'235/60R18',price:42600,condition:'CPO',url:'https://example.com',checkedAt:'2026-12-21T12:00:00Z',sourceAgeDays:0}
  for(const patch of [{wheelSize:20},{wheelEvidence:''},{wheelEvidence:'premium'},{audio:'Mark Levinson'},{year:2025},{trim:'450e'},{drive:'AWD'}]) assert.equal(normalize({...c,...patch},'rz'),null)
  assert.ok(exactRZ({...c,trim:'350e Premium'}))
- assert.equal(qualifies({...c,availability:'Advertised in stock',priceStatus:'verified',trackerStatus:'qualified',historyStatus:'clean'},Date.parse(c.checkedAt)),true)
+ assert.equal(qualifies({...c,availability:'Advertised in stock',priceStatus:'verified',trackerStatus:'qualified',historyStatus:'clean',historyEvidence:proof(c.vin,c.checkedAt)},Date.parse(c.checkedAt)),true)
  assert.ok(rz.listings.every(exactRZ))
  for(const r of rows.filter(x=>watchEligible(x,{exactRZ:true})))assert.ok(exactRZ(r)&&r.range===301&&r.wheelSize===18)
 })

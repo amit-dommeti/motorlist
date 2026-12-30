@@ -1,6 +1,7 @@
 import re,json,sys,math,statistics,collections,os,datetime
 from cars import locate,dist,cities,here
 import rz
+import vehicle_history
 from pathlib import Path
 TODAY=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
 def rows(key):
@@ -56,9 +57,7 @@ def norm(a):
  a['features']=features
  t=' '.join(features).lower()
  a['audio']='JBL' if m=='RAV4' and 'jbl' in t else 'Mark Levinson' if m!='RAV4' and 'levinson' in t else None
- a['risk']=('Title issue' if re.search('issue reported|salvage|branded|rebuilt|buyback',str(a.get('title','')),re.I) and not 'no issue' in str(a['title']).lower() else 'Accident reported' if a.get('accidentReported') or str(a.get('accidents','')).startswith(('1','2','3','4','5','6','7','8','9','Accident','Damage')) else None)
- if a.get('historyFlags'):a['risk']=' • '.join(a['historyFlags'])
- if a.get('recalls')=='Open recalls reported':a['risk']=' • '.join(filter(None,[a.get('risk'),'Open recall']))
+ if reason:=vehicle_history.warning(a):vehicle_history.flag(a,reason)
  if a.get('miles') is not None:a['miles']=int(a['miles'])
  a['price']=round(float(a['price']))
  if a['price']<14000 or a['price']>145000:return
@@ -79,9 +78,11 @@ def assemble(batches):
   if items[0]['model']=='RZ':
    items.sort(key=lambda d:not (d['source']=='Cars.com' and d.get('features')))
   # Do not apply another seller's fees, mileage or certification to this price.
+  reports=items
   items=[d for d in items if dname(d['seller']).casefold()==dname(items[0]['seller']).casefold()]
   a={}
   for candidate in reversed(items):a.update(candidate)
+  vehicle_history.merge(a,reports)
   a['features']=[f for d in items for f in d.get('features',[])]
   if a['model']=='RZ':
    audio_source=rz.audio_source(items)

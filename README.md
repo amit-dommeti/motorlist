@@ -4,6 +4,8 @@
 
 ## Atlanta inventory
 
+[Verified steals](https://amit-dommeti.github.io/motorlist/?deal=steal) require a recent VIN report confirming a clean title and no reported accidents or damage. This applies to all models, including new vehicles and certified vehicles. Existing price and comparison rules still apply. An otherwise qualifying price without enough documentation shows **History pending**. A reported issue shows **Check history** and excludes the listing from the comparison group. See [history evidence](data/README.md#history-evidence-and-steal-eligibility).
+
 The production interface is in `src/atlanta`. It includes the original grid, list, clustered seller map, local comparisons, Watch, Saved, Compare, cost calculator and CSV export. The public reference point is Lindbergh Center station. The optional location button recalculates straight-line distances within the current browser tab.
 
 The application merges the [regional market scan](collect/README.md) and the [dealer and tracker feeds](data/README.md) by VIN. Each open tab checks periodically and the refresh button requests the latest published data. This is a collection of advertised offers. Check a VIN's observation date, fees, incentives and availability with the seller. Older sources and conditional prices cannot earn a price badge. Gallery images come from seller listings and may be unavailable.

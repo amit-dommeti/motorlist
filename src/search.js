@@ -56,7 +56,7 @@ const cats = [
 const opt = (c, x) => c.features?.some(f => cats.find(([n]) => n === x)?.[1].test(f));
 export const proof = c => c.sticker === true && Boolean(c.audio);
 
-function prepare(cars, asOf = null) {
+function prepare(cars, asOf = null, now=Date.now()) {
   for (let c of cars) {
     if (!c.live) c.opportunities = opportunities(c, asOf)
     c.risk = c.risk || opportunityRisk(c)
@@ -64,7 +64,7 @@ function prepare(cars, asOf = null) {
     c.paint = Object.entries(colors).find(([k, re]) => re.test(c.color || ''))?.[0] || 'Other';
     c.sources = known(c.links.map(l => l.label));
   }
-  return grade(cars);
+  return grade(cars,now);
 }
 
 // Ranking is a browsing preference. It never feeds back into deal ratings.

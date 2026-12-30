@@ -1,3 +1,4 @@
+import {historyIssue,mergeHistory,withdrawn} from '../history.js'
 import {age,loadFeeds,mergeSnapshots,marketRZ,rzEquipment,validHttps} from '../live-feed.js'
 import {point,distance} from './market.js'
 import evidence from './evidence.json' with {type:'json'}
@@ -47,12 +48,13 @@ function tracker(c) {
 export function combine(d,feeds) {
  const all=new Map()
  for(const c of d.cars){
-  if(!localModel(c)||!validHttps(c.url)||!Number.isFinite(c.lat)||!Number.isFinite(c.lng)||!c.price||!Array.isArray(c.links))continue
+  if(withdrawn(c)||!localModel(c)||!validHttps(c.url)||!Number.isFinite(c.lat)||!Number.isFinite(c.lng)||!c.price||!Array.isArray(c.links))continue
   const miles=c.model==='RZ'?distance(point,[c.lat,c.lng]):c.distance
   if(miles>150)continue
   const observedAt=c.observedAt||c.checkedAt||d.updated
   const x={...c,distance:Math.round(miles*10)/10,observedAt,images:photos(c.images),stale:c.stale||Date.now()-Date.parse(observedAt)>7*864e5,
    links:c.links.filter(l=>validHttps(l.url)),opportunities:[]}
+  x.risk=historyIssue(c)
   if(x.certification==='Manufacturer'&&x.condition==='CPO')x.opportunities.push({id:'cpo',detail:'Manufacturer certification listed. Check the warranty start and end dates.'})
   if(x.priceChange<0)x.opportunities.push({id:'drop',detail:'Asking price fell since an earlier observation.'})
   if(evidence[c.vin])x.audio=c.model==='RAV4'?'JBL':'Mark Levinson'
@@ -68,9 +70,10 @@ export function combine(d,feeds) {
   const detailed=x.model==='RZ'&&x.source==='Dealer'&&gap>=-864e5
   const [a,b]=(gap>0||detailed)&&!x.stale?[x,y]:[y,x]
   const same=a.seller===b.seller&&a.condition===b.condition
+  const history=mergeHistory(a,b)
   all.set(c.vin,{...a,...rzEquipment(a,b),images:a.images.length?a.images:(same?b.images:[]),audio:a.audio||b.audio,
    audioEvidence:a.audioEvidence||b.audioEvidence,audioSource:a.audio?a.url:b.url,
-   notes:a.notes||null,risk:a.risk||b.risk,features:[...new Set([...(a.features||[]),...(b.features||[])])],
+   notes:a.notes||null,...history,risk:history.riskReason||null,features:[...new Set([...(a.features||[]),...(b.features||[])])],
    opportunities:same?[...new Map([...b.opportunities,...a.opportunities].map(o=>[o.id,o])).values()]:a.opportunities,
    links:[...a.links,...b.links.filter(l=>!a.links.some(p=>p.url===l.url))]})
  }

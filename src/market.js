@@ -1,3 +1,5 @@
+import {historyIssue,verifiedHistory} from './history.js'
+const isSample = c => !c.live && /^DEMO-\d+$/.test(c.vin)
 // A rating compares one offer against the *other* eligible vehicles in its market.
 export const money = n => n == null ? '—' : '$' + Math.round(n).toLocaleString('en-US')
 export const count = n => n.toLocaleString('en-US')
@@ -6,8 +8,8 @@ export const cost = c => c.price + (Number(c.shipping) || 0)
 export const spot = c => c.pickupOnly ? 'Atlanta pickup' : [c.city, c.state].filter(Boolean).join(', ') || 'Location unlisted'
 export const rates = ['STEAL', 'Good deal', 'Fair price', 'High price', 'Bad deal', 'Limited data', 'Check history']
 
-function comparable(c) {
-  if (c.live && (c.priceStatus !== 'verified' || c.historyStatus !== 'clean'
+function comparable(c, now) {
+  if (c.live && (c.priceStatus !== 'verified' || !verifiedHistory(c, now)
     || c.availability !== 'Advertised in stock' || !(c.sourceDays <= 2)
     || !Number.isFinite(c.distance) || c.distance > 150)) return false
   return !c.risk && !c.pickupOnly && c.drive && c.fuel && c.fuel !== 'Unlisted'
@@ -31,18 +33,19 @@ function median(sorted) {
 }
 
 // Both the calculator and the fee slider use this same ceiling. Prices are in whole USD.
-export function threshold(c, shipping = c.shipping || 0) {
+export function threshold(c, shipping = c.shipping || 0, now=Date.now()) {
+  if (!isSample(c) && !verifiedHistory(c,now)) return null
   if (!c.median || c.risk || c.pickupOnly || (c.condition === 'New' && !c.msrp)) return null
   const stickerLimit = c.condition === 'New' ? c.msrp - 1 : Infinity
   const target = Math.min(Math.floor(c.median * 92 / 100), c.median - 3000, stickerLimit)
   return target > shipping ? Math.floor(target - shipping) : null
 }
 
-export function rating(c, extra = 0) {
-  if (c.risk) return 6
+export function rating(c, extra = 0, now=Date.now()) {
+  if (c.risk || (!isSample(c) && historyIssue(c))) return 6
   if (!c.median || c.pickupOnly) return 5
   const discount = (c.median - cost(c) - extra) / c.median
-  const ceiling = threshold(c)
+  const ceiling = threshold(c, undefined, now)
   if (ceiling != null && c.price + extra <= ceiling) return 0
   if (discount >= .03) return 1
   if (discount <= -.08) return 4
@@ -50,21 +53,21 @@ export function rating(c, extra = 0) {
   return 2
 }
 
-export function grade(rows) {
+export function grade(rows, now=Date.now()) {
   const groups = new Map()
   const ids = new Set()
   for (const c of rows) {
     if (!c.vin || ids.has(c.vin)) throw new Error('Expected one offer per vehicle ID')
     if (!Number.isFinite(c.price) || c.price <= 0) throw new Error('Expected positive asking prices')
     ids.add(c.vin)
-    if (!comparable(c)) continue
+    if (!comparable(c, now)) continue
     const key = segment(c)
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key).push(c)
   }
 
   return rows.map(c => {
-    const group = comparable(c) ? groups.get(segment(c)) : []
+    const group = comparable(c, now) ? groups.get(segment(c)) : []
     const peers = group.filter(p => p.vin !== c.vin && sameMileageBand(c,p))
       .sort((a,b) => cost(a) - cost(b))
     const sellers = new Set(peers.map(p => p.seller))
@@ -74,6 +77,6 @@ export function grade(rows) {
       ...c, peers, median: benchmark, diff, pct: benchmark ? diff / benchmark : 0,
       stickerCheck: c.condition === 'New' && !(c.msrp > cost(c)),
     }
-    return { ...result, rate: rating(result) }
+    return { ...result, rate: rating(result,0,now) }
   })
 }

@@ -17,3 +17,11 @@ Only include US 2026 Lexus RZ 350e FWD on factory 18-inch wheels. Use model RZ, 
 ## Regional inventory
 
 The compressed atlanta.json.gz scan is independent from the JSON tracker feeds. Follow [the collector instructions](../collect/README.md). Each published row needs its original observations and seller URL. Do not substitute sample inventory. The app fetches the current main-branch files with the Pages build as fallback.
+
+## History evidence and STEAL eligibility
+
+For every model and condition, including new and certified listings, use the original report check time. A price refresh, no known warnings, a seller claim, a clean title alone, a zero accident count or certification alone cannot verify history. Require one VIN-specific CARFAX or Experian AutoCheck report or report panel explicitly documenting both a clean title and no reported accidents or damage. Store the public HTTPS report or detail URL, exact VIN and time of observation in the same record. Never publish credentials, private reports or buyer data.
+
+Only set `historyStatus` to `clean` together with a `historyEvidence` object containing `vin`, `provider` (AutoCheck or CARFAX), `url`, `checkedAt` (ISO date and time with zone), `cleanTitle: true`, `noAccidents: true` and `noDamage: true`. The report must have been checked within seven days, in line with inventory freshness. Do not combine partial reports. A conflicting warning overrides clean evidence across all sources for that VIN.
+
+Record material warnings using `historyStatus: "flagged"`, `risk: true` and `riskReason`. Keep documented persistent issues with their public sources in `data/history-flags.json`. An optional `soldSeller` suppresses only that seller’s withdrawn offer. Refreshes must preserve warnings even when the price source changes. The public site includes a bundled copy of these warnings, so rebuild and publish it after editing that file.
