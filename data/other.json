@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-31T12:56:30Z",
+  "updatedAt": "2027-01-01T12:26:21Z",
   "listings": [
     {
       "vin": "2T2AGCEZ9TC105358",
@@ -16,7 +16,7 @@
       "url": "https://www.lexusatlanta.com/certified/LEXUS/2026-LEXUS-NX-350-5e4ecb5dac185292810002d9e26c06ec.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -68,7 +68,7 @@
         "vin": "2T2AGCEZ9TC105358",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/00e8f42b-f01f-4965-a92c-8cfadc46a600/",
-        "checkedAt": "2026-12-31T12:46:52Z",
+        "checkedAt": "2027-01-01T12:16:41Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -92,7 +92,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2026-LEXUS-NX-350-7ef74b63ac180f71a84243dfffd28ac0.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -134,7 +134,7 @@
         "vin": "2T2AGCEZ8TC107988",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/5a2d9fd8-7e0c-410d-9eaf-d75b4dc0156c/",
-        "checkedAt": "2026-12-31T12:46:52Z",
+        "checkedAt": "2027-01-01T12:16:41Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -155,7 +155,7 @@
       "fuel": "Gas",
       "drive": "AWD",
       "checkedAt": "2026-12-30T12:36:28Z",
-      "sourceAgeDays": 1,
+      "sourceAgeDays": 2,
       "priceStatus": "advertised",
       "availability": "Availability unconfirmed",
       "audio": null,
@@ -248,7 +248,7 @@
       "fuel": "Gas",
       "drive": "AWD",
       "checkedAt": "2026-12-30T12:36:28Z",
-      "sourceAgeDays": 1,
+      "sourceAgeDays": 2,
       "priceStatus": "advertised",
       "availability": "Availability unconfirmed",
       "audio": null,
@@ -324,7 +324,7 @@
       "fuel": "Plug-in hybrid",
       "drive": "AWD",
       "checkedAt": "2026-12-21T16:05:44Z",
-      "sourceAgeDays": 10,
+      "sourceAgeDays": 11,
       "priceStatus": "advertised",
       "availability": "Availability unconfirmed",
       "audio": null,
@@ -381,7 +381,7 @@
       "fuel": "Gas",
       "drive": "AWD",
       "checkedAt": "2026-11-22T12:00:00Z",
-      "sourceAgeDays": 39,
+      "sourceAgeDays": 40,
       "priceStatus": "advertised",
       "availability": "Availability unconfirmed",
       "audio": null,
@@ -422,7 +422,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-NX-250-652995f1ac180d667356789dcb9d3d44.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -487,7 +487,7 @@
       "fuel": "Gas",
       "drive": "AWD",
       "checkedAt": "2026-12-08T12:00:00Z",
-      "sourceAgeDays": 23,
+      "sourceAgeDays": 24,
       "priceStatus": "advertised",
       "availability": "Availability unconfirmed",
       "audio": null,
@@ -528,7 +528,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-NX-350-6529942aac18127d8549846deb74cb14.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -579,7 +579,7 @@
         "vin": "2T2GGCEZ9SC061175",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/fed6da45-dd1b-40df-8a88-fa5cc2848de9/",
-        "checkedAt": "2026-12-31T12:46:52Z",
+        "checkedAt": "2027-01-01T12:16:44Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -592,17 +592,17 @@
       "trim": "450h+ Luxury",
       "condition": "Used",
       "price": 51018,
-      "miles": 25655,
+      "miles": 25657,
       "seller": "Lexus Gwinnett",
       "city": "Duluth",
       "state": "GA",
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-NX-450h%2B-79ab216aac185b5fc1fc5f610fa78c9c.htm",
       "fuel": "Plug-in hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-23T04:05:28Z",
-      "sourceAgeDays": 8,
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
       "priceStatus": "advertised",
-      "availability": "Availability unconfirmed",
+      "availability": "Confirm availability",
       "audio": "Mark Levinson",
       "audioEvidence": "Lexus Gwinnett lists the 17-speaker Mark Levinson Premium Surround Sound option in this VIN’s equipment description.",
       "photos": [],
@@ -640,46 +640,6 @@
       "trackerStatus": "unconfirmed"
     },
     {
-      "vin": "2T36DRBV5TC036473",
-      "year": 2026,
-      "model": "RAV4",
-      "trim": "LE",
-      "condition": "New",
-      "price": 35137,
-      "seller": "Butler Toyota",
-      "city": "Macon",
-      "state": "GA",
-      "zip": "31210",
-      "lat": 32.843368,
-      "lng": -83.680078,
-      "geo": "ZIP center",
-      "url": "https://www.butlertoyota.com/inventory/new-2026-toyota-rav4-le-fwd-hybrid-fwd-2t36drbv5tc036473/",
-      "checkedAt": "2026-12-30T12:36:28Z",
-      "sourceAgeDays": 1,
-      "priceStatus": "advertised",
-      "availability": "Availability unconfirmed",
-      "fuel": "Hybrid",
-      "drive": "FWD",
-      "notes": "Dealer's final price includes $799 documentation, $99 electronic filing and installed accessories. Tax, title, registration and government fees are extra. Dealer states that financing or a trade-in is optional. The dealer link now redirects to general inventory. This earlier price and availability are unconfirmed.",
-      "photos": [
-        "https://vehicle-images.carscommerce.inc/fc92-110009682/2T36DRBV5TC036473/d679cd49149905d0476498fbdc18b50f.jpg",
-        "https://vehicle-images.carscommerce.inc/f80d-110009682/2T36DRBV5TC036473/9878bc9df2c9d7b91a9968cbaab43fa6.jpg"
-      ],
-      "priceHistory": [
-        {
-          "date": "2026-12-24T12:46:59Z",
-          "price": 35137
-        }
-      ],
-      "trackerStatus": "unconfirmed",
-      "color": "Storm Cloud",
-      "features": [
-        "Lane departure alert",
-        "Adaptive cruise control",
-        "Blind spot monitoring"
-      ]
-    },
-    {
       "vin": "4T36CRAV0TU030440",
       "year": 2026,
       "model": "RAV4",
@@ -694,7 +654,7 @@
       "lng": -83.680078,
       "geo": "ZIP center",
       "url": "https://www.butlertoyota.com/inventory/new-2026-toyota-rav4-le-all-wheel-drive-sport-utility-4t36crav0tu030440/",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -730,7 +690,7 @@
       "url": "https://www.worldtoyota.com/inventory/used-2025-toyota-rav4-xle-fwd-fwd-2t3w1rfv4sc325894/",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -771,7 +731,7 @@
         "vin": "2T3W1RFV4SC325894",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/712d7279-6888-4b06-80e5-37ffa3757d62/",
-        "checkedAt": "2026-12-31T12:44:37Z",
+        "checkedAt": "2027-01-01T12:16:44Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -791,7 +751,7 @@
       "url": "https://www.worldtoyota.com/inventory/certified-used-2025-toyota-rav4-xle-awd-awd-2t3p1rfv5sc515014/",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -840,7 +800,7 @@
         "vin": "2T3P1RFV5SC515014",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/6ee7220c-4d8b-4f38-9216-254ab8cd55d1/",
-        "checkedAt": "2026-12-31T12:44:37Z",
+        "checkedAt": "2027-01-01T12:16:44Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -860,7 +820,7 @@
       "url": "https://www.worldtoyota.com/inventory/certified-used-2025-toyota-rav4-hybrid-xle-awd-awd-jtmrwrfv6sj070497/",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -909,7 +869,7 @@
         "vin": "JTMRWRFV6SJ070497",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/6dacfc86-40cf-499f-b708-7dc5443ce420/",
-        "checkedAt": "2026-12-31T12:44:37Z",
+        "checkedAt": "2027-01-01T12:16:44Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -929,7 +889,7 @@
       "url": "https://www.worldtoyota.com/inventory/certified-used-2024-toyota-rav4-xle-awd-awd-2t3p1rfv5rc431754/",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -998,7 +958,7 @@
       "url": "https://www.worldtoyota.com/inventory/used-2024-toyota-rav4-prime-se-awd-sport-utility-jtmab3fv0rd179178/",
       "fuel": "Plug-in hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1052,7 +1012,7 @@
         "vin": "JTMAB3FV0RD179178",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/3dbf0634-ace3-4d84-b111-d1dc8db6cb5e/",
-        "checkedAt": "2026-12-31T12:44:40Z",
+        "checkedAt": "2027-01-01T12:16:50Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -1072,7 +1032,7 @@
       "url": "https://www.worldtoyota.com/inventory/used-2022-toyota-rav4-xle-fwd-fwd-2t3w1rfv6nw201905/",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1137,9 +1097,9 @@
       "lng": -84.278222,
       "geo": "ZIP center",
       "url": "https://www.hennessyauto.com/new/Lexus/2027-Lexus-RX-450h-Plus-38db5912ac183410e003442aec71c8a9.htm",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
-      "priceStatus": "advertised",
+      "priceStatus": "conditional",
       "availability": "In transit",
       "fuel": "Plug-in hybrid",
       "drive": "AWD",
@@ -1181,7 +1141,7 @@
       "fuel": "Gas",
       "drive": "FWD",
       "checkedAt": "2026-12-15T12:00:00Z",
-      "sourceAgeDays": 16,
+      "sourceAgeDays": 17,
       "priceStatus": "advertised",
       "availability": "Availability unconfirmed",
       "audio": null,
@@ -1227,9 +1187,9 @@
       "fuel": "Gas",
       "drive": "FWD",
       "checkedAt": "2026-12-31T12:56:30Z",
-      "sourceAgeDays": 0,
+      "sourceAgeDays": 1,
       "priceStatus": "advertised",
-      "availability": "Check with seller",
+      "availability": "Availability unconfirmed",
       "audio": null,
       "audioEvidence": "",
       "photos": [
@@ -1299,7 +1259,7 @@
       "fuel": "Hybrid",
       "drive": "AWD",
       "checkedAt": "2026-12-30T12:36:28Z",
-      "sourceAgeDays": 1,
+      "sourceAgeDays": 2,
       "priceStatus": "advertised",
       "availability": "Availability unconfirmed",
       "audio": "Mark Levinson",
@@ -1373,7 +1333,7 @@
       "url": "https://www.lexusatlanta.com/certified/Lexus/2026-Lexus-RX-500h-12c30edfac18071e7af4b67b3d71935c.htm",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1427,7 +1387,7 @@
         "vin": "2T2BCMEA7TC023628",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/cf55a04f-9e0c-4767-bc50-c040ec7a03e7/",
-        "checkedAt": "2026-12-31T12:47:14Z",
+        "checkedAt": "2027-01-01T12:16:50Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -1447,7 +1407,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-RX-350-f5da1693ac184e9cc585269cb2ca713e.htm",
       "fuel": "Gas",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1499,7 +1459,7 @@
       "trackerStatus": "unconfirmed",
       "historyStatus": "flagged",
       "risk": true,
-      "historySource": "https://www.carfax.com/vehiclehistory/ar20/K7kT3YxyUbnTSfdeteAXrLk5ZS5bejs_X4iNWMBVCssW-paPSai44cLunJ0_z-0ZAfe1QGegwXTcSNKK2obozoU3W57pI6NC0cM",
+      "historySource": "https://www.cars.com/vehicledetail/223f992a-10fa-4758-8a08-db4379a9259f/",
       "riskReason": "CARFAX reports an open recall. Confirm the repair with Lexus.",
       "recalls": "Open recalls reported"
     },
@@ -1517,7 +1477,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2025-LEXUS-RX-350-6f8391afac18127d8549846d8f25b667.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1564,7 +1524,7 @@
         "vin": "JTJCHMAA0S2021147",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/7c85a2b6-413e-4a07-862d-a4d5b9ae585e/",
-        "checkedAt": "2026-12-31T12:47:11Z",
+        "checkedAt": "2027-01-01T12:16:50Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -1588,7 +1548,7 @@
       "color": "White",
       "source": "Cars.com",
       "url": "https://www.cars.com/vehicledetail/d9950cb2-1c9d-42b6-a997-d74d87ca02e4/",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "availability": "Check availability",
       "price": 44898,
@@ -1609,7 +1569,7 @@
       "riskReason": "Edmunds reports frame damage and lemon history",
       "historyStatus": "flagged",
       "notes": "Cars.com totals $44,000 plus $799 documentation and $99 filing. Dealer retail value is $45,000 before documentation and optional GPS. Confirm total before government fees. AutoCheck flags title and damage issues. Edmunds previously reported frame damage, two accidents and a lemon flag. Verify title and repairs.",
-      "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/2T2BBMCA0RC040382/",
+      "historySource": "https://www.cars.com/vehicledetail/d9950cb2-1c9d-42b6-a997-d74d87ca02e4/",
       "priceHistory": [
         {
           "date": "2026-12-22T04:50:37+00:00",
@@ -1647,7 +1607,7 @@
       "url": "https://www.lexusgwinnett.com/used/Lexus/2024-Lexus-RX-350-613e4aa2ac185ed4d52f455ceb250afd.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1692,7 +1652,7 @@
         "vin": "2T2BAMBA3RC049825",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/702dcd89-42c9-4f91-875c-abf1ed2545e5/",
-        "checkedAt": "2026-12-31T12:47:11Z",
+        "checkedAt": "2027-01-01T12:16:50Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -1712,7 +1672,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350-7ef740edac185053f293a01e18c1d6cd.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1764,7 +1724,7 @@
       "fuel": "Gas",
       "drive": "FWD",
       "checkedAt": "2026-12-30T12:36:28Z",
-      "sourceAgeDays": 1,
+      "sourceAgeDays": 2,
       "priceStatus": "advertised",
       "availability": "Availability unconfirmed",
       "audio": null,
@@ -1828,7 +1788,7 @@
       "fuel": "Gas",
       "drive": "FWD",
       "checkedAt": "2026-12-29T12:59:01Z",
-      "sourceAgeDays": 2,
+      "sourceAgeDays": 3,
       "priceStatus": "advertised",
       "availability": "Availability unconfirmed",
       "audio": null,
@@ -1883,7 +1843,7 @@
       "url": "https://www.lexusgwinnett.com/used/LEXUS/2024-LEXUS-RX-350-6f838eddac185ed4d52f455c32f183bb.htm",
       "fuel": "Gas",
       "drive": "FWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -1923,7 +1883,7 @@
       "historyStatus": "flagged",
       "risk": true,
       "riskReason": "CARFAX reports minor damage on 12/10/2025.",
-      "historySource": "https://www.carfax.com/vehiclehistory/ar20/1W_ZxTmk88aVoq4zmHC4Fsffp5WHlY-IosUzZVnEiMLptTLuSPhYMzJ9xsOVilHEoePXQgKsavu99cCz2cmu32YiCCBId2Ew644"
+      "historySource": "https://www.cars.com/vehicledetail/72cf1d85-2ff6-4e83-9729-964f3cd4b526/"
     },
     {
       "vin": "2T2BBMCA8RC063070",
@@ -1940,9 +1900,9 @@
       "fuel": "Hybrid",
       "drive": "AWD",
       "checkedAt": "2026-12-31T12:56:30Z",
-      "sourceAgeDays": 0,
+      "sourceAgeDays": 1,
       "priceStatus": "advertised",
-      "availability": "Check with seller",
+      "availability": "Availability unconfirmed",
       "audio": null,
       "audioEvidence": "",
       "photos": [
@@ -2014,7 +1974,7 @@
       "fuel": "Gas",
       "drive": "FWD",
       "notes": "Cars.com itemizes $39,500 plus $799 documentation and $99 filing before government charges. The dealer shows $40,500 retail value excluding documentation fees. Confirm total and optional GPS. Edmunds reports prior lease use and a lemon flag. Cars.com reports a clean title. Buyback status and repairs remain unverified.",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "availability": "Check with seller",
       "trackerStatus": "unconfirmed",
@@ -2071,7 +2031,7 @@
       "fuel": "Gas",
       "drive": "FWD",
       "notes": "Advertised total includes dealer charges above MSRP with delivery. State charges and any financing fees are separate. Offers expire daily.",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "availability": "Check with seller",
       "trackerStatus": "unconfirmed",
@@ -2102,46 +2062,6 @@
       ]
     },
     {
-      "vin": "2T36CRAV9TW149166",
-      "url": "https://www.butlertoyota.com/inventory/new-2026-toyota-rav4-xse-awd-hybrid-awd-2t36crav9tw149166/",
-      "price": 46783,
-      "city": "Macon",
-      "state": "GA",
-      "zip": "31210",
-      "geo": "ZIP center",
-      "lat": 32.843368,
-      "lng": -83.680078,
-      "seller": "Butler Toyota",
-      "model": "RAV4",
-      "condition": "New",
-      "fuel": "Hybrid",
-      "drive": "AWD",
-      "notes": "Dealer shows $1,716 savings from $47,601 TSRP. Dealer's final price includes $799 documentation, $99 electronic filing and installed accessories. Tax, title, registration and government fees are extra. Dealer states that financing or a trade-in is optional. The dealer link now redirects to general inventory. This earlier price and availability are unconfirmed.",
-      "checkedAt": "2026-12-30T12:36:28Z",
-      "sourceAgeDays": 1,
-      "availability": "Availability unconfirmed",
-      "trackerStatus": "unconfirmed",
-      "priceStatus": "advertised",
-      "photos": [
-        "https://vehicle-images.carscommerce.inc/1a9a-110009682/2T36CRAV9TW149166/31fefcd83eb0e92b259b3ab2044a1863.jpg",
-        "https://vehicle-images.carscommerce.inc/fd3d-110009682/2T36CRAV9TW149166/b95cd515db57140bc031ddfebf6e11d2.jpg"
-      ],
-      "priceHistory": [
-        {
-          "date": "2026-12-25T12:48:34Z",
-          "price": 46783
-        }
-      ],
-      "year": 2026,
-      "trim": "XSE",
-      "color": "Wind Chill Pearl with Midnight Black Metallic roof",
-      "features": [
-        "Adaptive cruise control",
-        "Blind spot monitoring",
-        "Backup camera"
-      ]
-    },
-    {
       "vin": "JTMB6RFV1SJ077990",
       "year": 2025,
       "model": "RAV4",
@@ -2155,7 +2075,7 @@
       "url": "https://www.worldtoyota.com/inventory/used-2025-toyota-rav4-hybrid-xle-premium-awd-awd-jtmb6rfv1sj077990/",
       "fuel": "Hybrid",
       "drive": "AWD",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2199,7 +2119,7 @@
         "vin": "JTMB6RFV1SJ077990",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/55be1dd0-83f0-4abb-87ff-07ae920c7090/",
-        "checkedAt": "2026-12-31T12:44:49Z",
+        "checkedAt": "2027-01-01T12:16:55Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -2221,7 +2141,7 @@
       "fuel": "Plug-in hybrid",
       "trim": "XSE",
       "miles": null,
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "priceStatus": "conditional",
       "sourceAgeDays": 0,
       "availability": "In transit",
@@ -2266,7 +2186,7 @@
       "fuel": "Plug-in hybrid",
       "trim": "XSE",
       "miles": null,
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "priceStatus": "conditional",
       "sourceAgeDays": 0,
       "availability": "In transit",
@@ -2324,7 +2244,7 @@
       "lat": 33.864604,
       "lng": -84.556181,
       "geo": "ZIP center",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2358,7 +2278,7 @@
         "vin": "2T2AKCEZ1RC030274",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/260280bf-18d7-4cd2-9134-847457bcb12a/",
-        "checkedAt": "2026-12-31T12:44:54Z",
+        "checkedAt": "2027-01-01T12:16:55Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -2392,7 +2312,7 @@
       "fuel": "Plug-in hybrid",
       "source": "Dealer",
       "url": "https://www.hyundaimontgomery.com/inventory/used-2026-toyota-rav4-plug-in-hybrid-xse-awd-4d-sport-utility-jtm7eravxtj010452/",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
@@ -2486,7 +2406,7 @@
       "fuel": "Plug-in hybrid",
       "source": "Dealer",
       "url": "https://www.toyotaknoxville.com/auto/new-2026-toyota-rav4plug-inhybrid/127342642/",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "In transit",
@@ -2537,7 +2457,7 @@
       "fuel": "Plug-in hybrid",
       "source": "Dealer",
       "url": "https://www.toyotaknoxville.com/auto/new-2026-toyota-rav4plug-inhybrid/127170303/",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "In transit",
@@ -2589,7 +2509,7 @@
       "source": "Dealer",
       "url": "https://www.lexusatlanta.com/new/LEXUS/2026-LEXUS-NX-350h-19e6ebf5ac1826dfae6692d98042260f.htm",
       "checkedAt": "2026-12-30T12:36:28Z",
-      "sourceAgeDays": 1,
+      "sourceAgeDays": 2,
       "priceStatus": "conditional",
       "availability": "Availability unconfirmed",
       "trackerStatus": "unconfirmed",
@@ -2644,7 +2564,7 @@
       "fuel": "Hybrid",
       "source": "Dealer",
       "url": "https://www.nalleycars.com/car/2T2HKCEZ0TC073302",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2684,7 +2604,7 @@
         "vin": "2T2HKCEZ0TC073302",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/b0ff7988-25a1-4c21-b299-0163deb899d9/",
-        "checkedAt": "2026-12-31T12:44:57Z",
+        "checkedAt": "2027-01-01T12:16:55Z",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -2710,7 +2630,7 @@
       "geo": "ZIP center",
       "distance": 7,
       "msrp": 69943,
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "trackerStatus": "unconfirmed",
@@ -2765,7 +2685,7 @@
       "lat": 34.753078,
       "lng": -86.628643,
       "distance": 144.2,
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2821,7 +2741,7 @@
       "geo": "ZIP center",
       "url": "https://www.axautosga.com/inventory/2024-lexus-rx-350-premium-2T2BAMCA9RC079846",
       "source": "Dealer",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -2883,7 +2803,7 @@
       "geo": "ZIP center",
       "url": "https://www.cars.com/vehicledetail/7b93a5a7-5375-4e33-8ca2-d311bc6e3f60/",
       "source": "Cars.com",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
@@ -2924,66 +2844,6 @@
       "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/JTJCHMAA5R2014916/?radius=100"
     },
     {
-      "vin": "JTJCHMAA1R2012225",
-      "year": 2024,
-      "model": "RX",
-      "trim": "350 Premium",
-      "condition": "Used",
-      "price": 39898,
-      "miles": 28041,
-      "color": "Caviar",
-      "drive": "FWD",
-      "fuel": "Gas",
-      "seller": "Drive A Dream",
-      "city": "Marietta",
-      "state": "GA",
-      "zip": "30062",
-      "lat": 33.982269,
-      "lng": -84.48803,
-      "geo": "ZIP center",
-      "url": "https://www.cars.com/vehicledetail/d915e977-0041-4c75-8056-a269cf266e7e/",
-      "source": "Cars.com",
-      "checkedAt": "2026-12-31T12:56:30Z",
-      "sourceAgeDays": 0,
-      "priceStatus": "conditional",
-      "availability": "Check with seller",
-      "trackerStatus": "unconfirmed",
-      "historyStatus": "flagged",
-      "photos": [
-        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/d36ae72f-7fe3-4d0d-a9f1-b557fb48efcc/l8qX8G56CRGBvzAWzMItWdWQgEk.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/d36ae72f-7fe3-4d0d-a9f1-b557fb48efcc/pnQlG-xQcsAlk6_X1FavPgQJVm8.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/d36ae72f-7fe3-4d0d-a9f1-b557fb48efcc/lgRqq1ji-XW4HkL64VKNjreL9Ws.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/d36ae72f-7fe3-4d0d-a9f1-b557fb48efcc/dqkY1kwvMqiUmFWghX8vBb0USIc.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/d36ae72f-7fe3-4d0d-a9f1-b557fb48efcc/fC6mX0e9II1viNTIUyoR6AbS7Ys.jpg",
-        "https://platform.cstatic-images.com/large/in/v2/277aefdc-b9d4-5008-9b1b-337e31afd031/d36ae72f-7fe3-4d0d-a9f1-b557fb48efcc/KMhsX6aJWlbWBmBfwgbuY4sTIY8.jpg"
-      ],
-      "features": [
-        "Adaptive cruise control"
-      ],
-      "opportunities": [],
-      "priceHistory": [
-        {
-          "date": "2026-12-22T04:50:37+00:00",
-          "price": 40398
-        },
-        {
-          "date": "2026-12-27T12:59:20+00:00",
-          "price": 39898
-        }
-      ],
-      "notes": "Cars.com includes $799 documentation and $99 filing. Dealer shows $40,000 before documentation. Confirm price and fees in writing.",
-      "links": [
-        {
-          "url": "https://www.driveadream.com/inventory/used-2024-lexus-rx-rx-350-premium-jtjchmaa1r2012225-in-marietta-ga",
-          "label": "Dealer before fees",
-          "price": 40000
-        }
-      ],
-      "risk": true,
-      "riskReason": "Lemon reported",
-      "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/JTJCHMAA1R2012225/?radius=100"
-    },
-    {
       "vin": "2T2BAMBA3RC022706",
       "year": 2024,
       "model": "RX",
@@ -3003,7 +2863,7 @@
       "geo": "ZIP center",
       "url": "https://www.cars.com/vehicledetail/8bf1bb83-e9cc-486c-82f0-c00c9fe98168/",
       "source": "Cars.com",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
@@ -3062,7 +2922,7 @@
       "geo": "ZIP center",
       "url": "https://www.almcars.com/inventory/2024-lexus-rx-350-premium-JTJCHMAA6R2015587",
       "source": "Dealer",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -3120,7 +2980,7 @@
       "geo": "ZIP center",
       "url": "https://www.cars.com/vehicledetail/71aa7f2a-4180-476a-a599-00f4262de492/",
       "source": "Cars.com",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
@@ -3154,7 +3014,7 @@
       ],
       "risk": true,
       "riskReason": "Accident reported",
-      "historySource": "https://www.cars.com/vehicledetail/71aa7f2a-4180-476a-a599-00f4262de492/"
+      "historySource": "https://www.edmunds.com/lexus/rx/2024/vin/2T2BAMBA6RC051200/?radius=100"
     },
     {
       "vin": "JTJCHMAA5S2021581",
@@ -3176,7 +3036,7 @@
       "geo": "ZIP center",
       "url": "https://lexusofgreenville.com/inventory/Used-2025-Lexus-RX-350_Premium_FWD-JTJCHMAA5S2021581",
       "source": "Dealer",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "availability": "Check with seller",
@@ -3252,7 +3112,7 @@
         "vin": "JTJCHMAA5S2021581",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/4af15b3d-b770-4e4b-9ae2-4ccb03181336/",
-        "checkedAt": "2026-12-31T12:50:47+00:00",
+        "checkedAt": "2027-01-01T12:20:52+00:00",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -3278,7 +3138,7 @@
       "geo": "ZIP center",
       "url": "https://www.cars.com/vehicledetail/9728dff0-c0fd-4690-aada-83be599a4678/",
       "source": "Cars.com",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "availability": "Check with seller",
@@ -3330,7 +3190,7 @@
         "vin": "2T2GDCAZXRC009627",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/a147dd1a-1bf4-46f1-b202-41d3f31c73c4/",
-        "checkedAt": "2026-12-31T12:50:47+00:00",
+        "checkedAt": "2027-01-01T12:20:58+00:00",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -3370,7 +3230,7 @@
       "url": "https://www.taylorhyundai.com/auto/used-2024-lexus-nx-250-premium/126425616/",
       "notes": "Seller includes $699 documentation and $65 electronic fees. Confirm any protection package.",
       "source": "Dealer",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "availability": "Check with seller",
       "priceStatus": "advertised",
       "sourceAgeDays": 0,
@@ -3393,7 +3253,8 @@
           "date": "2026-12-30T11:42:46Z",
           "price": 34887
         }
-      ]
+      ],
+      "historySource": "https://www.cars.com/vehicledetail/a147dd1a-1bf4-46f1-b202-41d3f31c73c4/"
     },
     {
       "vin": "2T36DRBV1TW010757",
@@ -3417,7 +3278,7 @@
         "vin": "2T36DRBV1TW010757",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/105fc624-9699-43a0-a915-30085ac108bd/",
-        "checkedAt": "2026-12-31T12:50:54+00:00",
+        "checkedAt": "2027-01-01T12:21:01+00:00",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -3452,7 +3313,7 @@
       "url": "https://www.sutherlinsubaru.com/used-Kingston-2026-Toyota-RAV4-LE-2T36DRBV1TW010757",
       "notes": "Includes the $995 document fee. Prior rental use reported. Confirm rebates and final price.",
       "source": "Dealer",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "availability": "Check with seller",
       "priceStatus": "advertised",
       "sourceAgeDays": 0,
@@ -3479,7 +3340,8 @@
           "date": "2026-12-30T11:42:46Z",
           "price": 32655
         }
-      ]
+      ],
+      "historySource": "https://www.cars.com/vehicledetail/105fc624-9699-43a0-a915-30085ac108bd/"
     },
     {
       "vin": "2T36DRBV7TC010490",
@@ -3503,7 +3365,7 @@
         "vin": "2T36DRBV7TC010490",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/4d8dde1f-5353-4538-b302-93bf36f280cb/",
-        "checkedAt": "2026-12-31T12:50:53+00:00",
+        "checkedAt": "2027-01-01T12:21:01+00:00",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -3538,7 +3400,7 @@
       "url": "https://www.sutherlinsubaru.com/used-Kingston-2026-Toyota-RAV4-LE-2T36DRBV7TC010490",
       "notes": "Sutherlin Subaru includes its $995 document fee. Cars.com lists $32,695. Prior rental use reported. Confirm rebates and government charges.",
       "source": "Dealer",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "availability": "Check with seller",
       "priceStatus": "advertised",
       "sourceAgeDays": 0,
@@ -3581,7 +3443,8 @@
           "price": 32695,
           "label": "Cars.com"
         }
-      ]
+      ],
+      "historySource": "https://www.cars.com/vehicledetail/4d8dde1f-5353-4538-b302-93bf36f280cb/"
     },
     {
       "vin": "JTJCHMAA2S2021781",
@@ -3604,7 +3467,7 @@
         "vin": "JTJCHMAA2S2021781",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/d3d5f6b9-bda0-4528-befd-70a2aae0f95a/",
-        "checkedAt": "2026-12-31T12:50:50+00:00",
+        "checkedAt": "2027-01-01T12:20:55+00:00",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
@@ -3620,7 +3483,7 @@
       "url": "https://www.almcars.com/inventory/2025-lexus-rx-350-premium-JTJCHMAA2S2021781",
       "notes": "Price includes $995 documentation and $249 electronic filing fees.",
       "source": "Dealer",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "availability": "Check with seller",
       "priceStatus": "advertised",
       "sourceAgeDays": 0,
@@ -3648,11 +3511,12 @@
           "price": 48164
         }
       ],
-      "zip": "30518"
+      "zip": "30518",
+      "historySource": "https://www.cars.com/vehicledetail/d3d5f6b9-bda0-4528-befd-70a2aae0f95a/"
     },
     {
       "condition": "New",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "trackerStatus": "unconfirmed",
@@ -3693,7 +3557,7 @@
     },
     {
       "condition": "New",
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "trackerStatus": "unconfirmed",
@@ -3733,7 +3597,7 @@
       ]
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "trackerStatus": "unconfirmed",
@@ -3774,7 +3638,7 @@
       ]
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "trackerStatus": "unconfirmed",
@@ -3835,7 +3699,7 @@
       ]
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "trackerStatus": "unconfirmed",
@@ -3896,7 +3760,7 @@
       ]
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "trackerStatus": "unconfirmed",
@@ -3957,7 +3821,7 @@
       ]
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "trackerStatus": "unconfirmed",
@@ -4018,21 +3882,22 @@
         "vin": "JTJCJMGA3S2034289",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/9e3d442d-3890-4288-ad96-c5843a0baf95/",
-        "checkedAt": "2026-12-31T12:51:20+00:00",
+        "checkedAt": "2027-01-01T12:21:13+00:00",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
-      }
+      },
+      "historySource": "https://www.cars.com/vehicledetail/9e3d442d-3890-4288-ad96-c5843a0baf95/"
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "trackerStatus": "unconfirmed",
       "availability": "Confirm availability",
       "miles": 253,
       "source": "Dealer",
-      "historyStatus": "unknown",
+      "historyStatus": "clean",
       "audio": "JBL",
       "audioEvidence": "Nalley Toyota Union City lists JBL Premium Sound System on this VIN.",
       "features": [
@@ -4079,10 +3944,20 @@
           "price": 44298
         }
       ],
-      "certification": "Toyota Certified"
+      "certification": "Toyota Certified",
+      "historyEvidence": {
+        "vin": "4T36CRAV8TU001932",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/df92d113-61af-4e09-bf7f-36a9de0a2030/",
+        "checkedAt": "2027-01-01T12:17:01Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/df92d113-61af-4e09-bf7f-36a9de0a2030/"
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "trackerStatus": "unconfirmed",
@@ -4111,6 +3986,10 @@
         {
           "id": "cpo",
           "detail": "Nalley identifies this VIN as manufacturer certified. Verify warranty dates."
+        },
+        {
+          "id": "drop",
+          "detail": "Nalley reduced the total from $55,996 on December 31 to $55,100 on January 1."
         }
       ],
       "geo": "ZIP center",
@@ -4126,11 +4005,11 @@
       "lng": -84.320162,
       "color": "Obsidian",
       "trim": "450h+ F SPORT Handling",
-      "price": 55996,
+      "price": 55100,
       "links": [
         {
           "url": "https://www.cars.com/vehicledetail/d3ac875f-54ab-49f4-a011-6e31b10dd4f2/",
-          "price": 55996,
+          "price": 55100,
           "label": "Cars.com"
         }
       ],
@@ -4143,6 +4022,10 @@
         {
           "date": "2026-12-31T12:56:30Z",
           "price": 55996
+        },
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 55100
         }
       ],
       "certification": "L/Certified",
@@ -4150,14 +4033,15 @@
         "vin": "JTJKKCFZ0S2066577",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/d3ac875f-54ab-49f4-a011-6e31b10dd4f2/",
-        "checkedAt": "2026-12-31T12:51:29+00:00",
+        "checkedAt": "2027-01-01T12:21:22+00:00",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
-      }
+      },
+      "historySource": "https://www.cars.com/vehicledetail/d3ac875f-54ab-49f4-a011-6e31b10dd4f2/"
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "trackerStatus": "unconfirmed",
@@ -4213,7 +4097,7 @@
       "certification": "L/Certified"
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "trackerStatus": "unconfirmed",
@@ -4239,11 +4123,11 @@
       "lng": -84.320162,
       "color": "Caviar",
       "trim": "350 Premium",
-      "price": 54598,
+      "price": 55988,
       "links": [
         {
           "url": "https://www.cars.com/vehicledetail/2eae78f1-8b1f-4fca-8669-4475d5a7b41b/",
-          "price": 54598,
+          "price": 55988,
           "label": "Cars.com"
         }
       ],
@@ -4256,11 +4140,15 @@
         {
           "date": "2026-12-31T12:56:30Z",
           "price": 54598
+        },
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 55988
         }
       ]
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "conditional",
       "trackerStatus": "unconfirmed",
@@ -4328,14 +4216,15 @@
         "vin": "JTJCJMGA6T2048477",
         "provider": "AutoCheck",
         "url": "https://www.cars.com/vehicledetail/c0d2da96-0ae5-4406-9fe6-5b6f49ceb7ff/",
-        "checkedAt": "2026-12-31T12:51:17+00:00",
+        "checkedAt": "2027-01-01T12:21:11+00:00",
         "cleanTitle": true,
         "noAccidents": true,
         "noDamage": true
-      }
+      },
+      "historySource": "https://www.cars.com/vehicledetail/c0d2da96-0ae5-4406-9fe6-5b6f49ceb7ff/"
     },
     {
-      "checkedAt": "2026-12-31T12:56:30Z",
+      "checkedAt": "2027-01-01T12:26:21Z",
       "sourceAgeDays": 0,
       "priceStatus": "advertised",
       "trackerStatus": "unconfirmed",
@@ -4395,6 +4284,1604 @@
         }
       ],
       "certification": "L/Certified"
+    },
+    {
+      "vin": "2T2ADCAZ2SC027941",
+      "year": 2025,
+      "model": "NX",
+      "trim": "250 Base",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 40696,
+      "miles": 14144,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Cloudburst Gray",
+      "drive": "FWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/4f26e373-2189-4590-954a-9d406181beba/",
+          "price": 40696
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2ADCAZ2SC027941",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125397/640x480/fdf6265fef544d448c07d0b1af35d83d.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/076d076c772e483484d6dd8e5545c311.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/973d48ff83eb43eaa497b1587e300a60.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/14610fcad2c34f229cd3a3a7e7b7ea90.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/c72dede0c3134b05b6ca29d7a6758168.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 40696
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2ADCAZ2SC027941",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/4f26e373-2189-4590-954a-9d406181beba/",
+        "checkedAt": "2027-01-01T12:17:22Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/4f26e373-2189-4590-954a-9d406181beba/"
+    },
+    {
+      "vin": "2T2GDCAZ7RC010377",
+      "year": 2024,
+      "model": "NX",
+      "trim": "250 Premium",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 39593,
+      "miles": 16037,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Redline",
+      "drive": "FWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/2f4a504a-9367-46fe-97ab-e8524d2f6b57/",
+          "price": 39593
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2GDCAZ7RC010377",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Moonroof",
+        "Cold Area Package"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125397/640x480/9ab0e4761ff6436298ded6542d0c139e.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/287f26207b414ed3b3ce0aefbcdecd61.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/2795a719e1aa4035b12849290ce752e9.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/ae7bfa29a008480394b58fe3da26900c.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/471faf0b7a9e4c1695ad70b62b21642d.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 39593
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2GDCAZ7RC010377",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/2f4a504a-9367-46fe-97ab-e8524d2f6b57/",
+        "checkedAt": "2027-01-01T12:17:23Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/2f4a504a-9367-46fe-97ab-e8524d2f6b57/"
+    },
+    {
+      "vin": "2T2GDCAZ6RC011729",
+      "year": 2024,
+      "model": "NX",
+      "trim": "250 Premium",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 39488,
+      "miles": 29511,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Atomic Silver",
+      "drive": "FWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/7aca488d-b14f-4870-adee-3e27e2c6d756/",
+          "price": 39488
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2GDCAZ6RC011729",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Moonroof",
+        "Cold Area Package"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125397/640x480/cd2259011e694fc8be3a0950c0e6f950.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/c480f471efa144b892655822b2f7e27d.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/6f4d6d0cb4c34e839c293a9d0415fd9d.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/fc19517e86814d028a77da52d774ecc1.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/72874ac5f0db4e80883a381fd0f0d3b9.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 39488
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2GDCAZ6RC011729",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/7aca488d-b14f-4870-adee-3e27e2c6d756/",
+        "checkedAt": "2027-01-01T12:17:23Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/7aca488d-b14f-4870-adee-3e27e2c6d756/"
+    },
+    {
+      "vin": "2T2AGCEZ4TC112461",
+      "year": 2026,
+      "model": "NX",
+      "trim": "350",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 45509,
+      "miles": 7824,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Atomic Silver",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/73708e8b-156c-453d-8a6f-2f2b14925c9d/",
+          "price": 45509
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2AGCEZ4TC112461",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Moonroof",
+        "Cold Area Package"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125397/640x480/c031156549744aa5b811bcac479bda2c.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/d8bd22990b7d4cb7a7d8f666d76f9bc0.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/91f59c0516ec4295b2058d08b7f1c9e0.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/d4203cc07d5440cb88ac595361efd4b0.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/69759f87fa54418f9ded5d0bbab9a216.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 45509
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2AGCEZ4TC112461",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/73708e8b-156c-453d-8a6f-2f2b14925c9d/",
+        "checkedAt": "2027-01-01T12:17:23Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/73708e8b-156c-453d-8a6f-2f2b14925c9d/"
+    },
+    {
+      "vin": "JTJGGCEZ8R5005821",
+      "year": 2024,
+      "model": "NX",
+      "trim": "350 Premium",
+      "condition": "Used",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 42090,
+      "miles": 31171,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "White Pearl",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/fca9c592-8446-4751-854b-1742875c7ec8/",
+          "price": 42090
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/JTJGGCEZ8R5005821",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "features": [],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 42090
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "opportunities": [],
+      "audio": null,
+      "audioEvidence": ""
+    },
+    {
+      "vin": "2T2HGCEZ7TC096528",
+      "year": 2026,
+      "model": "NX",
+      "trim": "350 Luxury",
+      "condition": "CPO",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 56586,
+      "miles": 3517,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "Gray",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/339da72e-5159-4418-b37d-58de88df075f/",
+          "price": 56586
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2HGCEZ7TC096528",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "audio": "Mark Levinson",
+      "audioEvidence": "The dealer lists Mark Levinson 17-speaker PurePlay surround sound for this VIN.",
+      "features": [
+        "Panoramic roof",
+        "Panoramic View Monitor",
+        "Cold Area Package",
+        "Ventilated Front Seats",
+        "Lane Change Assist"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125392/640x480/6d0a10fe668140a2820faca4b70bcc06.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/9de13b2693524f05b4cadb37537f683c.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/9206c2b2ecf1475bbe27fb5fdb2fb753.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/562f34c070514b1ead3c203073d51a49.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/f9ee47a7a7464377a86301a83b11d650.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 56586
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2HGCEZ7TC096528",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/339da72e-5159-4418-b37d-58de88df075f/",
+        "checkedAt": "2027-01-01T12:17:25Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/339da72e-5159-4418-b37d-58de88df075f/"
+    },
+    {
+      "vin": "2T2AGCEZ5TC110721",
+      "year": 2026,
+      "model": "NX",
+      "trim": "350",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 45991,
+      "miles": 10253,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Nori Green Pearl",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/cc3466fd-8c12-4b71-bb96-6e464055e69d/",
+          "price": 45991
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2AGCEZ5TC110721",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Cold Area Package",
+        "Heated Front Seats"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125397/640x480/c183fd91894a477c8fb9cf4affa604b4.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/43dd06b162194e4781bdd139442ecc61.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/aa36c4fa5ec541a2b04a6d14d4606ec5.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/d22e2f7fc3bd49c0b3e0c6f50325c3d9.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/d2812c143b5a4d51b7dd04cfdfe5b084.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 45991
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2AGCEZ5TC110721",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/cc3466fd-8c12-4b71-bb96-6e464055e69d/",
+        "checkedAt": "2027-01-01T12:17:25Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/cc3466fd-8c12-4b71-bb96-6e464055e69d/"
+    },
+    {
+      "vin": "2T2GGCEZXSC078471",
+      "year": 2025,
+      "model": "NX",
+      "trim": "350 Premium",
+      "condition": "CPO",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 45543,
+      "miles": 14362,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "White Pearl",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/175436bb-a244-47b2-b085-5e215eb7afd7/",
+          "price": 45543
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2GGCEZXSC078471",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Moonroof",
+        "Digital Key"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125392/640x480/05064e52cd104b2b8052afda2c9df26c.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/453641cc2e53462b867b1f46c7c84152.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/0578b7b641354f45be845321fe45c36e.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/0174ca91a9444ed28fc570597b8a8098.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/55bda058ee904dfd94d842470560ff93.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 45543
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2GGCEZXSC078471",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/175436bb-a244-47b2-b085-5e215eb7afd7/",
+        "checkedAt": "2027-01-01T12:17:28Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/175436bb-a244-47b2-b085-5e215eb7afd7/"
+    },
+    {
+      "vin": "2T2AGCEZ9TC131443",
+      "year": 2026,
+      "model": "NX",
+      "trim": "350 Base",
+      "condition": "CPO",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 45996,
+      "miles": 6010,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "Silver",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/c34a2c7f-c983-4db2-ad8f-974844062a3f/",
+          "price": 45996
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2AGCEZ9TC131443",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Moonroof",
+        "Cold Area Package",
+        "Heated Front Seats"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125392/640x480/73a76fed16a3497e8198ac81466ba7e8.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/a0d4d3e8014141f0b8a71897f55723c4.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/bb076d56376f4a1d884ad7e3e1147e99.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/b2e8849b9dc940479916f89a1b0daba4.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/e353e1e4e4734c59a2001f2618d900af.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 45996
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2AGCEZ9TC131443",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/c34a2c7f-c983-4db2-ad8f-974844062a3f/",
+        "checkedAt": "2027-01-01T12:17:28Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/c34a2c7f-c983-4db2-ad8f-974844062a3f/"
+    },
+    {
+      "vin": "2T2HGCEZ4SC079698",
+      "year": 2025,
+      "model": "NX",
+      "trim": "350 Luxury",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 47088,
+      "miles": 28641,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Caviar",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/a80c0734-0961-495a-bb54-b4364e0ee219/",
+          "price": 47088
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2HGCEZ4SC079698",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Panoramic roof",
+        "Cold Area Package"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 47088
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2HGCEZ4SC079698",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/a80c0734-0961-495a-bb54-b4364e0ee219/",
+        "checkedAt": "2027-01-01T12:17:28Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/a80c0734-0961-495a-bb54-b4364e0ee219/"
+    },
+    {
+      "vin": "2T2BAMBA9RC043799",
+      "year": 2024,
+      "model": "RX",
+      "trim": "350 Premium Plus",
+      "condition": "CPO",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 52486,
+      "miles": 35711,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "White Pearl",
+      "drive": "FWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/d5e5c4a8-7de4-443d-af93-38672365b862/",
+          "price": 52486
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2BAMBA9RC043799",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Moonroof",
+        "Cold Area Package",
+        "Lane Change Assist"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125392/640x480/51d8e0258467432d85f8634e1c93cef2.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/1df597f83b714b3c91e26895e20fb93f.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/8fc295f890204fcdbbdfb827ffb30cbc.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/aee58490a4454ddbabd3bf3fd0cd0f6e.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/e8d796638eec4cae9eccf82306c06726.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 52486
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2BAMBA9RC043799",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/d5e5c4a8-7de4-443d-af93-38672365b862/",
+        "checkedAt": "2027-01-01T12:17:28Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/d5e5c4a8-7de4-443d-af93-38672365b862/"
+    },
+    {
+      "vin": "JTJCHMAAXT2040807",
+      "year": 2026,
+      "model": "RX",
+      "trim": "350 Premium Plus",
+      "condition": "CPO",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 57633,
+      "miles": 14571,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "Cloudburst Gray",
+      "drive": "FWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/7705fa16-88de-4093-9a80-15fb19d06694/",
+          "price": 57633
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/JTJCHMAAXT2040807",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Panoramic View Monitor",
+        "Digital Key",
+        "Ventilated Front Seats"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125392/640x480/d1f74e42053d4a49b15886aa258bc57e.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/f54e34177b344f558081f18b4eaba4c3.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/f994fb3d97ff41c3bdaafdac892b9634.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/2d9f2043826846dd935daec5dc4d604d.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/6a9e908905f14c3b9a842ed9ebb3dc21.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 57633
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "JTJCHMAAXT2040807",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/7705fa16-88de-4093-9a80-15fb19d06694/",
+        "checkedAt": "2027-01-01T12:17:32Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/7705fa16-88de-4093-9a80-15fb19d06694/"
+    },
+    {
+      "vin": "2T2BAMBA6TC075522",
+      "year": 2026,
+      "model": "RX",
+      "trim": "350 Premium",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 54708,
+      "miles": 9112,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Caviar",
+      "drive": "FWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/e9a5abb1-5016-413b-b05e-2bbb1e9a1698/",
+          "price": 54708
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2BAMBA6TC075522",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Panoramic View Monitor",
+        "Heated Front Seats",
+        "Ventilated Front Seats",
+        "Lane Change Assist",
+        "Traffic Jam Assist"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 54708
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2BAMBA6TC075522",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/e9a5abb1-5016-413b-b05e-2bbb1e9a1698/",
+        "checkedAt": "2027-01-01T12:17:31Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/e9a5abb1-5016-413b-b05e-2bbb1e9a1698/"
+    },
+    {
+      "vin": "JTJCHMAA4R2015877",
+      "year": 2024,
+      "model": "RX",
+      "trim": "350 Premium",
+      "condition": "Used",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 49996,
+      "miles": 10104,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "Gray",
+      "drive": "FWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/a7eaf426-0e62-4588-bc1e-9be31b97b087/",
+          "price": 49996
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/JTJCHMAA4R2015877",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "features": [
+        "Moonroof",
+        "Cold Area Package",
+        "Digital Key"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125392/640x480/d56466f8caa14d41a99f94588d5fc75a.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/0dd86cb801ba4158b3aafb22ae575cec.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/0a068f36e6c24464b9e781a2051bfc62.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/17889bc5f3e84313a61330afdb702762.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/1594787723fd4faa8aa212f95c956f7d.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 49996
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "opportunities": [],
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "JTJCHMAA4R2015877",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/a7eaf426-0e62-4588-bc1e-9be31b97b087/",
+        "checkedAt": "2027-01-01T12:17:31Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/a7eaf426-0e62-4588-bc1e-9be31b97b087/"
+    },
+    {
+      "vin": "2T2BAMBA7RC023521",
+      "year": 2024,
+      "model": "RX",
+      "trim": "350 Premium Plus",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 47981,
+      "miles": 52252,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Iridium",
+      "drive": "FWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/6039ec36-d209-4fdf-b6c4-b8442f4c69de/",
+          "price": 47981
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2BAMBA7RC023521",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Moonroof",
+        "Cold Area Package",
+        "Lane Change Assist"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125397/640x480/9f3600cc50c8401da4976423bbc225b8.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/95921aa7f0334587bc5fea49176149d9.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/b40b67a8964f4e2cbb33cc71b43a0f7b.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/454a4d6c5b6e4ed3bf2f131e114fb7c6.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/9e748bd8d3df41a9a8c854dfa58b4ad5.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 47981
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2BAMBA7RC023521",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/6039ec36-d209-4fdf-b6c4-b8442f4c69de/",
+        "checkedAt": "2027-01-01T12:21:09+00:00",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/6039ec36-d209-4fdf-b6c4-b8442f4c69de/"
+    },
+    {
+      "vin": "2T2BAMCA0RC056990",
+      "year": 2024,
+      "model": "RX",
+      "trim": "350 F SPORT Handling",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 52567,
+      "miles": 29205,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Ultra White",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/0345bef8-19dc-44a1-b1b8-bf996c9dfd1e/",
+          "price": 52567
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2BAMCA0RC056990",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "audio": "Mark Levinson",
+      "audioEvidence": "The dealer lists Lexus Interface with Mark Levinson Audio on this VIN.",
+      "features": [
+        "Moonroof",
+        "Cold Area Package",
+        "Lane Change Assist"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125397/640x480/b9e532e69f494d4aaf257ab45bcad263.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/36eea73039c544f285d1b3c19b8f2660.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/4f74512b49904d1ebf1232ad8a92cf7d.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/842a1a0f5983460d991853713b8f65a3.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/e20f2f3ec31644e0a196c0f4b5a6eb2f.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 52567
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2BAMCA0RC056990",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/0345bef8-19dc-44a1-b1b8-bf996c9dfd1e/",
+        "checkedAt": "2027-01-01T12:17:34Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/0345bef8-19dc-44a1-b1b8-bf996c9dfd1e/"
+    },
+    {
+      "vin": "2T2BAMBA9RC044323",
+      "year": 2024,
+      "model": "RX",
+      "trim": "350 Base",
+      "condition": "CPO",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 40996,
+      "miles": 36073,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "Matador Red Mica",
+      "drive": "FWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/f4ef400c-bbcb-4a19-9513-beced390d8e5/",
+          "price": 40996
+        }
+      ],
+      "fuel": "Gas",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2BAMBA9RC044323",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125392/640x480/b2637632811f4ad39cada02727c2ba25.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/f964556f2db24961b1962f17b59e9c4a.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/88da54744bc549e6821c1214ff9c50cb.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/1dc0450dc186458989a3474c10b1d65c.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/ec62c03923584c01be4a463f1b0ef3f0.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 40996
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "flagged",
+      "risk": true,
+      "riskReason": "Accident or damage reported",
+      "historySource": "https://www.cars.com/vehicledetail/f4ef400c-bbcb-4a19-9513-beced390d8e5/"
+    },
+    {
+      "vin": "2T2BBMCA8RC022812",
+      "year": 2024,
+      "model": "RX",
+      "trim": "350h Luxury",
+      "condition": "CPO",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 55586,
+      "miles": 48546,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "Matador Red Mica",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/65c4dd48-a680-45fc-960d-ac8056d22023/",
+          "price": 55586
+        }
+      ],
+      "fuel": "Hybrid",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2BBMCA8RC022812",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "audio": "Mark Levinson",
+      "audioEvidence": "The dealer specifies Mark Levinson Audio with Lexus Interface on this VIN.",
+      "features": [
+        "Heated Front Seats"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125392/640x480/4b54214698de403a8c4a345a1167a5e4.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/07d554c9821849968591e9c0216eaffc.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/d90544d383644d9184c9f68dd369f6a0.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/1aecd4a7607b4e31839b7af4e7faf3d2.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/38f6a73aca604cc3876089ad85af95ae.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 55586
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2BBMCA8RC022812",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/65c4dd48-a680-45fc-960d-ac8056d22023/",
+        "checkedAt": "2027-01-01T12:17:34Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/65c4dd48-a680-45fc-960d-ac8056d22023/"
+    },
+    {
+      "vin": "2T2BBMCA8SC079923",
+      "year": 2025,
+      "model": "RX",
+      "trim": "350h",
+      "condition": "CPO",
+      "city": "Smyrna",
+      "state": "GA",
+      "zip": "30080",
+      "geo": "ZIP center",
+      "lat": 33.864604,
+      "lng": -84.556181,
+      "price": 58697,
+      "miles": 12602,
+      "distance": 11.2,
+      "seller": "Nalley Lexus Smyrna",
+      "color": "Eminent White Pearl",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/ad48d608-4c89-4673-8354-be444bd75d60/",
+          "price": 58697
+        }
+      ],
+      "fuel": "Hybrid",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2BBMCA8SC079923",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra. AutoCheck reports non-personal use.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Moonroof"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125397/640x480/54470a84221746a48008b5feab1419b4.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/85cdb3a9656346b5bf86f67f5c18e486.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/35f6c01aa77b4d03b43ab6db2e6cbb6b.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/7d81511b715d469092283a2dd860f529.jpg",
+        "https://content.homenetiol.com/2001794/2125397/640x480/7eb975090fa442cd9636bfa8f0e253e2.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 58697
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2BBMCA8SC079923",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/ad48d608-4c89-4673-8354-be444bd75d60/",
+        "checkedAt": "2027-01-01T12:17:37Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/ad48d608-4c89-4673-8354-be444bd75d60/"
+    },
+    {
+      "vin": "2T2BBMCA3RC049268",
+      "year": 2024,
+      "model": "RX",
+      "trim": "350h Premium",
+      "condition": "CPO",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 50996,
+      "miles": 31861,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "Eminent White Pearl",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/3e7b7a73-a028-4836-aa83-f41d4afa4215/",
+          "price": 50996
+        }
+      ],
+      "fuel": "Hybrid",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2BBMCA3RC049268",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Moonroof",
+        "Cold Area Package",
+        "Digital Key"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 50996
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": ""
+    },
+    {
+      "vin": "2T2BCMEA0RC014553",
+      "year": 2024,
+      "model": "RX",
+      "trim": "500h F SPORT Performance",
+      "condition": "CPO",
+      "city": "Roswell",
+      "state": "GA",
+      "zip": "30076",
+      "geo": "ZIP center",
+      "lat": 34.027783,
+      "lng": -84.320162,
+      "price": 55886,
+      "miles": 45637,
+      "distance": 14.5,
+      "seller": "Nalley Lexus Roswell",
+      "color": "Ultra White",
+      "drive": "AWD",
+      "links": [
+        {
+          "label": "Cars.com",
+          "url": "https://www.cars.com/vehicledetail/be9bec52-a27a-48e8-9097-d8f2ef38901b/",
+          "price": 55886
+        }
+      ],
+      "fuel": "Hybrid",
+      "source": "Dealer",
+      "url": "https://www.nalleycars.com/car/2T2BCMEA0RC014553",
+      "notes": "Nalley includes $1,098 in dealer and title service charges. Government charges are extra.",
+      "certification": "L/Certified",
+      "opportunities": [
+        {
+          "id": "cpo",
+          "detail": "Nalley lists this VIN as Lexus certified. Verify warranty dates."
+        }
+      ],
+      "features": [
+        "Panoramic roof",
+        "Ventilated Front Seats"
+      ],
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://content.homenetiol.com/2001794/2125392/640x480/b040a337ecd548f5a09bc188f347df1a.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/057b162a41024e0da9bb4099b7cf95c5.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/c5a5f1201b12408ebc82607c6b32bfef.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/f3bd1b0eeff544d09e042a3ed6a2b56f.jpg",
+        "https://content.homenetiol.com/2001794/2125392/640x480/7614b813ccbc496292aed369c463dfb0.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 55886
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "audio": null,
+      "audioEvidence": "",
+      "historyStatus": "clean",
+      "historyEvidence": {
+        "vin": "2T2BCMEA0RC014553",
+        "provider": "AutoCheck",
+        "url": "https://www.cars.com/vehicledetail/be9bec52-a27a-48e8-9097-d8f2ef38901b/",
+        "checkedAt": "2027-01-01T12:17:37Z",
+        "cleanTitle": true,
+        "noAccidents": true,
+        "noDamage": true
+      },
+      "historySource": "https://www.cars.com/vehicledetail/be9bec52-a27a-48e8-9097-d8f2ef38901b/"
+    },
+    {
+      "vin": "JTM6DRBV0TJ001546",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "LE",
+      "fuel": "Hybrid",
+      "drive": "FWD",
+      "condition": "Used",
+      "color": "Pearl",
+      "seller": "Cherokee County Toyota",
+      "city": "Canton",
+      "state": "GA",
+      "zip": "30114",
+      "lat": 34.250547,
+      "lng": -84.49093,
+      "geo": "ZIP center",
+      "source": "Dealer",
+      "price": 34575,
+      "miles": 17411,
+      "url": "https://www.cherokeecountytoyota.com/used-Canton-2026-Toyota-RAV4-LE-JTM6DRBV0TJ001546",
+      "features": [
+        "Blind Spot Monitor",
+        "Rear View Camera"
+      ],
+      "notes": "Internet price. Dealer states no dealer fees. Tax, tag and title are extra. Dealer history claims need a separate report. Dealer certification is advertised. Toyota factory certification is unconfirmed.",
+      "certification": "Cherokee County Toyota Certified",
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0tj001546/ip/1.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0tj001546/ip/2.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0tj001546/ip/3.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0tj001546/ip/4.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0tj001546/ip/5.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0tj001546/ip/6.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0tj001546/ip/7.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 34575
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "opportunities": [],
+      "audio": null,
+      "audioEvidence": ""
+    },
+    {
+      "vin": "2T36DRBVXTC002836",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XLE Premium",
+      "fuel": "Hybrid",
+      "drive": "FWD",
+      "condition": "Used",
+      "color": "Ice",
+      "seller": "Cherokee County Toyota",
+      "city": "Canton",
+      "state": "GA",
+      "zip": "30114",
+      "lat": 34.250547,
+      "lng": -84.49093,
+      "geo": "ZIP center",
+      "source": "Dealer",
+      "price": 43275,
+      "miles": 5248,
+      "url": "https://www.cherokeecountytoyota.com/used-Canton-2026-Toyota-RAV4-XLE%2BPremium-2T36DRBVXTC002836",
+      "features": [
+        "Blind Spot Monitor",
+        "Rear View Camera"
+      ],
+      "notes": "Internet price. Dealer states no dealer fees. Tax, tag and title are extra. Dealer history claims need a separate report. Dealer certification is advertised. Toyota factory certification is unconfirmed.",
+      "certification": "Cherokee County Toyota Certified",
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/2t36drbvxtc002836/ip/1.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/2t36drbvxtc002836/ip/2.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/2t36drbvxtc002836/ip/3.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/2t36drbvxtc002836/ip/4.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/2t36drbvxtc002836/ip/5.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/2t36drbvxtc002836/ip/6.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/2t36drbvxtc002836/ip/7.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 43275
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "opportunities": [],
+      "audio": null,
+      "audioEvidence": ""
+    },
+    {
+      "vin": "JTM6DRBV0TD345862",
+      "year": 2026,
+      "model": "RAV4",
+      "trim": "XLE Premium",
+      "fuel": "Hybrid",
+      "drive": "FWD",
+      "condition": "Used",
+      "color": "Pearl",
+      "seller": "Cherokee County Toyota",
+      "city": "Canton",
+      "state": "GA",
+      "zip": "30114",
+      "lat": 34.250547,
+      "lng": -84.49093,
+      "geo": "ZIP center",
+      "source": "Dealer",
+      "price": 42475,
+      "miles": 720,
+      "url": "https://www.cherokeecountytoyota.com/used-Canton-2026-Toyota-RAV4-XLE%2BPremium-JTM6DRBV0TD345862",
+      "features": [
+        "Blind Spot Monitor",
+        "Rear View Camera"
+      ],
+      "notes": "Internet price. Dealer states no dealer fees. Tax, tag and title are extra. Dealer history claims need a separate report.",
+      "checkedAt": "2027-01-01T12:26:21Z",
+      "sourceAgeDays": 0,
+      "trackerStatus": "unconfirmed",
+      "photos": [
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0td345862/ip/1.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0td345862/ip/2.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0td345862/ip/3.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0td345862/ip/4.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0td345862/ip/5.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0td345862/ip/6.jpg",
+        "https://www.cherokeecountytoyota.com/inventoryphotos/5820/jtm6drbv0td345862/ip/7.jpg"
+      ],
+      "priceHistory": [
+        {
+          "date": "2027-01-01T12:26:21Z",
+          "price": 42475
+        }
+      ],
+      "availability": "Confirm availability",
+      "priceStatus": "advertised",
+      "opportunities": [],
+      "audio": null,
+      "audioEvidence": ""
     }
   ]
 }
